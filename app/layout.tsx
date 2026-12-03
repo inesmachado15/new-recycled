@@ -16,6 +16,8 @@ export const metadata: Metadata = {
     "papelaria", "cartuchos HP", "cartuchos Canon", "toner compatível",
     "toner Brother", "toner Lexmark", "toner Konica Minolta",
     "material escolar", "New & Recycled",
+    "tinteiros São Domingos de Rana", "toners Cascais", "tinteiros Cascais",
+    "material escritório Cascais", "loja tinteiros Lisboa", "toner online Portugal",
   ],
   authors: [{ name: "New & Recycled" }],
   creator: "New & Recycled",
@@ -59,6 +61,37 @@ export const metadata: Metadata = {
   },
 };
 
+const localBusinessSchema = {
+  "@context": "https://schema.org",
+  "@type": "Store",
+  name: "New & Recycled",
+  description: "Loja online de toners, tinteiros e material de escritório. Mais de 9.000 produtos para impressoras, escritórios e escolas.",
+  url: "https://www.new-recycled.pt",
+  telephone: "+351924862210",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "São Domingos de Rana",
+    addressLocality: "Cascais",
+    addressRegion: "Lisboa",
+    postalCode: "2785",
+    addressCountry: "PT",
+  },
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: 38.7,
+    longitude: -9.33,
+  },
+  areaServed: { "@type": "Country", name: "Portugal" },
+  priceRange: "€€",
+  currenciesAccepted: "EUR",
+  paymentAccepted: "Multibanco, MB WAY",
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Toners, tinteiros e material de escritório",
+    numberOfItems: 9000,
+  },
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -66,6 +99,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-PT">
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
+        />
+      </head>
       <body className="bg-[#e8ead8]">
         <Header />
         {children}
