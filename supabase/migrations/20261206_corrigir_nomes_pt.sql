@@ -1,0 +1,13 @@
+-- Correções de tradução nos nomes dos produtos (aplicado a 6/12/2026 a 2.693 produtos).
+-- Cópia de segurança antes da alteração: tabela products_backup_20261206 (id, name, description, compatibility).
+-- A função corrigir_nome_pt(text) está criada na base de dados; resumo das regras:
+--   goma/caucho mal traduzido: "Pasta/Massa bêbada" -> "Pasta com elásticos", "Drunk Grip" -> "Pega em borracha", "Drunk" -> "Borracha"
+--   "núcleo(s)" -> "cor(es)", "chumbo" -> "mina", "Curso" -> "Traço", "Camada ventilada" -> "Tampa ventilada", "Camada" -> "Capa"
+--   "Mostrador de N dígitos" -> "Ecrã de N dígitos", "Mostrador" -> "Expositor", "Tela LCD" -> "Ecrã LCD", "Grade" -> "Quadrícula"
+--   "Piloto" -> "Pilot", "Cor LaserJet" -> "Color LaserJet", "Desossado" -> "Marfim", "Ponta de bala" -> "Ponta redonda"
+--   espanhol: Originales, Rodillo, Bote Residual, imagen, impresión, reforzado/actualizaciones, Generico, Diametro, residuos
+--   PT-BR -> PT-PT: zíper -> fecho de correr, ergonômico -> ergonómico, marrom -> castanho, papelão -> cartão,
+--   fechamento -> fecho, grampeamento/grampos -> agrafamento/agrafos, sacola -> saco, mouse -> rato, Lixeira -> Cesto,
+--   Trituradora -> Destruidora, "Ônibus escolar" -> "Compasso escolar"
+-- Para reverter um produto:
+--   update products p set name = b.name from products_backup_20261206 b where b.id = p.id and p.id = '...';
