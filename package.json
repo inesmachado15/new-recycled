@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "agente:fornecedor": "node scripts/agente-fornecedor/index.mjs",
+    "agente:fornecedor:teste": "node scripts/agente-fornecedor/index.mjs --teste"
   },
   "dependencies": {
     "@supabase/ssr": "^0.10.2",
