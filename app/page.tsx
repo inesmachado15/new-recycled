@@ -42,9 +42,9 @@ const categorias = [
     imagem: "/categorias/papelaria.jpg",
   },
   {
-    titulo: "Equipamento",
+    titulo: "Impressoras",
     texto: "Impressoras, destruidoras e equipamento de escritório.",
-    href: "/produtos?categoria=Equipamento de Escritório",
+    href: "/produtos?categoria=Impressoras",
     imagem: "/categorias/equipamento.jpg",
   },
 ];
