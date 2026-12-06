@@ -1,0 +1,57 @@
+name: Agente do fornecedor
+
+on:
+  schedule:
+    # Domingo às 03:17 UTC (madrugada em Lisboa)
+    - cron: "17 3 * * 0"
+  workflow_dispatch:
+    inputs:
+      teste:
+        description: "Modo teste (2 páginas por categoria, não grava nada)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: agente-fornecedor
+  cancel-in-progress: false
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependências
+        run: |
+          npm ci
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Correr o agente
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          MUCHO_EMAIL: ${{ secrets.MUCHO_EMAIL }}
+          MUCHO_PASSWORD: ${{ secrets.MUCHO_PASSWORD }}
+          EMAIL_USER: ${{ secrets.EMAIL_USER }}
+          EMAIL_APP_PASSWORD: ${{ secrets.EMAIL_APP_PASSWORD }}
+          ADMIN_ORDER_EMAIL: ${{ secrets.ADMIN_ORDER_EMAIL }}
+          NEXT_PUBLIC_SITE_URL: https://www.new-recycled.pt
+          MAX_MINUTOS: "320"
+        # Browser com janela (num ecrã virtual): o site bloqueia mais o modo headless
+        run: xvfb-run --auto-servernum node scripts/agente-fornecedor/index.mjs ${{ inputs.teste && '--teste' || '' }}
+
+      - name: Guardar resultado
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: propostas
+          path: agente-output/
+          if-no-files-found: ignore
+          retention-days: 30

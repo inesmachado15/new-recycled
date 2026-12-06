@@ -1499,6 +1499,13 @@ export default function AdminPage() {
               Gerir devoluções
             </a>
 
+            <a
+              href="/admin/fornecedor"
+              className="rounded-full bg-slate-800 px-6 py-3 text-sm font-bold text-white transition hover:bg-slate-900"
+            >
+              Agente do fornecedor
+            </a>
+
             <button
               onClick={terminarSessao}
               className="rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-bold text-slate-700 transition hover:border-red-500 hover:text-red-600"
