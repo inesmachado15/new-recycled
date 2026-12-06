@@ -2,12 +2,14 @@
 // Ideia: manter a forma como cada produto já está a ser vendido.
 //  - Se o preço de venda é igual ao PVPr do fornecedor (caso da papelaria), segue o novo PVPr.
 //  - Caso contrário, mantém a mesma relação preço/custo que o produto tem hoje.
-//  - Sem histórico, usa as margens dos scripts da loja (35% consumíveis, 25% resto).
+//  - Sem histórico, usa a regra base da loja: custo × (1 + margem) × 1,23 (IVA),
+//    com 30% nos consumíveis e 10% nas impressoras; papelaria segue o PVPr.
 // Nunca sugere menos do que custo × 1,10.
 
 export const MARGEM_MINIMA = 0.10;
-const MARGENS_PADRAO = { Tinteiros: 0.35, Toners: 0.35, "Consumíveis": 0.35 };
-const MARGEM_PADRAO = 0.25;
+const IVA = 1.23;
+const MARGENS_PADRAO = { Tinteiros: 0.30, Toners: 0.30, "Consumíveis": 0.30, Impressoras: 0.10 };
+const MARGEM_PADRAO = 0.30;
 
 export function arred2(x) {
   return Math.round(x * 100) / 100;
@@ -48,10 +50,13 @@ export function sugerirPreco({ categoria, custoAntigo, custoNovo, precoAtual, pv
     };
   }
 
-  // 3) Sem histórico → margem por categoria
+  // 3) Sem histórico → papelaria ao PVPr; resto custo × (1 + margem) × IVA
+  if (categoria === "Papelaria" && pvprNovo > 0) {
+    return { preco: comMinimo(pvprNovo), regra: "pvpr" };
+  }
   const margem = MARGENS_PADRAO[categoria] ?? MARGEM_PADRAO;
   return {
-    preco: comMinimo(terminar99(custoNovo * (1 + margem))),
-    regra: `margem ${Math.round(margem * 100)}%`,
+    preco: comMinimo(arred2(custoNovo * (1 + margem) * IVA)),
+    regra: `margem ${Math.round(margem * 100)}% + IVA`,
   };
 }

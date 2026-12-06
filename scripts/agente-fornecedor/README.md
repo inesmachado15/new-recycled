@@ -21,9 +21,12 @@ O agente nunca muda preços nem ativa ou desativa produtos. Só o faz quando apr
 | Descrições | O produto não tem descrição (até 25 por semana) | Usa o texto, que podes traduzir antes |
 
 ### Como é sugerido o preço
-- Se o produto é vendido ao PVPr do fornecedor (a maior parte da papelaria), segue o novo PVPr.
-- Se não, mantém a mesma relação preço/custo que o produto já tem (por exemplo, custo × 1,60).
-- Nunca fica abaixo do custo × 1,10.
+Regras atuais da loja (vistas nos produtos a 6/12/2026):
+- Papelaria: preço = PVPr do fornecedor.
+- Toners, tinteiros e consumíveis: base de custo × 1,30 × 1,23 (30% de margem + IVA). Os mais caros têm margens mais baixas, ajustadas à mão.
+- Impressoras: custo × 1,10 × 1,23.
+
+O agente mantém a relação preço/custo que cada produto já tem (assim respeita os ajustes manuais) e segue o PVPr quando o produto é vendido ao PVPr. Só usa as regras base em produtos sem histórico. Nunca sugere menos do que custo × 1,10.
 
 ### Proteções
 - Se mais de 40% dos preços mudarem na mesma semana, o agente assume que leu mal (bloqueio do site) e não cria propostas de preço.
