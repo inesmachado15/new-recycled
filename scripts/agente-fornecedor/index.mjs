@@ -38,9 +38,9 @@ const SEM_DESCRICOES = process.argv.includes("--sem-descricoes");
 const BASE = "https://muchocartucho.es";
 const LOGIN_URL = `${BASE}/es/login/`;
 const CATEGORIAS = [
-  { nome: "Consumíveis", url: `${BASE}/es/catalogo/Tinta-Toner/1/`, maxPaginas: 600 },
+  { nome: "Consumíveis", url: `${BASE}/es/catalogo/Tinta-Toner/1/`, maxPaginas: 800 },
   { nome: "Equipamento", url: `${BASE}/es/catalogo/impresoras-escaneres/104/`, maxPaginas: 60 },
-  { nome: "Papelaria", url: `${BASE}/es/catalogo/papeleria-material-oficina/113/`, maxPaginas: 1400 },
+  { nome: "Papelaria", url: `${BASE}/es/catalogo/papeleria-oficina/113/`, maxPaginas: 1600 },
 ];
 const ESPERA_MIN_MS = 3000;
 const ESPERA_MAX_MS = 5000;
@@ -179,7 +179,7 @@ async function lerPagina(page, url, nomeDiagnostico) {
   const resp = await page.goto(url, { waitUntil: "networkidle", timeout: 60000 }).catch(async () =>
     page.goto(url, { waitUntil: "domcontentloaded", timeout: 45000 })
   );
-  await page.waitForSelector(".linea_prod_rb", { timeout: 15000 }).catch(() => {});
+  await page.waitForSelector("article.cat-tarjeta, .linea_prod_rb", { timeout: 15000 }).catch(() => {});
   const status = resp ? resp.status() : 0;
   const html = (await page.content()).toLowerCase();
   if (page.url().includes("/login") || (html.includes("iniciar sesión") && !html.includes("parte_entera"))) {
@@ -193,10 +193,10 @@ async function lerPagina(page, url, nomeDiagnostico) {
   const cartoes = await page.evaluate(extrairCartoes);
   if (cartoes.length === 0) {
     const n = await page.evaluate(() => ({
-      linhas: document.querySelectorAll(".linea_prod_rb").length,
+      linhas: document.querySelectorAll("article.cat-tarjeta, .linea_prod_rb").length,
       links: document.querySelectorAll('a[href*="/producto/"]').length,
     }));
-    log(`  ⚠ 0 produtos (status ${status}, .linea_prod_rb=${n.linhas}, links de produto=${n.links})`);
+    log(`  ⚠ 0 produtos (status ${status}, cartões=${n.linhas}, links de produto=${n.links})`);
     await guardarDiagnostico(page, `vazia-${nomeDiagnostico}`);
   }
   return { estado: "ok", cartoes };
