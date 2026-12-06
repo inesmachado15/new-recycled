@@ -38,9 +38,9 @@ const SEM_DESCRICOES = process.argv.includes("--sem-descricoes");
 const BASE = "https://muchocartucho.es";
 const LOGIN_URL = `${BASE}/es/login/`;
 const CATEGORIAS = [
-  { nome: "Consumíveis", url: `${BASE}/es/catalogo/Tinta-Toner/1/`, maxPaginas: 600 },
+  { nome: "Consumíveis", url: `${BASE}/es/catalogo/Tinta-Toner/1/`, maxPaginas: 800 },
   { nome: "Equipamento", url: `${BASE}/es/catalogo/impresoras-escaneres/104/`, maxPaginas: 60 },
-  { nome: "Papelaria", url: `${BASE}/es/catalogo/papeleria-material-oficina/113/`, maxPaginas: 1400 },
+  { nome: "Papelaria", url: `${BASE}/es/catalogo/papeleria-oficina/113/`, maxPaginas: 1600 },
 ];
 const ESPERA_MIN_MS = 3000;
 const ESPERA_MAX_MS = 5000;
@@ -149,25 +149,57 @@ async function fazerLogin(page, email, password) {
   if (page.url().toLowerCase().includes("/login")) {
     throw new Error("Login no Muchocartucho falhou — confirma MUCHO_EMAIL e MUCHO_PASSWORD.");
   }
-  log("✅ Sessão iniciada no Muchocartucho");
+  const textoConta = (await page.content()).toLowerCase();
+  const pareceLogado = /cerrar sesi[oó]n|mi cuenta|terminar sess[aã]o|minha conta|logout|salir/.test(textoConta);
+  log(`✅ Formulário de login enviado (url: ${page.url()}, sinais de sessão: ${pareceLogado ? "sim" : "não"})`);
+  if (!pareceLogado) await guardarDiagnostico(page, "depois-do-login");
 }
 
 function urlPagina(base, n) {
   return n === 1 ? base : `${base}pagina_${n}/`;
 }
 
-async function lerPagina(page, url) {
-  const resp = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 45000 });
-  await page.waitForSelector(".linea_prod_rb", { timeout: 8000 }).catch(() => {});
+let diagnosticos = 0;
+
+async function guardarDiagnostico(page, nome) {
+  if (diagnosticos >= 4) return;
+  diagnosticos++;
+  try {
+    const pasta = path.join(RAIZ, "agente-output");
+    mkdirSync(pasta, { recursive: true });
+    writeFileSync(path.join(pasta, `${nome}.html`), await page.content());
+    await page.screenshot({ path: path.join(pasta, `${nome}.png`), fullPage: true });
+    log(`  🔍 diagnóstico guardado: ${nome} (url: ${page.url()}, título: ${await page.title()})`);
+  } catch (e) {
+    log(`  (não foi possível guardar diagnóstico: ${e.message})`);
+  }
+}
+
+async function lerPagina(page, url, nomeDiagnostico) {
+  const resp = await page.goto(url, { waitUntil: "networkidle", timeout: 60000 }).catch(async () =>
+    page.goto(url, { waitUntil: "domcontentloaded", timeout: 45000 })
+  );
+  await page.waitForSelector("article.cat-tarjeta, .linea_prod_rb", { timeout: 15000 }).catch(() => {});
   const status = resp ? resp.status() : 0;
   const html = (await page.content()).toLowerCase();
   if (page.url().includes("/login") || (html.includes("iniciar sesión") && !html.includes("parte_entera"))) {
+    await guardarDiagnostico(page, `sessao-${nomeDiagnostico}`);
     return { estado: "sessao" };
   }
   if ([403, 429, 503].includes(status) || SINAIS_BLOQUEIO.some((s) => html.includes(s))) {
+    await guardarDiagnostico(page, `bloqueio-${nomeDiagnostico}`);
     return { estado: "bloqueio", status };
   }
-  return { estado: "ok", cartoes: await page.evaluate(extrairCartoes) };
+  const cartoes = await page.evaluate(extrairCartoes);
+  if (cartoes.length === 0) {
+    const n = await page.evaluate(() => ({
+      linhas: document.querySelectorAll("article.cat-tarjeta, .linea_prod_rb").length,
+      links: document.querySelectorAll('a[href*="/producto/"]').length,
+    }));
+    log(`  ⚠ 0 produtos (status ${status}, cartões=${n.linhas}, links de produto=${n.links})`);
+    await guardarDiagnostico(page, `vazia-${nomeDiagnostico}`);
+  }
+  return { estado: "ok", cartoes };
 }
 
 // ── leitura do catálogo do fornecedor ────────────────────────────────────────
@@ -194,7 +226,7 @@ async function lerFornecedor(page, prazo) {
 
       let r;
       try {
-        r = await lerPagina(page, urlPagina(cat.url, n));
+        r = await lerPagina(page, urlPagina(cat.url, n), `${cat.nome}-p${n}`.replace(/[^\w-]/g, ""));
       } catch (e) {
         r = { estado: "erro", erro: e.message };
       }
