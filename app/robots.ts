@@ -5,7 +5,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/admin", "/api/", "/conta", "/carrinho", "/finalizar", "/teste-supabase"],
+      disallow: ["/admin", "/api/", "/conta", "/carrinho", "/finalizar"],
     },
     sitemap: "https://www.new-recycled.pt/sitemap.xml",
   };

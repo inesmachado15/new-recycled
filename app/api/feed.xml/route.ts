@@ -1,7 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 
-export const dynamic = "force-dynamic";
-export const revalidate = 0;
+// Gerado no máximo uma vez por hora (antes era gerado a cada pedido e demorava ~9 s)
+export const revalidate = 3600;
 
 const BASE_URL = "https://www.new-recycled.pt";
 const SHOP_NAME = "New &amp; Recycled";
