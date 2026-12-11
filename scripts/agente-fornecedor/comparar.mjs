@@ -51,7 +51,8 @@ export function criarPropostas(loja, vistos, completo, notas) {
         propostas.push({ product_id: p.id, kind: "com_stock", old_value: "inativo", new_value: "em stock" });
       }
 
-      if (semImagem(p.image_url) && f.imagem) {
+      // nunca propor a imagem genérica do fornecedor (nofoto.jpg) como "imagem nova"
+      if (semImagem(p.image_url) && f.imagem && !semImagem(f.imagem)) {
         propostas.push({ product_id: p.id, kind: "imagem", old_value: p.image_url || null, new_value: f.imagem });
       }
 
