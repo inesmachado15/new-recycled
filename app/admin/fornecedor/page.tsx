@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabaseClient";
+import { fetchAutenticado } from "@/lib/fetchAutenticado";
 
 type Tipo = "preco" | "sem_stock" | "com_stock" | "imagem" | "descricao" | "desaparecido";
 
@@ -284,11 +285,10 @@ export default function AdminFornecedorPage() {
     }
 
     if (aprovar && feitas > 0) {
-      fetch("/api/revalidate", {
+      fetchAutenticado("/api/revalidate", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "x-revalidate-secret": process.env.NEXT_PUBLIC_REVALIDATE_SECRET || "",
         },
         body: JSON.stringify({}),
       }).catch(() => {});
