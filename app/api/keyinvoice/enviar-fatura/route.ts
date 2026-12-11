@@ -1,10 +1,14 @@
 import { NextResponse } from "next/server";
+import { exigirAdmin } from "@/lib/autorizacaoApi";
 import {
   autenticarKeyInvoice,
   chamarMetodoKeyInvoice,
 } from "@/lib/keyinvoice";
 
 export async function POST(request: Request) {
+  const autorizacao = await exigirAdmin(request);
+  if (!autorizacao.ok) return autorizacao.resposta;
+
   try {
     const body = await request.json();
 

@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabaseClient";
+import { fetchAutenticado } from "@/lib/fetchAutenticado";
 
 type EncomendaItem = {
   id: string;
@@ -626,7 +627,7 @@ export default function AdminPage() {
   }
 
   async function emitirEEnviarFaturaAutomatica(orderId: string) {
-    const respostaEmissao = await fetch("/api/keyinvoice/emitir-fatura", {
+    const respostaEmissao = await fetchAutenticado("/api/keyinvoice/emitir-fatura", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -665,7 +666,7 @@ export default function AdminPage() {
       );
     }
 
-    const respostaEnvio = await fetch("/api/keyinvoice/enviar-fatura-gmail", {
+    const respostaEnvio = await fetchAutenticado("/api/keyinvoice/enviar-fatura-gmail", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -769,7 +770,7 @@ export default function AdminPage() {
     const metodo = encomenda.payment_preference || "";
     if (metodo === "Referência Multibanco" && totalFinal > 0) {
       try {
-        await fetch("/api/ifthenpay/multibanco", {
+        await fetchAutenticado("/api/ifthenpay/multibanco", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ orderId: encomenda.id, amount: totalFinal }),
@@ -779,7 +780,7 @@ export default function AdminPage() {
       }
     } else if (metodo === "MB WAY" && totalFinal > 0) {
       try {
-        await fetch("/api/ifthenpay/mbway", {
+        await fetchAutenticado("/api/ifthenpay/mbway", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -794,7 +795,7 @@ export default function AdminPage() {
       }
     }
 
-    const respostaEmail = await fetch("/api/emails/encomenda-aprovada", {
+    const respostaEmail = await fetchAutenticado("/api/emails/encomenda-aprovada", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -894,7 +895,7 @@ export default function AdminPage() {
       )
     );
 
-    const resposta = await fetch("/api/emails/encomenda-preparacao", {
+    const resposta = await fetchAutenticado("/api/emails/encomenda-preparacao", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -982,7 +983,7 @@ export default function AdminPage() {
       )
     );
 
-    const resposta = await fetch("/api/emails/encomenda-enviada", {
+    const resposta = await fetchAutenticado("/api/emails/encomenda-enviada", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -1150,7 +1151,7 @@ export default function AdminPage() {
 
     if (passouParaPago) {
       try {
-        const respostaEmail = await fetch("/api/emails/pagamento-confirmado", {
+        const respostaEmail = await fetchAutenticado("/api/emails/pagamento-confirmado", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -1269,7 +1270,7 @@ export default function AdminPage() {
   async function apagarEncomenda(id: string) {
     if (!confirm("Tens a certeza que queres apagar esta encomenda? Esta ação não pode ser desfeita.")) return;
 
-    const res = await fetch("/api/admin/apagar-encomenda", {
+    const res = await fetchAutenticado("/api/admin/apagar-encomenda", {
       method: "DELETE",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ orderId: id }),

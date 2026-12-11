@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { exigirDonoOuAdmin } from "@/lib/autorizacaoApi";
 import { createClient } from "@supabase/supabase-js";
 
 const supabaseAdmin = createClient(
@@ -9,6 +10,8 @@ const supabaseAdmin = createClient(
 export async function POST(req: NextRequest) {
   try {
     const { orderId, amount, phone, email } = await req.json();
+    const autorizacao = await exigirDonoOuAdmin(req, "orders", orderId);
+    if (!autorizacao.ok) return autorizacao.resposta;
 
     if (!orderId || !amount || !phone) {
       return NextResponse.json({ error: "orderId, amount e phone obrigatórios" }, { status: 400 });

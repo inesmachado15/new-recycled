@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabaseClient";
+import { fetchAutenticado } from "@/lib/fetchAutenticado";
 
 type Utilizador = {
   id: string;
@@ -585,7 +586,7 @@ export default function ContaPage() {
 
   async function enviarEmailDevolucaoCriada(returnRequestId: string) {
     try {
-      const resposta = await fetch("/api/emails/devolucao-criada", {
+      const resposta = await fetchAutenticado("/api/emails/devolucao-criada", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
