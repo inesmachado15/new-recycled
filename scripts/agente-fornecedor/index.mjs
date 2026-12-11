@@ -136,6 +136,11 @@ async function abrirBrowser() {
     userAgent:
       "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
   });
+  // Não descarregar imagens, vídeos nem tipos de letra: menos pedidos ao fornecedor
+  // (o endereço da imagem continua a ser lido do HTML)
+  await context.route("**/*", (route) =>
+    ["image", "media", "font"].includes(route.request().resourceType()) ? route.abort() : route.continue()
+  );
   const page = await context.newPage();
   return { browser, page };
 }
@@ -205,7 +210,9 @@ async function lerPagina(page, url, nomeDiagnostico) {
   }
   if ([403, 429, 503].includes(status) || SINAIS_BLOQUEIO.some((s) => html.includes(s))) {
     await guardarDiagnostico(page, `bloqueio-${nomeDiagnostico}`);
-    return { estado: "bloqueio", status };
+    // a página 429 diz quanto esperar: "Espera 13 minutos antes de volver a intentarlo"
+    const m = html.match(/espera\s+(\d+)\s+minuto/);
+    return { estado: "bloqueio", status, minutos: m ? Number(m[1]) : null };
   }
   const cartoes = await page.evaluate(extrairCartoes);
   if (cartoes.length === 0) {
@@ -256,13 +263,15 @@ async function lerFornecedor(page, prazo) {
       }
 
       if (r.estado === "bloqueio") {
-        log(`  ⚠ página ${n}: bloqueio ${r.status || ""}`);
+        log(`  ⚠ página ${n}: bloqueio ${r.status || ""}${r.minutos ? ` (o fornecedor pede ${r.minutos} min)` : ""}`);
         if (bloqueiosSeguidos >= ESPERAS_BLOQUEIO_MIN.length) {
           notas.push(`Bloqueado pelo fornecedor em ${cat.nome}, página ${n}, mesmo depois de esperar cerca de 1 hora.`);
           completo = false;
           return { vistos, paginas, completo, notas };
         }
-        const minutos = ESPERAS_BLOQUEIO_MIN[bloqueiosSeguidos++];
+        // espera o que o fornecedor pede (+2 min de margem), ou a próxima espera da lista
+        const pedido = r.minutos ? r.minutos + 2 : 0;
+        const minutos = Math.max(pedido, ESPERAS_BLOQUEIO_MIN[bloqueiosSeguidos++]);
         if (Date.now() + minutos * 60000 > prazo) {
           notas.push(`Bloqueado em ${cat.nome}, página ${n}, sem tempo para esperar mais.`);
           completo = false;
