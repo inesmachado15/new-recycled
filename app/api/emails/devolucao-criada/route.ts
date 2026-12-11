@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { exigirDonoOuAdmin } from "@/lib/autorizacaoApi";
 import { createClient } from "@supabase/supabase-js";
 import {
   enviarEmail,
@@ -125,6 +126,8 @@ export async function POST(request: Request) {
   try {
     const body = await request.json();
     const returnRequestId = body.returnRequestId;
+    const autorizacao = await exigirDonoOuAdmin(request, "return_requests", returnRequestId);
+    if (!autorizacao.ok) return autorizacao.resposta;
 
     if (!returnRequestId) {
       return NextResponse.json(

@@ -1,10 +1,14 @@
 import { NextResponse } from "next/server";
+import { exigirAdmin } from "@/lib/autorizacaoApi";
 import {
   autenticarKeyInvoice,
   chamarMetodoKeyInvoice,
 } from "@/lib/keyinvoice";
 
 export async function GET(request: Request) {
+  const autorizacao = await exigirAdmin(request);
+  if (!autorizacao.ok) return autorizacao.resposta;
+
   try {
     const { searchParams } = new URL(request.url);
     const nome = searchParams.get("nome") || "";

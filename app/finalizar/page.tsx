@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabaseClient";
+import { fetchAutenticado } from "@/lib/fetchAutenticado";
 
 type CarrinhoItem = {
   id: string;
@@ -458,7 +459,7 @@ export default function FinalizarPage() {
     // Iniciar pagamento Ifthenpay
     const ismbway = dados.payment_preference === "MB WAY";
     try {
-      const respostaPagamento = await fetch(
+      const respostaPagamento = await fetchAutenticado(
         ismbway ? "/api/ifthenpay/mbway" : "/api/ifthenpay/multibanco",
         {
           method: "POST",
@@ -479,7 +480,7 @@ export default function FinalizarPage() {
 
     // Enviar email com dados de pagamento ao cliente
     try {
-      await fetch("/api/emails/encomenda-aprovada", {
+      await fetchAutenticado("/api/emails/encomenda-aprovada", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ orderId }),
@@ -490,7 +491,7 @@ export default function FinalizarPage() {
 
     // Notificar admin
     try {
-      await fetch("/api/emails/encomenda-criada", {
+      await fetchAutenticado("/api/emails/encomenda-criada", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ orderId }),

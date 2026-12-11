@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { exigirAdmin } from "@/lib/autorizacaoApi";
 import { createClient } from "@supabase/supabase-js";
 import {
   enviarEmail,
@@ -361,6 +362,9 @@ async function libertarBloqueioEmailEnvio(orderId: string) {
 }
 
 export async function POST(request: Request) {
+  const autorizacao = await exigirAdmin(request);
+  if (!autorizacao.ok) return autorizacao.resposta;
+
   let orderIdParaDesbloquear: string | null = null;
 
   try {

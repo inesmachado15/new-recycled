@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { exigirAdmin } from "@/lib/autorizacaoApi";
 import { createClient } from "@supabase/supabase-js";
 
 const supabaseAdmin = createClient(
@@ -7,6 +8,9 @@ const supabaseAdmin = createClient(
 );
 
 export async function DELETE(req: NextRequest) {
+  const autorizacao = await exigirAdmin(req);
+  if (!autorizacao.ok) return autorizacao.resposta;
+
   const { orderId } = await req.json();
 
   if (!orderId) {
