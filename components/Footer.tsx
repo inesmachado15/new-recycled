@@ -6,7 +6,7 @@ const linksLoja = [
   { href: "/produtos?categoria=Tinteiros", label: "Tinteiros" },
   { href: "/produtos?categoria=Consumíveis", label: "Consumíveis" },
   { href: "/produtos?categoria=Papelaria", label: "Papelaria" },
-  { href: "/produtos?categoria=Equipamento de Escritório", label: "Equipamento" },
+  { href: "/produtos?categoria=Impressoras", label: "Impressoras" },
   { href: "/como-encomendar", label: "Como encomendar?" },
   { href: "/contacto", label: "Contacto" },
 ];
