@@ -41,6 +41,13 @@ type Execucao = {
   store_products_matched: number;
   changes_created: number;
   notes: string | null;
+  parte: string | null;
+};
+
+const NOMES_PARTE: Record<string, string> = {
+  consumiveis: "Consumíveis e Impressoras",
+  papelaria: "Papelaria",
+  tudo: "Catálogo completo",
 };
 
 const TIPOS: { id: Tipo; nome: string; explicacao: string }[] = [
@@ -320,7 +327,7 @@ export default function AdminFornecedorPage() {
         <p className="mt-6 text-sm font-bold uppercase tracking-[0.3em] text-green-700">Administração</p>
         <h1 className="mt-3 text-4xl font-black tracking-tight sm:text-5xl">Agente do fornecedor</h1>
         <p className="mt-4 max-w-2xl text-slate-600">
-          Todas as semanas o agente lê o Muchocartucho e deixa aqui o que mudou. Nada muda na loja até aprovares.
+          Ao domingo o agente lê os consumíveis e as impressoras do Muchocartucho, à quarta a papelaria, e deixa aqui o que mudou. Nada muda na loja até aprovares.
         </p>
 
         <div className="mt-8 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
@@ -329,6 +336,7 @@ export default function AdminFornecedorPage() {
             <div className="mt-2 text-sm text-slate-700">
               <p>
                 <span className="font-bold">{dataCurta(execucao.started_at)}</span> ·{" "}
+                {execucao.parte && NOMES_PARTE[execucao.parte] && <>{NOMES_PARTE[execucao.parte]} · </>}
                 <span
                   className={
                     execucao.status === "concluida"

@@ -2,10 +2,19 @@ name: Agente do fornecedor
 
 on:
   schedule:
-    # Domingo às 03:17 UTC (madrugada em Lisboa)
+    # Domingo às 03:17 UTC (madrugada em Lisboa): consumíveis e impressoras
     - cron: "17 3 * * 0"
+    # Quarta às 03:17 UTC: papelaria
+    - cron: "17 3 * * 3"
   workflow_dispatch:
     inputs:
+      parte:
+        description: "Que parte do catálogo ler"
+        type: choice
+        options:
+          - consumiveis
+          - papelaria
+        default: consumiveis
       teste:
         description: "Modo teste (2 páginas por categoria, não grava nada)"
         type: boolean
@@ -44,8 +53,10 @@ jobs:
           ADMIN_ORDER_EMAIL: ${{ secrets.ADMIN_ORDER_EMAIL }}
           NEXT_PUBLIC_SITE_URL: https://www.new-recycled.pt
           MAX_MINUTOS: "320"
+          # à quarta (cron "17 3 * * 3") lê a papelaria; ao domingo os consumíveis; à mão, a parte escolhida
+          PARTE: ${{ github.event_name == 'workflow_dispatch' && inputs.parte || (github.event.schedule == '17 3 * * 3' && 'papelaria' || 'consumiveis') }}
         # Browser com janela (num ecrã virtual): o site bloqueia mais o modo headless
-        run: xvfb-run --auto-servernum node scripts/agente-fornecedor/index.mjs ${{ inputs.teste && '--teste' || '' }}
+        run: xvfb-run --auto-servernum node scripts/agente-fornecedor/index.mjs --parte="$PARTE" ${{ inputs.teste && '--teste' || '' }}
 
       - name: Guardar resultado
         if: always()

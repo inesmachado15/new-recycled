@@ -80,3 +80,24 @@ export function criarPropostas(loja, vistos, completo, notas) {
   return { propostas, atualizacoes, paraDescricao, associados };
 }
 
+// Leitura dividida em partes (ex.: domingo consumíveis, quarta papelaria).
+// Um produto ativo só "desapareceu" se não foi visto agora nem na leitura completa
+// da outra parte (que começou em `desde`). Assim um produto arrumado noutra categoria
+// no fornecedor nunca é dado como desaparecido por engano.
+export function propostasDesaparecidos(loja, vistos, desde, notas) {
+  const limite = new Date(desde).getTime();
+  const desaparecidos = loja.todos.filter((p) => {
+    if (!p.active || vistos.has(idDoUrl(p.mucho_url))) return false;
+    const visto = p.supplier_checked_at ? new Date(p.supplier_checked_at).getTime() : 0;
+    return visto < limite;
+  });
+  const ativos = loja.todos.filter((p) => p.active).length;
+  if (desaparecidos.length > ativos * LIMITE_DESAPARECIDOS) {
+    notas.push(`${desaparecidos.length} produtos ativos não apareceram no fornecedor — demasiados, não proposto.`);
+    return [];
+  }
+  return desaparecidos.map((p) => ({
+    product_id: p.id, kind: "desaparecido", old_value: "ativo", new_value: "não encontrado no fornecedor",
+  }));
+}
+
