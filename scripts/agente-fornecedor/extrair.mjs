@@ -66,3 +66,12 @@ export function extrairDescricao() {
   const txt = (el?.innerText || "").replace(/\n{3,}/g, "\n\n").trim();
   return txt.slice(0, 1500);
 }
+
+// Data de reposição na página do produto: "Mas stock: 30-01-2027" → "2027-01-30" (ou null)
+export function extrairDataStock() {
+  const txt = (document.body?.innerText || "").replace(/\s+/g, " ");
+  const m = txt.match(/m[aá]s\s*stock\s*:?\s*(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})/i);
+  if (!m) return null;
+  const [, d, mes, ano] = m;
+  return `${ano}-${mes.padStart(2, "0")}-${d.padStart(2, "0")}`;
+}

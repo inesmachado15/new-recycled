@@ -41,12 +41,19 @@ type Execucao = {
   store_products_matched: number;
   changes_created: number;
   notes: string | null;
+  parte: string | null;
+};
+
+const NOMES_PARTE: Record<string, string> = {
+  consumiveis: "Consumíveis e Impressoras",
+  papelaria: "Papelaria",
+  tudo: "Catálogo completo",
 };
 
 const TIPOS: { id: Tipo; nome: string; explicacao: string }[] = [
   { id: "preco", nome: "Preços", explicacao: "O custo ou o PVPr mudou no fornecedor. Aprovar atualiza o custo e o preço de venda." },
-  { id: "sem_stock", nome: "Esgotados", explicacao: "Esgotou no fornecedor. Aprovar desativa o produto na loja." },
-  { id: "com_stock", nome: "Voltaram", explicacao: "Voltou a ter stock no fornecedor. Aprovar reativa o produto." },
+  { id: "sem_stock", nome: "Esgotados", explicacao: "Esgotou no fornecedor sem reposição prevista até fevereiro (os que voltam até fevereiro ficam na loja). Aprovar desativa o produto." },
+  { id: "com_stock", nome: "Voltaram", explicacao: "Voltou a ter stock no fornecedor. Confirma o custo e o preço antes de aprovar: aprovar reativa o produto com o preço indicado." },
   { id: "desaparecido", nome: "Desaparecidos", explicacao: "Já não aparece no catálogo do fornecedor. Aprovar desativa o produto." },
   { id: "imagem", nome: "Imagens", explicacao: "Produto sem imagem na loja e com imagem no fornecedor. Aprovar usa a imagem do fornecedor." },
   { id: "descricao", nome: "Descrições", explicacao: "Produto sem descrição. O texto vem em espanhol: revê e traduz antes de aprovar." },
@@ -133,7 +140,7 @@ export default function AdminFornecedorPage() {
     setSelecionadas(new Set());
     const iniciais: Record<string, string> = {};
     for (const p of lista) {
-      if (p.kind === "preco" && p.suggested_price !== null) iniciais[p.id] = String(p.suggested_price);
+      if ((p.kind === "preco" || p.kind === "com_stock") && p.suggested_price !== null) iniciais[p.id] = String(p.suggested_price);
       if (p.kind === "descricao") iniciais[p.id] = p.new_value || "";
     }
     setEdicoes(iniciais);
@@ -211,8 +218,19 @@ export default function AdminFornecedorPage() {
       case "sem_stock":
       case "desaparecido":
         return { active: false };
-      case "com_stock":
-        return { active: true };
+      case "com_stock": {
+        if (p.suggested_price === null) return { active: true };
+        const preco = Number(String(edicoes[p.id] ?? "").replace(",", "."));
+        if (!preco || preco <= 0) return "preço inválido";
+        if (p.new_cost && preco < p.new_cost) return "preço abaixo do custo";
+        const campos: Record<string, unknown> = { active: true, price: preco, price_text: precoTexto(preco) };
+        if (p.new_cost) {
+          campos.supplier_price = p.new_cost;
+          if (p.old_cost && p.old_cost !== p.new_cost) campos.previous_supplier_price = p.old_cost;
+        }
+        if (p.new_pvpr) campos.pvpr = p.new_pvpr;
+        return campos;
+      }
       case "imagem":
         return { image_url: p.new_value };
       case "descricao": {
@@ -257,7 +275,7 @@ export default function AdminFornecedorPage() {
         decided_at: agora,
         decided_by: emailUtilizador,
       };
-      if (aprovar && p.kind === "preco") registo.suggested_price = Number(String(edicoes[p.id]).replace(",", "."));
+      if (aprovar && (p.kind === "preco" || (p.kind === "com_stock" && p.suggested_price !== null))) registo.suggested_price = Number(String(edicoes[p.id]).replace(",", "."));
       if (aprovar && p.kind === "descricao") registo.new_value = (edicoes[p.id] || "").trim();
 
       const { error } = await supabase.from("supplier_changes").update(registo).eq("id", p.id);
@@ -320,7 +338,7 @@ export default function AdminFornecedorPage() {
         <p className="mt-6 text-sm font-bold uppercase tracking-[0.3em] text-green-700">Administração</p>
         <h1 className="mt-3 text-4xl font-black tracking-tight sm:text-5xl">Agente do fornecedor</h1>
         <p className="mt-4 max-w-2xl text-slate-600">
-          Todas as semanas o agente lê o Muchocartucho e deixa aqui o que mudou. Nada muda na loja até aprovares.
+          Ao domingo o agente lê os consumíveis e as impressoras do Muchocartucho, à quarta a papelaria, e deixa aqui o que mudou. Nada muda na loja até aprovares.
         </p>
 
         <div className="mt-8 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
@@ -329,6 +347,7 @@ export default function AdminFornecedorPage() {
             <div className="mt-2 text-sm text-slate-700">
               <p>
                 <span className="font-bold">{dataCurta(execucao.started_at)}</span> ·{" "}
+                {execucao.parte && NOMES_PARTE[execucao.parte] && <>{NOMES_PARTE[execucao.parte]} · </>}
                 <span
                   className={
                     execucao.status === "concluida"
@@ -412,7 +431,7 @@ export default function AdminFornecedorPage() {
           {propostas.map((p) => {
             const prod = p.products;
             const variacao =
-              p.kind === "preco" && p.old_cost && p.new_cost
+              (p.kind === "preco" || p.kind === "com_stock") && p.old_cost && p.new_cost
                 ? ((p.new_cost - p.old_cost) / p.old_cost) * 100
                 : null;
 
@@ -449,7 +468,7 @@ export default function AdminFornecedorPage() {
                       )}
                     </div>
 
-                    {p.kind === "preco" && (
+                    {(p.kind === "preco" || (p.kind === "com_stock" && p.suggested_price !== null)) && (
                       <div className="mt-3 flex flex-wrap items-end gap-x-6 gap-y-3 text-sm">
                         <div>
                           <p className="text-xs text-slate-500">Custo</p>
@@ -476,7 +495,9 @@ export default function AdminFornecedorPage() {
                           <p>{euros(p.old_price)}</p>
                         </div>
                         <label className="block">
-                          <span className="text-xs text-slate-500">Novo preço ({p.new_value})</span>
+                          <span className="text-xs text-slate-500">
+                            {p.kind === "com_stock" ? "Preço ao reativar" : `Novo preço (${p.new_value})`}
+                          </span>
                           <input
                             inputMode="decimal"
                             value={edicoes[p.id] ?? ""}

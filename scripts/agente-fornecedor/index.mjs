@@ -24,14 +24,16 @@ import nodemailer from "nodemailer";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
-import { extrairCartoes, extrairDescricao } from "./extrair.mjs";
-import { criarPropostas, idDoUrl } from "./comparar.mjs";
+import { extrairCartoes, extrairDescricao, extrairDataStock } from "./extrair.mjs";
+import { criarPropostas, idDoUrl, propostasDesaparecidos, decidirEsgotado, REPOSICAO_ATE } from "./comparar.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = path.join(__dirname, "..", "..");
 
 const TESTE = process.argv.includes("--teste");
 const SEM_DESCRICOES = process.argv.includes("--sem-descricoes");
+// --parte=consumiveis (domingo) | --parte=papelaria (quarta) | sem opção = tudo
+const PARTE = (process.argv.find((a) => a.startsWith("--parte=")) || "--parte=tudo").split("=")[1];
 
 // ── configuração ─────────────────────────────────────────────────────────────
 
@@ -42,9 +44,25 @@ const CATEGORIAS = [
   { nome: "Equipamento", url: `${BASE}/es/catalogo/impresoras-escaneres/104/`, maxPaginas: 60 },
   { nome: "Papelaria", url: `${BASE}/es/catalogo/papeleria-oficina/113/`, maxPaginas: 1600 },
 ];
-const ESPERA_MIN_MS = 3000;
-const ESPERA_MAX_MS = 5000;
+const PARTES = {
+  consumiveis: { nome: "Consumíveis e Impressoras", categorias: ["Consumíveis", "Equipamento"], outra: "papelaria" },
+  papelaria: { nome: "Papelaria", categorias: ["Papelaria"], outra: "consumiveis" },
+  tudo: { nome: "Catálogo completo", categorias: ["Consumíveis", "Equipamento", "Papelaria"], outra: null },
+};
+if (!PARTES[PARTE]) {
+  console.error(`❌ Parte desconhecida: ${PARTE} (usa consumiveis, papelaria ou tudo)`);
+  process.exit(1);
+}
+const CATEGORIAS_DA_PARTE = CATEGORIAS.filter((c) => PARTES[PARTE].categorias.includes(c.nome));
+
+// Ritmo: o Muchocartucho responde 429 "Demasiadas peticiones" se formos depressa demais
+const ESPERA_MIN_MS = 6000;
+const ESPERA_MAX_MS = 9000;
+const PAUSA_CADA_PAGINAS = 60;
+const PAUSA_MS = 3 * 60000;
+const ESPERAS_BLOQUEIO_MIN = [5, 10, 20, 30]; // depois disto desiste (≈ 1 hora)
 const MAX_ERROS_SEGUIDOS = 10;
+const MAX_DATAS_STOCK = 250; // páginas de produto abertas por leitura para ler a data "Mas stock"
 const MAX_DESCRICOES = 25; // páginas de produto abertas por semana para descrições em falta
 
 const SINAIS_BLOQUEIO = [
@@ -90,7 +108,7 @@ async function carregarProdutosLoja(supabase) {
   for (let offset = 0; ; offset += 1000) {
     const { data, error } = await supabase
       .from("products")
-      .select("id, name, category, price, pvpr, supplier_price, active, image_url, description, mucho_url, supplier_in_stock, supplier_image_url")
+      .select("id, name, category, price, pvpr, supplier_price, active, image_url, description, mucho_url, supplier_in_stock, supplier_image_url, supplier_checked_at")
       .not("mucho_url", "is", null)
       .order("id")
       .range(offset, offset + 999);
@@ -119,6 +137,11 @@ async function abrirBrowser() {
     userAgent:
       "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
   });
+  // Não descarregar imagens, vídeos nem tipos de letra: menos pedidos ao fornecedor
+  // (o endereço da imagem continua a ser lido do HTML)
+  await context.route("**/*", (route) =>
+    ["image", "media", "font"].includes(route.request().resourceType()) ? route.abort() : route.continue()
+  );
   const page = await context.newPage();
   return { browser, page };
 }
@@ -188,7 +211,9 @@ async function lerPagina(page, url, nomeDiagnostico) {
   }
   if ([403, 429, 503].includes(status) || SINAIS_BLOQUEIO.some((s) => html.includes(s))) {
     await guardarDiagnostico(page, `bloqueio-${nomeDiagnostico}`);
-    return { estado: "bloqueio", status };
+    // a página 429 diz quanto esperar: "Espera 13 minutos antes de volver a intentarlo"
+    const m = html.match(/espera\s+(\d+)\s+minuto/);
+    return { estado: "bloqueio", status, minutos: m ? Number(m[1]) : null };
   }
   const cartoes = await page.evaluate(extrairCartoes);
   if (cartoes.length === 0) {
@@ -210,9 +235,10 @@ async function lerFornecedor(page, prazo) {
   let completo = true;
   const notas = [];
 
-  for (const cat of CATEGORIAS) {
+  for (const cat of CATEGORIAS_DA_PARTE) {
     const maxPaginas = TESTE ? 2 : cat.maxPaginas;
     let errosSeguidos = 0;
+    let bloqueiosSeguidos = 0;
     let semNovos = 0;
     let fimNatural = false;
     log(`📂 ${cat.nome}`);
@@ -237,21 +263,47 @@ async function lerFornecedor(page, prazo) {
         return { vistos, paginas, completo, notas };
       }
 
+      if (r.estado === "bloqueio") {
+        log(`  ⚠ página ${n}: bloqueio ${r.status || ""}${r.minutos ? ` (o fornecedor pede ${r.minutos} min)` : ""}`);
+        if (bloqueiosSeguidos >= ESPERAS_BLOQUEIO_MIN.length) {
+          notas.push(`Bloqueado pelo fornecedor em ${cat.nome}, página ${n}, mesmo depois de esperar cerca de 1 hora.`);
+          completo = false;
+          return { vistos, paginas, completo, notas };
+        }
+        // espera o que o fornecedor pede (+2 min de margem), ou a próxima espera da lista
+        const pedido = r.minutos ? r.minutos + 2 : 0;
+        const minutos = Math.max(pedido, ESPERAS_BLOQUEIO_MIN[bloqueiosSeguidos++]);
+        if (Date.now() + minutos * 60000 > prazo) {
+          notas.push(`Bloqueado em ${cat.nome}, página ${n}, sem tempo para esperar mais.`);
+          completo = false;
+          return { vistos, paginas, completo, notas };
+        }
+        log(`  ⏸ a esperar ${minutos} min antes de tentar outra vez`);
+        await esperar(minutos * 60000);
+        n--; // volta a tentar a mesma página
+        continue;
+      }
+
       if (r.estado !== "ok") {
         errosSeguidos++;
         log(`  ⚠ página ${n}: ${r.estado} ${r.status || r.erro || ""}`);
         if (errosSeguidos >= MAX_ERROS_SEGUIDOS) {
-          notas.push(`${MAX_ERROS_SEGUIDOS} erros/bloqueios seguidos em ${cat.nome}, página ${n}.`);
+          notas.push(`${MAX_ERROS_SEGUIDOS} erros seguidos em ${cat.nome}, página ${n}.`);
           completo = false;
           return { vistos, paginas, completo, notas };
         }
-        await esperar(r.estado === "bloqueio" ? 60000 : 10000);
+        await esperar(10000);
         n--; // volta a tentar a mesma página
         continue;
       }
 
       errosSeguidos = 0;
+      bloqueiosSeguidos = 0;
       paginas++;
+      if (!TESTE && paginas % PAUSA_CADA_PAGINAS === 0) {
+        log(`  ☕ pausa de ${PAUSA_MS / 60000} min (${paginas} páginas lidas)`);
+        await esperar(PAUSA_MS);
+      }
       if (r.cartoes.length === 0) {
         fimNatural = true;
         break;
@@ -297,6 +349,38 @@ async function lerFornecedor(page, prazo) {
   return { vistos, paginas, completo: completo && !TESTE, notas };
 }
 
+// Esgotados: abre a página de cada produto para ler "Mas stock". Reposição até fevereiro → fica na loja;
+// sem data ou depois → proposta de desativar. Os que não der tempo para ler não geram proposta.
+async function decidirEsgotados(page, lista, propostas, atualizacoes, notas, prazo) {
+  let mantidos = 0, propostos = 0, porLer = 0;
+  const mantidosIds = [];
+  const porId = new Map(atualizacoes.map((a) => [a.id, a]));
+  for (const [i, { produto, url }] of lista.entries()) {
+    if (i >= MAX_DATAS_STOCK || Date.now() > prazo) { porLer = lista.length - i; break; }
+    let data;
+    try {
+      await page.goto(url, { waitUntil: "domcontentloaded", timeout: 45000 });
+      data = await page.evaluate(extrairDataStock);
+    } catch {
+      porLer++;
+      await esperaAleatoria();
+      continue;
+    }
+    const atualizacao = porId.get(produto.id);
+    if (atualizacao) atualizacao.supplier_restock_date = data;
+    const decisao = decidirEsgotado(data);
+    if (decisao.manter) { mantidos++; mantidosIds.push(produto.id); }
+    else {
+      propostas.push({ product_id: produto.id, kind: "sem_stock", old_value: "ativo", new_value: decisao.texto });
+      propostos++;
+    }
+    await esperaAleatoria();
+  }
+  if (porLer) notas.push(`${porLer} produtos esgotados ficaram por verificar (data de reposição) — ficam para a próxima leitura.`);
+  log(`📅 Esgotados: ${mantidos} ficam (reposição até ${REPOSICAO_ATE}), ${propostos} propostos para desativar, ${porLer} por ler`);
+  return mantidosIds;
+}
+
 async function buscarDescricoes(page, lista, propostas) {
   let n = 0;
   for (const { produto, url } of lista.slice(0, MAX_DESCRICOES)) {
@@ -315,7 +399,7 @@ async function buscarDescricoes(page, lista, propostas) {
   return n;
 }
 
-async function gravar(supabase, runId, propostas, atualizacoes) {
+async function gravar(supabase, runId, propostas, atualizacoes, mantidosIds = []) {
   // estado visto no fornecedor (colunas próprias do agente)
   for (const lote of emLotes(atualizacoes, 25)) {
     await Promise.all(
@@ -337,6 +421,15 @@ async function gravar(supabase, runId, propostas, atualizacoes) {
         .eq("status", "pendente").eq("kind", kind).in("product_id", lote);
       if (error) throw new Error(`Erro a substituir propostas: ${error.message}`);
     }
+  }
+
+  // esgotados com reposição até fevereiro: retirar propostas antigas de desativar
+  for (const lote of emLotes(mantidosIds, 200)) {
+    const { error } = await supabase
+      .from("supplier_changes")
+      .update({ status: "substituida", decided_at: new Date().toISOString(), decided_by: "agente" })
+      .eq("status", "pendente").eq("kind", "sem_stock").in("product_id", lote);
+    if (error) throw new Error(`Erro a retirar propostas de esgotados: ${error.message}`);
   }
 
   for (const lote of emLotes(propostas.map((p) => ({ ...p, run_id: runId })), 500)) {
@@ -375,8 +468,8 @@ async function enviarResumo({ estado, resumo, notas, erro }) {
     from: `Agente New & Recycled <${user}>`,
     to: para,
     subject: erro
-      ? "⚠️ Agente do fornecedor: erro"
-      : `Agente do fornecedor: ${resumo.total} propostas (${estado})`,
+      ? `⚠️ Agente do fornecedor (${PARTES[PARTE].nome}): erro`
+      : `Agente do fornecedor (${PARTES[PARTE].nome}): ${resumo.total} propostas (${estado})`,
     text: linhas.join("\n"),
   });
   log(`📧 Resumo enviado para ${para}`);
@@ -400,10 +493,11 @@ async function main() {
   let browser;
 
   if (TESTE) log("🧪 Modo teste — 2 páginas por categoria, nada é gravado");
+  log(`🧩 Parte: ${PARTES[PARTE].nome}`);
 
   try {
     if (!TESTE) {
-      const { data, error } = await supabase.from("supplier_runs").insert({}).select("id").single();
+      const { data, error } = await supabase.from("supplier_runs").insert({ parte: PARTE }).select("id").single();
       if (error) throw new Error(`Erro a registar execução: ${error.message}`);
       runId = data.id;
     }
@@ -419,7 +513,28 @@ async function main() {
     notas.push(...leitura.notas);
     log(`📦 ${leitura.vistos.size} produtos lidos em ${leitura.paginas} páginas (completo: ${leitura.completo})`);
 
-    const { propostas, atualizacoes, paraDescricao, associados } = criarPropostas(loja, leitura.vistos, leitura.completo, notas);
+    const { propostas, atualizacoes, paraDescricao, esgotados, associados } = criarPropostas(
+      loja, leitura.vistos, PARTE === "tudo" && leitura.completo, notas
+    );
+
+    // Desaparecidos numa leitura por partes: só quando esta parte e a outra (últimos 8 dias) ficaram completas
+    if (PARTE !== "tudo" && leitura.completo && !TESTE) {
+      const oitoDias = new Date(Date.now() - 8 * 86400000).toISOString();
+      const { data: outra, error } = await supabase
+        .from("supplier_runs").select("started_at")
+        .eq("parte", PARTES[PARTE].outra).eq("status", "concluida").gte("started_at", oitoDias)
+        .order("started_at", { ascending: false }).limit(1);
+      if (error) throw new Error(`Erro a ler execuções anteriores: ${error.message}`);
+      if (outra?.length) {
+        propostas.push(...propostasDesaparecidos(loja, leitura.vistos, outra[0].started_at, notas));
+      } else {
+        notas.push(`Desaparecidos: ficam para quando a parte ${PARTES[PARTES[PARTE].outra].nome} também tiver uma leitura completa.`);
+      }
+    }
+
+    const mantidosIds = esgotados.length
+      ? await decidirEsgotados(b.page, esgotados, propostas, atualizacoes, notas, prazo)
+      : [];
 
     if (!SEM_DESCRICOES && paraDescricao.length && Date.now() < prazo) {
       const n = await buscarDescricoes(b.page, paraDescricao, propostas);
@@ -444,7 +559,7 @@ async function main() {
       return;
     }
 
-    await gravar(supabase, runId, propostas, atualizacoes);
+    await gravar(supabase, runId, propostas, atualizacoes, mantidosIds);
     const estado = leitura.completo ? "concluida" : "incompleta";
     await supabase.from("supplier_runs").update({
       finished_at: new Date().toISOString(), status: estado,
