@@ -1,0 +1,9 @@
+-- Aplicado no Supabase a 2026-12-11 (migração precos_encomendas_no_servidor).
+-- Ver definição completa das funções preco_item_do_catalogo, recalcular_total_encomenda
+-- e recalcular_total_apos_itens no Supabase (Database → Functions).
+-- Resumo:
+--  * order_items BEFORE INSERT (clientes): preço/nome/referência/marca vêm da tabela products;
+--    só em encomendas "Aprovada - aguarda pagamento" + pagamento "Pendente"; quantidade 1–999.
+--  * order_items AFTER INSERT: recalcula subtotal, portes (3,75 € < 60 €; grátis ≥ 60 €) e total.
+--  * recalcular_total_apos_itens só atua em pedidos de clientes (role authenticated/anon, não admin).
+--  * As rotas /api/ifthenpay/* usam orders.total_amount da base de dados, não o valor do browser.

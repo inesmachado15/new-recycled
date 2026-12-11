@@ -9,9 +9,15 @@ const supabaseAdmin = createClient(
 
 export async function POST(req: NextRequest) {
   try {
-    const { orderId, amount, phone, email } = await req.json();
+    const { orderId, phone, email } = await req.json();
     const autorizacao = await exigirDonoOuAdmin(req, "orders", orderId);
     if (!autorizacao.ok) return autorizacao.resposta;
+
+    // O valor a pagar vem SEMPRE da encomenda na base de dados (calculado pelo Supabase),
+    // nunca do browser.
+    const { data: encomendaValor } = await supabaseAdmin
+      .from("orders").select("total_amount").eq("id", String(orderId || "")).maybeSingle();
+    const amount = Number(encomendaValor?.total_amount || 0);
 
     if (!orderId || !amount || !phone) {
       return NextResponse.json({ error: "orderId, amount e phone obrigatórios" }, { status: 400 });
