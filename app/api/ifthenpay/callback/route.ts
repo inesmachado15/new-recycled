@@ -10,7 +10,7 @@ export async function GET(req: NextRequest) {
   try {
     const { searchParams } = req.nextUrl;
     const key = searchParams.get("key");
-    const orderId = searchParams.get("orderId");
+    let orderId = searchParams.get("orderId");
     const amount = searchParams.get("amount");
 
     // Verificar chave anti-phishing
@@ -22,6 +22,21 @@ export async function GET(req: NextRequest) {
 
     if (!orderId) {
       return new NextResponse("orderId em falta", { status: 400 });
+    }
+
+    // A Ifthenpay pode devolver o código curto (UUID sem hífens, 15 caracteres) enviado na criação do pagamento.
+    if (!orderId.includes("-")) {
+      const curto = orderId.toLowerCase();
+      const { data: pendentes } = await supabaseAdmin
+        .from("orders")
+        .select("id")
+        .neq("status", "Confirmado")
+        .order("created_at", { ascending: false })
+        .limit(500);
+      const encontrada = (pendentes || []).find((o) =>
+        String(o.id).replace(/-/g, "").startsWith(curto)
+      );
+      if (encontrada) orderId = String(encontrada.id);
     }
 
     // Verificar se a encomenda existe e se o valor bate certo
@@ -71,9 +86,12 @@ export async function GET(req: NextRequest) {
     // Enviar email de pagamento confirmado ao cliente
     const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
     if (siteUrl) {
-      fetch(`${siteUrl}/api/emails/pagamento-confirmado`, {
+      await fetch(`${siteUrl}/api/emails/pagamento-confirmado`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "x-callback-key": process.env.IFTHENPAY_ANTI_PHISHING_KEY || "",
+        },
         body: JSON.stringify({ orderId }),
       }).catch((err) => console.error("Erro ao enviar email pagamento confirmado:", err));
     }

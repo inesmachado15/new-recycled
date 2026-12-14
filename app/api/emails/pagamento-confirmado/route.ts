@@ -137,8 +137,13 @@ function emailPagamentoConfirmadoHtml(order: OrderData) {
 }
 
 export async function POST(request: Request) {
-  const autorizacao = await exigirAdmin(request);
-  if (!autorizacao.ok) return autorizacao.resposta;
+  const chaveCallback = process.env.IFTHENPAY_ANTI_PHISHING_KEY;
+  const chamadaDoCallback =
+    !!chaveCallback && request.headers.get("x-callback-key") === chaveCallback;
+  if (!chamadaDoCallback) {
+    const autorizacao = await exigirAdmin(request);
+    if (!autorizacao.ok) return autorizacao.resposta;
+  }
 
   try {
     const body = await request.json();

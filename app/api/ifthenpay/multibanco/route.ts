@@ -28,7 +28,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "IFTHENPAY_MB_KEY não configurado" }, { status: 500 });
     }
 
-    const callbackUrl = `${process.env.NEXT_PUBLIC_SITE_URL}/api/ifthenpay/callback?orderId=${orderId}`;
+    const callbackUrl = `${process.env.NEXT_PUBLIC_SITE_URL}/api/ifthenpay/callback?orderId=${orderId}&key=${encodeURIComponent(process.env.IFTHENPAY_ANTI_PHISHING_KEY || "")}`;
 
     const shortOrderId = orderId.replace(/-/g, "").slice(0, 15);
 
