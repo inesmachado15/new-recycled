@@ -109,11 +109,11 @@ function prepararPayloadClienteKeyInvoice(order: OrderData) {
 }
 
 async function criarOuObterClienteKeyInvoice(sid: string, order: OrderData) {
-  if (order.customer_type !== "Empresa") {
+  const nifLimpo = limparNif(order.nif);
+
+  if (order.customer_type !== "Empresa" && !validarNif(order.nif)) {
     return null;
   }
-
-  const nifLimpo = limparNif(order.nif);
 
   if (!validarNif(order.nif)) {
     throw new Error(
@@ -188,7 +188,7 @@ function prepararPayloadFaturaRecibo(order: OrderData, idCliente?: string | null
       : [];
 
   const dadosCliente =
-    idCliente && order.customer_type === "Empresa"
+    idCliente
       ? {
           IdClient: idCliente,
         }
