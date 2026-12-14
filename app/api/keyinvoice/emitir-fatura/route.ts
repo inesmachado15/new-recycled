@@ -160,13 +160,17 @@ function prepararPayloadFaturaRecibo(order: OrderData, idCliente?: string | null
   const genericProductId =
     process.env.KEYINVOICE_GENERIC_PRODUCT_ID || "ONLINE";
 
+  // A KeyInvoice espera preços sem IVA; os preços da loja já incluem IVA.
+  const taxa = 1 + Number(process.env.KEYINVOICE_TAX_RATE || "0.23");
+  const semIva = (valor: number) => (valor / taxa).toFixed(4);
+
   const dataHoje = hojeFormatoKeyInvoice();
 
   const linhasProdutos = order.order_items.map((item) => ({
     IdProduct: genericProductId,
     ProductName: item.product_name,
     Qty: String(item.quantity),
-    Price: String(obterPrecoUnitario(item)),
+    Price: semIva(obterPrecoUnitario(item)),
     IdTax: idTax,
   }));
 
@@ -177,7 +181,7 @@ function prepararPayloadFaturaRecibo(order: OrderData, idCliente?: string | null
             IdProduct: genericProductId,
             ProductName: "Portes de envio",
             Qty: "1",
-            Price: String(Number(order.shipping_cost || 0)),
+            Price: semIva(Number(order.shipping_cost || 0)),
             IdTax: idTax,
           },
         ]
