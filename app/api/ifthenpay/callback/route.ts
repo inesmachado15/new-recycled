@@ -30,7 +30,7 @@ export async function GET(req: NextRequest) {
       const { data: pendentes } = await supabaseAdmin
         .from("orders")
         .select("id")
-        .neq("status", "Confirmado")
+        .neq("payment_status", "Pago")
         .order("created_at", { ascending: false })
         .limit(500);
       const encontrada = (pendentes || []).find((o) =>
@@ -42,7 +42,7 @@ export async function GET(req: NextRequest) {
     // Verificar se a encomenda existe e se o valor bate certo
     const { data: encomenda, error: erroLeitura } = await supabaseAdmin
       .from("orders")
-      .select("id, total_amount, status")
+      .select("id, total_amount, status, payment_status")
       .eq("id", orderId)
       .single();
 
@@ -51,7 +51,7 @@ export async function GET(req: NextRequest) {
       return new NextResponse("Encomenda não encontrada", { status: 404 });
     }
 
-    if (encomenda.status === "Confirmado") {
+    if (encomenda.payment_status === "Pago") {
       // Pagamento já foi processado anteriormente — responder OK sem duplicar
       return new NextResponse("OK", { status: 200 });
     }
@@ -72,7 +72,7 @@ export async function GET(req: NextRequest) {
       .from("orders")
       .update({
         payment_status: "Pago",
-        status: "Confirmado",
+        status: "Pago",
       })
       .eq("id", orderId);
 

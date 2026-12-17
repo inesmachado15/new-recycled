@@ -1060,6 +1060,7 @@ export default function AdminPage() {
     if (
       paymentStatusAtualizado === "Pago" &&
       encomenda.status !== "Aprovada - aguarda pagamento" &&
+      encomenda.status !== "Confirmado" &&
       encomenda.status !== "Pago" &&
       encomenda.status !== "Em preparação" &&
       encomenda.status !== "Enviado" &&
@@ -1195,6 +1196,27 @@ export default function AdminPage() {
           "Estado da encomenda atualizado e email de pagamento confirmado enviado, mas houve erro na emissão/envio da Fatura-Recibo."
         );
         setErro(message);
+        return;
+      }
+    }
+
+    // Pagamento confirmado automaticamente pela Ifthenpay: a fatura sai quando a encomenda avança.
+    if (
+      !passouParaPago &&
+      pagamentoAnterior === "Pago" &&
+      !encomenda.keyinvoice_doc_num &&
+      (novoEstado === "Em preparação" || novoEstado === "Enviado")
+    ) {
+      try {
+        const numeroFatura = await emitirEEnviarFaturaAutomatica(id);
+        mensagens.push(`Fatura-Recibo ${numeroFatura} emitida e enviada ao cliente.`);
+      } catch (error) {
+        setMensagem(
+          "Estado da encomenda atualizado, mas houve erro na emissão/envio da Fatura-Recibo."
+        );
+        setErro(
+          error instanceof Error ? error.message : "Erro desconhecido ao emitir/enviar fatura."
+        );
         return;
       }
     }
