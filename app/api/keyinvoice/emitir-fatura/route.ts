@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { exigirAdmin } from "@/lib/autorizacaoApi";
-import { createClient } from "@supabase/supabase-js";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import {
   autenticarKeyInvoice,
   chamarMetodoKeyInvoice,
@@ -214,7 +214,7 @@ function prepararPayloadFaturaRecibo(order: OrderData, idCliente?: string | null
   };
 }
 
-async function obterEncomenda(supabaseAdmin: any, orderId: string) {
+async function obterEncomenda(supabaseAdmin: SupabaseClient, orderId: string) {
   const { data: order, error: orderError } = await supabaseAdmin
     .from("orders")
     .select(
@@ -332,7 +332,7 @@ function validarEncomendaParaFatura(order: OrderData) {
   }
 }
 
-async function bloquearEmissaoFatura(supabaseAdmin: any, orderId: string) {
+async function bloquearEmissaoFatura(supabaseAdmin: SupabaseClient, orderId: string) {
   const { data, error } = await supabaseAdmin
     .from("orders")
     .update({
@@ -352,7 +352,7 @@ async function bloquearEmissaoFatura(supabaseAdmin: any, orderId: string) {
 }
 
 async function libertarBloqueioEmissaoFatura(
-  supabaseAdmin: any,
+  supabaseAdmin: SupabaseClient,
   orderId: string
 ) {
   const { error } = await supabaseAdmin
@@ -375,7 +375,7 @@ async function guardarDadosFaturaNoSupabase({
   docNum,
   fullDocNumber,
 }: {
-  supabaseAdmin: any;
+  supabaseAdmin: SupabaseClient;
   orderId: string;
   docType: string;
   docSeries: string;
@@ -405,7 +405,7 @@ export async function POST(request: Request) {
   const autorizacao = await exigirAdmin(request);
   if (!autorizacao.ok) return autorizacao.resposta;
 
-  let supabaseAdminParaDesbloquear: any = null;
+  let supabaseAdminParaDesbloquear: SupabaseClient | null = null;
   let orderIdParaDesbloquear: string | null = null;
 
   try {

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { supabase } from "@/lib/supabaseClient";
@@ -163,12 +164,12 @@ export default function ConfirmacaoEncomendaPage() {
 
           <p className="mt-4 text-sm text-red-600">{erro}</p>
 
-          <a
+          <Link
             href="/produtos"
             className="mt-6 inline-flex rounded-full bg-green-700 px-6 py-3 text-sm font-bold text-white transition hover:bg-green-800"
           >
             Voltar aos produtos
-          </a>
+          </Link>
         </section>
       </main>
     );
@@ -319,19 +320,19 @@ export default function ConfirmacaoEncomendaPage() {
               Os portes são de 3,75€ ou grátis em compras iguais ou superiores a 60€.
             </p>
 
-            <a
+            <Link
               href="/conta"
               className="mt-6 flex w-full justify-center rounded-full bg-green-700 px-6 py-4 text-sm font-bold text-white transition hover:bg-green-800"
             >
               Ir para a minha conta
-            </a>
+            </Link>
 
-            <a
+            <Link
               href="/produtos"
               className="mt-3 flex w-full justify-center rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-bold text-slate-700 transition hover:border-green-700 hover:text-green-700"
             >
               Continuar a ver produtos
-            </a>
+            </Link>
           </aside>
         </div>
       </section>

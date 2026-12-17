@@ -94,7 +94,7 @@ export default function TermosPage() {
               5. Produtos sob consulta
             </h2>
             <p className="mt-2">
-              Produtos assinalados como "sob consulta" não podem ser pagos
+              Produtos assinalados como “sob consulta” não podem ser pagos
               automaticamente através do site. O preço, disponibilidade e
               condições de fornecimento serão confirmados directamente com o
               cliente antes da encomenda avançar.
