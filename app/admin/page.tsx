@@ -219,6 +219,7 @@ export default function AdminPage() {
 
   const [erro, setErro] = useState("");
   const [mensagem, setMensagem] = useState("");
+  const [semEmail, setSemEmail] = useState(false);
 
   const encomendasFiltradas = useMemo(() => {
     return encomendas;
@@ -961,7 +962,7 @@ export default function AdminPage() {
       return;
     }
 
-    if (novoEstado === "Aprovada - aguarda pagamento") {
+    if (novoEstado === "Aprovada - aguarda pagamento" && !semEmail) {
       await aprovarEncomenda(encomenda);
       return;
     }
@@ -1048,7 +1049,7 @@ export default function AdminPage() {
 
     const mensagens: string[] = ["Estado da encomenda atualizado."];
 
-    if (passouParaPago) {
+    if (passouParaPago && !semEmail) {
       try {
         const respostaEmail = await fetchAutenticado("/api/emails/pagamento-confirmado", {
           method: "POST",
@@ -1100,6 +1101,7 @@ export default function AdminPage() {
 
     // Pagamento confirmado automaticamente pela Ifthenpay: a fatura sai quando a encomenda avança.
     if (
+      !semEmail &&
       !passouParaPago &&
       pagamentoAnterior === "Pago" &&
       !encomenda.keyinvoice_doc_num &&
@@ -1119,7 +1121,7 @@ export default function AdminPage() {
       }
     }
 
-    if (novoEstado === "Em preparação") {
+    if (novoEstado === "Em preparação" && !semEmail) {
       const resultadoPreparacao = await enviarEmailPreparacao(id);
 
       if (!resultadoPreparacao.sucesso) {
@@ -1131,7 +1133,7 @@ export default function AdminPage() {
       mensagens.push(resultadoPreparacao.mensagem);
     }
 
-    if (novoEstado === "Enviado") {
+    if (novoEstado === "Enviado" && !semEmail) {
       const resultadoEnvio = await enviarEmailEnvio(id);
 
       if (!resultadoEnvio.sucesso) {
@@ -1949,6 +1951,16 @@ export default function AdminPage() {
                             </option>
                           ))}
                         </select>
+
+                        <label className="mt-3 flex items-center gap-2 text-sm text-slate-700">
+                          <input
+                            type="checkbox"
+                            checked={semEmail}
+                            onChange={(event) => setSemEmail(event.target.checked)}
+                            className="h-4 w-4"
+                          />
+                          Mudar o estado sem enviar email ao cliente (nem fatura)
+                        </label>
 
                         <div className="mt-4 space-y-3">
                           {encomenda.status === "A aguardar aprovação" && (
