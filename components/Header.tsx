@@ -75,9 +75,14 @@ export default function Header() {
     };
   }, []);
 
-  useEffect(() => {
+  // mudou de página: fecha o menu (ajustado durante o render, sem efeito em cascata)
+  const [pathnameAnterior, setPathnameAnterior] = useState(pathname);
+  if (pathname !== pathnameAnterior) {
+    setPathnameAnterior(pathname);
     setMenuAberto(false);
+  }
 
+  useEffect(() => {
     window.scrollTo({
       top: 0,
       left: 0,
