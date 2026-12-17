@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Suspense, useEffect, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { supabase } from "@/lib/supabaseClient";
 
 type Produto = {
@@ -236,27 +236,44 @@ export default function ProdutosPage() {
   );
 }
 
+function lerEstadoDoUrl(searchParams: URLSearchParams | ReturnType<typeof useSearchParams>) {
+  return {
+    pagina: Math.max(1, parseInt(searchParams.get("page") || "1", 10) || 1),
+    filtros: {
+      q: (searchParams.get("q") || "").trim(),
+      categoria: valorValido(searchParams.get("categoria"), categorias, "Todas"),
+      marca: searchParams.get("marca") || "Todas",
+      disponibilidade: valorValido(searchParams.get("disponibilidade"), disponibilidades, "Todos"),
+      ordenacao: valorValido(searchParams.get("ordem"), ordenacoes, "Destaques primeiro"),
+      tipo: valorValido(searchParams.get("tipo"), tiposCartuchoToner, "Todos"),
+    } as Filtros,
+  };
+}
+
 function ProdutosConteudo() {
-  const router = useRouter();
   const searchParams = useSearchParams();
 
-  // os filtros e a página vêm sempre do URL — reagem ao botão "Voltar" do browser
-  const pagina = Math.max(1, parseInt(searchParams.get("page") || "1", 10) || 1);
-  const pesquisa = searchParams.get("q") || "";
-  const categoria = valorValido(searchParams.get("categoria"), categorias, "Todas");
-  const marca = searchParams.get("marca") || "Todas";
-  const disponibilidade = valorValido(searchParams.get("disponibilidade"), disponibilidades, "Todos");
-  const ordenacao = valorValido(searchParams.get("ordem"), ordenacoes, "Destaques primeiro");
-  const tipoCartuchoToner = valorValido(searchParams.get("tipo"), tiposCartuchoToner, "Todos");
+  // Os filtros vivem no estado da página (resposta imediata) e são copiados para o
+  // endereço com history.replaceState, sem passar pela navegação do Next — assim
+  // sobrevivem ao "Voltar" e podem ser partilhados, sem depender do router.
+  const textoUrl = searchParams.toString();
+  const [estado, setEstado] = useState(() => lerEstadoDoUrl(searchParams));
+  const [textoUrlAnterior, setTextoUrlAnterior] = useState(textoUrl);
+  if (textoUrl !== textoUrlAnterior) {
+    // o URL mudou por fora (paginação, Voltar, link do cabeçalho): segue o URL
+    setTextoUrlAnterior(textoUrl);
+    setEstado(lerEstadoDoUrl(searchParams));
+  }
 
-  const filtros: Filtros = {
+  const { pagina, filtros } = estado;
+  const {
     q: pesquisa,
     categoria,
     marca,
     disponibilidade,
     ordenacao,
     tipo: tipoCartuchoToner,
-  };
+  } = filtros;
 
   // marca vinda de um link (ex.: página do produto) que não está na lista
   const opcoesMarca = marcas.some((m) => m.toLowerCase() === marca.toLowerCase())
@@ -276,9 +293,9 @@ function ProdutosConteudo() {
   const [pesquisaInput, setPesquisaInput] = useState(pesquisa);
   const [pesquisaAnterior, setPesquisaAnterior] = useState(pesquisa);
   if (pesquisa !== pesquisaAnterior) {
-    // a pesquisa mudou no URL (Voltar, link do cabeçalho, limpar): acompanha a caixa
+    // a pesquisa mudou (Voltar, link do cabeçalho, limpar): acompanha a caixa
     setPesquisaAnterior(pesquisa);
-    setPesquisaInput(pesquisa);
+    if (pesquisaInput.trim() !== pesquisa) setPesquisaInput(pesquisa);
   }
 
   const aCarregar = resultado.chave !== chave;
@@ -293,19 +310,21 @@ function ProdutosConteudo() {
 
   // mudar um filtro volta sempre à página 1
   function mudarFiltros(alteracoes: Partial<Filtros>) {
-    router.replace(construirUrl({ ...filtros, ...alteracoes }, 1), { scroll: false });
+    const novosFiltros = { ...filtros, ...alteracoes };
+    setEstado({ pagina: 1, filtros: novosFiltros });
+    window.history.replaceState(null, "", construirUrl(novosFiltros, 1));
   }
 
   useEffect(() => {
-    if (pesquisaInput.trim() === pesquisa.trim()) return;
+    if (pesquisaInput.trim() === pesquisa) return;
     const temporizador = setTimeout(() => {
-      router.replace(construirUrl({ ...filtros, q: pesquisaInput }, 1), { scroll: false });
+      mudarFiltros({ q: pesquisaInput.trim() });
     }, 500);
     return () => clearTimeout(temporizador);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pesquisaInput]);
 
-  // carrega os produtos sempre que o URL muda; respostas atrasadas de pedidos antigos são ignoradas
+  // carrega os produtos sempre que os filtros ou a página mudam; respostas atrasadas de pedidos antigos são ignoradas
   useEffect(() => {
     let ativo = true;
     const filtrosPedido: Filtros = {
@@ -375,7 +394,7 @@ function ProdutosConteudo() {
 
   function limparFiltros() {
     setPesquisaInput("");
-    router.replace(construirUrl(filtrosPorOmissao, 1), { scroll: false });
+    mudarFiltros(filtrosPorOmissao);
   }
 
   function renderPaginacao() {
