@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabaseClient";
@@ -159,7 +160,7 @@ export default function AdminDevolucoesPage() {
   return;
 }
 
-const pedidosNormalizados = (data || []).map((pedido: any) => ({
+const pedidosNormalizados = (data || []).map((pedido: Record<string, unknown> & { orders: unknown }) => ({
   ...pedido,
   orders: Array.isArray(pedido.orders) ? pedido.orders[0] || null : pedido.orders,
 }));
@@ -328,12 +329,12 @@ setPedidos(pedidosNormalizados as PedidoDevolucao[]);
           </p>
 
           <div className="mt-6 flex flex-wrap gap-3">
-            <a
+            <Link
               href="/"
               className="rounded-full bg-green-700 px-6 py-3 text-sm font-bold text-white transition hover:bg-green-800"
             >
               Voltar ao site
-            </a>
+            </Link>
 
             <button
               onClick={terminarSessao}
@@ -352,12 +353,12 @@ setPedidos(pedidosNormalizados as PedidoDevolucao[]);
       <section className="mx-auto max-w-7xl">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <a
+            <Link
               href="/admin"
               className="text-sm font-bold text-green-700 hover:text-green-800"
             >
               ← Voltar ao painel
-            </a>
+            </Link>
 
             <p className="mt-6 text-sm font-bold uppercase tracking-[0.3em] text-green-700">
               Administração
@@ -539,12 +540,12 @@ setPedidos(pedidosNormalizados as PedidoDevolucao[]);
                     </div>
 
                     <div className="flex flex-wrap gap-3 lg:justify-end">
-                      <a
+                      <Link
                         href="/admin"
                         className="rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 transition hover:border-green-700 hover:text-green-700"
                       >
                         Ver no painel
-                      </a>
+                      </Link>
                     </div>
                   </div>
 
