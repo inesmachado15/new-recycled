@@ -23,7 +23,17 @@ export async function GET() {
   );
 
   // Buscar todos os produtos activos com preço
-  let todos: any[] = [];
+  type ProdutoFeed = {
+    slug: string;
+    name: string;
+    brand: string | null;
+    category: string | null;
+    reference: string | null;
+    price: number | null;
+    image_url: string | null;
+    mucho_url: string | null;
+  };
+  let todos: ProdutoFeed[] = [];
   let from = 0;
   while (true) {
     const { data } = await supabase
@@ -53,7 +63,7 @@ export async function GET() {
         "Papelaria": "Office Supplies",
         "Equipamento de Escritório": "Electronics > Print, Copy, Scan &amp; Fax",
       };
-      const googleCategory = categoryMap[p.category] || "Office Supplies";
+      const googleCategory = categoryMap[p.category ?? ""] || "Office Supplies";
 
       return `  <item>
     <g:id>${escapeXml(p.slug)}</g:id>
