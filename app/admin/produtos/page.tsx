@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabaseClient";
@@ -250,8 +249,6 @@ export default function AdminProdutosPage() {
     });
   }
 
-  // o tipo do construtor de consultas do Supabase muda a cada filtro; aqui fica genérico
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   function aplicarFiltrosBasicos(query: any) {
     const termo = normalizarPesquisa(pesquisa);
 
@@ -726,12 +723,12 @@ export default function AdminProdutosPage() {
           </p>
 
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link
+            <a
               href="/"
               className="rounded-full bg-green-700 px-6 py-3 text-sm font-bold text-white transition hover:bg-green-800"
             >
               Voltar ao site
-            </Link>
+            </a>
 
             <button
               onClick={terminarSessao}
@@ -750,12 +747,12 @@ export default function AdminProdutosPage() {
       <section className="mx-auto max-w-7xl">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <Link
+            <a
               href="/admin"
               className="text-sm font-bold text-green-700 hover:text-green-800"
             >
               ← Voltar ao painel
-            </Link>
+            </a>
 
             <p className="mt-6 text-sm font-bold uppercase tracking-[0.3em] text-green-700">
               Administração

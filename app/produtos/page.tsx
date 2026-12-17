@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Suspense, useEffect, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { supabase } from "@/lib/supabaseClient";
 
 type Produto = {
@@ -85,7 +85,6 @@ const marcas = [
   "Oxford",
   "Carioca",
   "Bismark",
-  "Ricoh",
   "Outras",
 ];
 
@@ -106,128 +105,6 @@ function produtoDisponivel(produto: Produto) {
   return produto.stock > 0 || produto.allow_backorder;
 }
 
-const tiposCartuchoToner = ["Todos", "Original", "Compatível"];
-const categoriasComTipo = ["Todas", "Toners", "Tinteiros", "Consumíveis"];
-
-// marcas com filtro próprio — tudo o resto cai em "Outras"
-const marcasConhecidas = marcas.filter((m) => m !== "Todas" && m !== "Outras");
-
-type Filtros = {
-  q: string;
-  categoria: string;
-  marca: string;
-  disponibilidade: string;
-  ordenacao: string;
-  tipo: string;
-};
-
-const filtrosPorOmissao: Filtros = {
-  q: "",
-  categoria: "Todas",
-  marca: "Todas",
-  disponibilidade: "Todos",
-  ordenacao: "Destaques primeiro",
-  tipo: "Todos",
-};
-
-function valorValido(valor: string | null, lista: string[], omissao: string) {
-  return valor && lista.includes(valor) ? valor : omissao;
-}
-
-// todos os filtros ficam no endereço (URL): sobrevivem ao "Voltar" e podem ser partilhados
-function construirUrl(filtros: Filtros, pagina: number) {
-  const params = new URLSearchParams();
-  if (filtros.q.trim()) params.set("q", filtros.q.trim());
-  if (filtros.categoria !== "Todas") params.set("categoria", filtros.categoria);
-  if (filtros.marca !== "Todas") params.set("marca", filtros.marca);
-  if (filtros.disponibilidade !== "Todos") params.set("disponibilidade", filtros.disponibilidade);
-  if (filtros.ordenacao !== "Destaques primeiro") params.set("ordem", filtros.ordenacao);
-  if (filtros.tipo !== "Todos") params.set("tipo", filtros.tipo);
-  if (pagina > 1) params.set("page", String(pagina));
-  const qs = params.toString();
-  return `/produtos${qs ? `?${qs}` : ""}`;
-}
-
-type ResultadoProdutos = {
-  chave: string;
-  produtos: Produto[];
-  total: number;
-  erro: string;
-};
-
-async function buscarProdutos(filtros: Filtros, pagina: number) {
-  const inicio = (pagina - 1) * PRODUTOS_POR_PAGINA;
-  const fim = inicio + PRODUTOS_POR_PAGINA - 1;
-
-  let query = supabase
-    .from("products")
-    .select(camposProdutos, { count: "exact" })
-    .eq("active", true);
-
-  const termo = filtros.q.trim().replace(/,/g, " ");
-
-  if (termo) {
-    query = query.or(
-      `name.ilike.%${termo}%,category.ilike.%${termo}%,brand.ilike.%${termo}%,reference.ilike.%${termo}%,sku.ilike.%${termo}%,slug.ilike.%${termo}%`
-    );
-  }
-
-  if (filtros.categoria !== "Todas") {
-    query = query.eq("category", filtros.categoria);
-  }
-
-  if (filtros.marca !== "Todas" && filtros.marca !== "Outras") {
-    // ilike: ignora maiúsculas/minúsculas ("XEROX" = "Xerox")
-    query = query.ilike("brand", filtros.marca);
-  }
-
-  if (filtros.marca === "Outras") {
-    const lista = marcasConhecidas.map((m) => `"${m}"`).join(",");
-    query = query.or(`brand.is.null,brand.not.in.(${lista})`);
-  }
-
-  if (filtros.tipo === "Original") {
-    query = query.ilike("name", "%Original%");
-  }
-
-  if (filtros.tipo === "Compatível") {
-    query = query.or("name.ilike.%Compatível%,name.ilike.%Compativel%,name.ilike.%Genérico%,name.ilike.%Generico%");
-  }
-
-  if (filtros.disponibilidade === "Em stock") {
-    query = query.gt("stock", 0);
-  }
-
-  if (filtros.disponibilidade === "Disponível por encomenda") {
-    query = query.lte("stock", 0).eq("allow_backorder", true);
-  }
-
-  if (filtros.disponibilidade === "Todos") {
-    query = query.or("stock.gt.0,allow_backorder.eq.true");
-  }
-
-  if (filtros.ordenacao === "Destaques primeiro") {
-    query = query
-      .order("featured", { ascending: false })
-      .order("category", { ascending: true })
-      .order("name", { ascending: true });
-  } else if (filtros.ordenacao === "Nome A-Z") {
-    query = query.order("name", { ascending: true });
-  } else if (filtros.ordenacao === "Preço crescente") {
-    query = query.order("price", { ascending: true, nullsFirst: false });
-  } else if (filtros.ordenacao === "Preço decrescente") {
-    query = query.order("price", { ascending: false, nullsFirst: false });
-  }
-
-  const { data, error, count } = await query.range(inicio, fim);
-
-  if (error) {
-    return { produtos: [] as Produto[], total: 0, erro: `Erro ao carregar produtos: ${error.message}` };
-  }
-
-  return { produtos: (data || []) as Produto[], total: count || 0, erro: "" };
-}
-
 export default function ProdutosPage() {
   return (
     <Suspense>
@@ -237,101 +114,142 @@ export default function ProdutosPage() {
 }
 
 function ProdutosConteudo() {
-  const router = useRouter();
   const searchParams = useSearchParams();
 
-  // os filtros e a página vêm sempre do URL — reagem ao botão "Voltar" do browser
-  const pagina = Math.max(1, parseInt(searchParams.get("page") || "1", 10) || 1);
-  const pesquisa = searchParams.get("q") || "";
-  const categoria = valorValido(searchParams.get("categoria"), categorias, "Todas");
-  const marca = searchParams.get("marca") || "Todas";
-  const disponibilidade = valorValido(searchParams.get("disponibilidade"), disponibilidades, "Todos");
-  const ordenacao = valorValido(searchParams.get("ordem"), ordenacoes, "Destaques primeiro");
-  const tipoCartuchoToner = valorValido(searchParams.get("tipo"), tiposCartuchoToner, "Todos");
+  const categoriaInicial = searchParams.get("categoria") || "Todas";
+  const marcaInicial = searchParams.get("marca") || "Todas";
+  const qInicial = searchParams.get("q") || "";
+  // página lida directamente do URL — reactiva ao botão "Voltar" do browser
+  const pagina = Math.max(1, parseInt(searchParams.get("page") || "1", 10));
 
-  const filtros: Filtros = {
-    q: pesquisa,
-    categoria,
-    marca,
-    disponibilidade,
-    ordenacao,
-    tipo: tipoCartuchoToner,
-  };
-
-  // marca vinda de um link (ex.: página do produto) que não está na lista
-  const opcoesMarca = marcas.some((m) => m.toLowerCase() === marca.toLowerCase())
-    ? marcas
-    : [...marcas.slice(0, -1), marca, "Outras"];
-
-  const chave = construirUrl(filtros, pagina);
-
-  const [resultado, setResultado] = useState<ResultadoProdutos>({
-    chave: "",
-    produtos: [],
-    total: 0,
-    erro: "",
-  });
+  const [produtos, setProdutos] = useState<Produto[]>([]);
+  const [totalProdutos, setTotalProdutos] = useState(0);
+  const [aCarregar, setACarregar] = useState(true);
+  const [erro, setErro] = useState("");
   const [mensagem, setMensagem] = useState("");
 
-  const [pesquisaInput, setPesquisaInput] = useState(pesquisa);
-  const [pesquisaAnterior, setPesquisaAnterior] = useState(pesquisa);
-  if (pesquisa !== pesquisaAnterior) {
-    // a pesquisa mudou no URL (Voltar, link do cabeçalho, limpar): acompanha a caixa
-    setPesquisaAnterior(pesquisa);
-    setPesquisaInput(pesquisa);
-  }
+  const [pesquisaInput, setPesquisaInput] = useState(qInicial);
+  const [pesquisa, setPesquisa] = useState(qInicial);
+  const [categoria, setCategoria] = useState(
+    categorias.includes(categoriaInicial) ? categoriaInicial : "Todas"
+  );
+  const [marca, setMarca] = useState(
+    marcas.includes(marcaInicial) ? marcaInicial : "Todas"
+  );
+  const [disponibilidade, setDisponibilidade] = useState("Todos");
+  const [ordenacao, setOrdenacao] = useState("Destaques primeiro");
+  const [tipoCartuchoToner, setTipoCartuchoToner] = useState("Todos");
 
-  const aCarregar = resultado.chave !== chave;
-  const produtos = resultado.produtos;
-  const totalProdutos = resultado.total;
-  const erro = resultado.erro;
   const totalPaginas = Math.ceil(totalProdutos / PRODUTOS_POR_PAGINA);
 
   function urlParaPagina(novaPagina: number) {
-    return construirUrl(filtros, novaPagina);
+    const params = new URLSearchParams();
+    if (pesquisa) params.set("q", pesquisa);
+    if (categoria !== "Todas") params.set("categoria", categoria);
+    if (marca !== "Todas") params.set("marca", marca);
+    if (novaPagina > 1) params.set("page", String(novaPagina));
+    const qs = params.toString();
+    return `/produtos${qs ? `?${qs}` : ""}`;
   }
 
-  // mudar um filtro volta sempre à página 1
-  function mudarFiltros(alteracoes: Partial<Filtros>) {
-    router.replace(construirUrl({ ...filtros, ...alteracoes }, 1), { scroll: false });
+  async function carregarProdutos(paginaAtual: number) {
+    setACarregar(true);
+    setErro("");
+
+    const inicio = (paginaAtual - 1) * PRODUTOS_POR_PAGINA;
+    const fim = inicio + PRODUTOS_POR_PAGINA - 1;
+
+    let query = supabase
+      .from("products")
+      .select(camposProdutos, { count: "exact" })
+      .eq("active", true);
+
+    const termo = pesquisa.trim().replace(/,/g, " ");
+
+    if (termo) {
+      query = query.or(
+        `name.ilike.%${termo}%,category.ilike.%${termo}%,brand.ilike.%${termo}%,reference.ilike.%${termo}%,sku.ilike.%${termo}%,slug.ilike.%${termo}%`
+      );
+    }
+
+    if (categoria !== "Todas") {
+      query = query.eq("category", categoria);
+    }
+
+    if (marca !== "Todas" && marca !== "Outras") {
+      query = query.eq("brand", marca);
+    }
+
+    if (marca === "Outras") {
+      const marcasConhecidas = ["HP", "Canon", "Brother", "Epson", "Samsung", "Xerox", "Lexmark", "Konica Minolta", "Kyocera", "OKI", "Panasonic", "Apli", "Dohe", "Milan", "Oxford", "Carioca", "Bismark"];
+      query = query.not("brand", "in", `(${marcasConhecidas.map((m) => `"${m}"`).join(",")})`);
+    }
+
+    if (tipoCartuchoToner === "Original") {
+      query = query.ilike("name", "%Original%");
+    }
+
+    if (tipoCartuchoToner === "Compatível") {
+      query = query.or("name.ilike.%Compatível%,name.ilike.%Compativel%,name.ilike.%Genérico%,name.ilike.%Generico%");
+    }
+
+    if (disponibilidade === "Em stock") {
+      query = query.gt("stock", 0);
+    }
+
+    if (disponibilidade === "Disponível por encomenda") {
+      query = query.lte("stock", 0).eq("allow_backorder", true);
+    }
+
+    if (disponibilidade === "Todos") {
+      query = query.or("stock.gt.0,allow_backorder.eq.true");
+    }
+
+    if (ordenacao === "Destaques primeiro") {
+      query = query
+        .order("featured", { ascending: false })
+        .order("category", { ascending: true })
+        .order("name", { ascending: true });
+    } else if (ordenacao === "Nome A-Z") {
+      query = query.order("name", { ascending: true });
+    } else if (ordenacao === "Preço crescente") {
+      query = query.order("price", { ascending: true, nullsFirst: false });
+    } else if (ordenacao === "Preço decrescente") {
+      query = query.order("price", { ascending: false, nullsFirst: false });
+    }
+
+    const { data, error, count } = await query.range(inicio, fim);
+
+    if (error) {
+      setErro(`Erro ao carregar produtos: ${error.message}`);
+      setProdutos([]);
+      setTotalProdutos(0);
+      setACarregar(false);
+      return;
+    }
+
+    setProdutos((data || []) as Produto[]);
+    setTotalProdutos(count || 0);
+    setACarregar(false);
   }
 
   useEffect(() => {
-    if (pesquisaInput.trim() === pesquisa.trim()) return;
     const temporizador = setTimeout(() => {
-      router.replace(construirUrl({ ...filtros, q: pesquisaInput }, 1), { scroll: false });
+      setPesquisa(pesquisaInput);
     }, 500);
     return () => clearTimeout(temporizador);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pesquisaInput]);
 
-  // carrega os produtos sempre que o URL muda; respostas atrasadas de pedidos antigos são ignoradas
+  // carrega produtos sempre que a página (URL) ou filtros mudam
   useEffect(() => {
-    let ativo = true;
-    const filtrosPedido: Filtros = {
-      q: pesquisa,
-      categoria,
-      marca,
-      disponibilidade,
-      ordenacao,
-      tipo: tipoCartuchoToner,
-    };
-
-    buscarProdutos(filtrosPedido, pagina).then((r) => {
-      if (!ativo) return;
-      setResultado({ chave, ...r });
-
+    carregarProdutos(pagina).then(() => {
       const scrollGuardado = sessionStorage.getItem("produtos_scroll");
       if (scrollGuardado) {
         sessionStorage.removeItem("produtos_scroll");
-        requestAnimationFrame(() => window.scrollTo({ top: parseInt(scrollGuardado, 10) }));
+        window.scrollTo({ top: parseInt(scrollGuardado, 10) });
       }
     });
-
-    return () => {
-      ativo = false;
-    };
-  }, [chave, pagina, pesquisa, categoria, marca, disponibilidade, ordenacao, tipoCartuchoToner]);
+  }, [pagina, pesquisa, categoria, marca, disponibilidade, ordenacao, tipoCartuchoToner]);
 
   function adicionarAoCarrinho(produto: Produto) {
     setMensagem("");
@@ -375,7 +293,12 @@ function ProdutosConteudo() {
 
   function limparFiltros() {
     setPesquisaInput("");
-    router.replace(construirUrl(filtrosPorOmissao, 1), { scroll: false });
+    setPesquisa("");
+    setCategoria("Todas");
+    setMarca("Todas");
+    setDisponibilidade("Todos");
+    setTipoCartuchoToner("Todos");
+    setOrdenacao("Destaques primeiro");
   }
 
   function renderPaginacao() {
@@ -444,7 +367,7 @@ function ProdutosConteudo() {
   }
 
   return (
-    <main className="min-h-screen px-3 py-8 text-slate-900 sm:px-6">
+    <main className="min-h-screen px-6 py-8 text-slate-900">
       <section className="mx-auto max-w-7xl">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
@@ -498,14 +421,7 @@ function ProdutosConteudo() {
               <span className="px-1 text-[11px] font-bold uppercase tracking-wide text-slate-400">Categoria</span>
               <select
                 value={categoria}
-                onChange={(event) => {
-                  const nova = event.target.value;
-                  mudarFiltros(
-                    categoriasComTipo.includes(nova)
-                      ? { categoria: nova }
-                      : { categoria: nova, tipo: "Todos" }
-                  );
-                }}
+                onChange={(event) => setCategoria(event.target.value)}
                 className="rounded-2xl border border-slate-300 px-3 py-2 text-sm outline-none transition focus:border-green-700"
               >
                 {categorias.map((item) => (
@@ -517,10 +433,10 @@ function ProdutosConteudo() {
               <span className="px-1 text-[11px] font-bold uppercase tracking-wide text-slate-400">Marca</span>
               <select
                 value={marca}
-                onChange={(event) => mudarFiltros({ marca: event.target.value })}
+                onChange={(event) => setMarca(event.target.value)}
                 className="rounded-2xl border border-slate-300 px-3 py-2 text-sm outline-none transition focus:border-green-700"
               >
-                {opcoesMarca.map((item) => (
+                {marcas.map((item) => (
                   <option key={item} value={item}>{item}</option>
                 ))}
               </select>
@@ -529,7 +445,7 @@ function ProdutosConteudo() {
               <span className="px-1 text-[11px] font-bold uppercase tracking-wide text-slate-400">Disponibilidade</span>
               <select
                 value={disponibilidade}
-                onChange={(event) => mudarFiltros({ disponibilidade: event.target.value })}
+                onChange={(event) => setDisponibilidade(event.target.value)}
                 className="rounded-2xl border border-slate-300 px-3 py-2 text-sm outline-none transition focus:border-green-700"
               >
                 {disponibilidades.map((item) => (
@@ -541,7 +457,7 @@ function ProdutosConteudo() {
               <span className="px-1 text-[11px] font-bold uppercase tracking-wide text-slate-400">Ordenar</span>
               <select
                 value={ordenacao}
-                onChange={(event) => mudarFiltros({ ordenacao: event.target.value })}
+                onChange={(event) => setOrdenacao(event.target.value)}
                 className="rounded-2xl border border-slate-300 px-3 py-2 text-sm outline-none transition focus:border-green-700"
               >
                 {ordenacoes.map((item) => (
@@ -553,14 +469,14 @@ function ProdutosConteudo() {
 
           {/* Linha 2: tipo + limpar + contagem */}
           <div className="mt-3 flex flex-wrap items-center gap-2">
-            {categoriasComTipo.includes(categoria) && (
+            {["Todas", "Toners", "Tinteiros", "Consumíveis"].includes(categoria) && (
               <>
                 <span className="text-xs font-semibold text-slate-500">Tipo:</span>
-                {tiposCartuchoToner.map((tipo) => (
+                {["Todos", "Original", "Compatível"].map((tipo) => (
                   <button
                     key={tipo}
                     type="button"
-                    onClick={() => mudarFiltros({ tipo })}
+                    onClick={() => setTipoCartuchoToner(tipo)}
                     className={`rounded-full border px-4 py-1.5 text-xs font-bold transition ${
                       tipoCartuchoToner === tipo
                         ? "border-green-700 bg-green-700 text-white"
@@ -590,13 +506,13 @@ function ProdutosConteudo() {
         </section>
 
         {aCarregar ? (
-          <section className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-5">
+          <section className="mt-6 grid gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
             {Array.from({ length: 20 }).map((_, i) => (
               <div
                 key={i}
                 className="flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm"
               >
-                <div className="h-32 animate-pulse bg-slate-100 sm:h-40" />
+                <div className="h-40 animate-pulse bg-slate-100" />
                 <div className="flex flex-col gap-3 p-4">
                   <div className="h-4 w-20 animate-pulse rounded-full bg-slate-100" />
                   <div className="h-4 w-full animate-pulse rounded bg-slate-100" />
@@ -624,7 +540,7 @@ function ProdutosConteudo() {
           </section>
         ) : (
           <>
-            <section className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-5">
+            <section className="mt-6 grid gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
               {produtos.map((produto) => {
                 const disponivel = produtoDisponivel(produto);
                 const emStock = produto.stock > 0;
@@ -638,7 +554,7 @@ function ProdutosConteudo() {
                     <Link
                       href={`/produtos/${produto.slug}`}
                       onClick={() => sessionStorage.setItem("produtos_scroll", String(window.scrollY))}
-                      className="flex h-32 items-center justify-center bg-slate-50 p-3 sm:h-40 sm:p-5"
+                      className="flex h-40 items-center justify-center bg-slate-50 p-5"
                     >
                       {produto.image_url ? (
                         <img
@@ -655,7 +571,7 @@ function ProdutosConteudo() {
                       )}
                     </Link>
 
-                    <div className="flex flex-1 flex-col p-3 sm:p-4">
+                    <div className="flex flex-1 flex-col p-4">
                       <div className="flex flex-wrap items-center gap-1.5">
                         <span className="rounded-full bg-green-50 px-2.5 py-1 text-xs font-bold text-green-700">
                           {produto.category}
@@ -717,7 +633,7 @@ function ProdutosConteudo() {
                             type="button"
                             onClick={() => adicionarAoCarrinho(produto)}
                             disabled={!disponivel}
-                            className="mt-2.5 w-full rounded-full bg-green-700 px-3 py-2 text-sm font-bold text-white transition hover:bg-green-800 disabled:cursor-not-allowed disabled:bg-slate-300"
+                            className="mt-2.5 w-full rounded-full bg-green-700 px-4 py-2 text-sm font-bold text-white transition hover:bg-green-800 disabled:cursor-not-allowed disabled:bg-slate-300"
                           >
                             {disponivel ? "Adicionar" : "Indisponível"}
                           </button>

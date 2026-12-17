@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-require-imports -- script Node antigo (CommonJS), não faz parte do site */
 const XLSX = require("xlsx");
 const fs = require("fs");
 const path = require("path");

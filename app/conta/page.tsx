@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabaseClient";
@@ -1093,12 +1092,12 @@ export default function ContaPage() {
               </p>
             </div>
 
-            <Link
+            <a
               href="/produtos"
               className="rounded-full bg-green-700 px-6 py-3 text-sm font-bold text-white transition hover:bg-green-800"
             >
               Fazer nova encomenda
-            </Link>
+            </a>
           </div>
 
           {encomendas.length === 0 ? (

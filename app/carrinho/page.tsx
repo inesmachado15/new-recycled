@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/lib/supabaseClient";
 
@@ -207,14 +206,14 @@ export default function CarrinhoPage() {
     novaQuantidade = Math.floor(novaQuantidade);
 
     if (novaQuantidade <= 0) {
-      confirmarRemocao(produto);
+      removerProduto(produto.id);
       return;
     }
 
     const minimo = quantidadeMinima(produto);
     if (novaQuantidade < minimo) {
       if (produto.quantidade <= minimo) {
-        confirmarRemocao(produto);
+        removerProduto(produto.id);
         return;
       }
       setMensagem(`A quantidade mínima de "${produto.name}" é ${minimo} unidades.`);
@@ -233,13 +232,6 @@ export default function CarrinhoPage() {
     );
 
     guardarCarrinho(novoCarrinho);
-  }
-
-  // carregar em "−" na última unidade pergunta antes de tirar o produto do carrinho
-  function confirmarRemocao(produto: ProdutoNoCarrinho) {
-    if (window.confirm(`Remover "${produto.name}" do carrinho?`)) {
-      removerProduto(produto.id);
-    }
   }
 
   function removerProduto(produtoId: string) {
@@ -317,12 +309,12 @@ export default function CarrinhoPage() {
             Adicione produtos ao carrinho antes de avançar para checkout.
           </p>
 
-          <Link
+          <a
             href="/produtos"
             className="mt-6 inline-flex rounded-full bg-green-700 px-6 py-3 text-sm font-bold text-white transition hover:bg-green-800"
           >
             Ver produtos
-          </Link>
+          </a>
         </section>
       </main>
     );
@@ -331,12 +323,12 @@ export default function CarrinhoPage() {
   return (
     <main className="min-h-screen px-6 py-12 text-slate-900">
       <section className="mx-auto max-w-6xl">
-        <Link
+        <a
           href="/produtos"
           className="text-sm font-bold text-green-700 hover:text-green-800"
         >
           ← Continuar a comprar
-        </Link>
+        </a>
 
         <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -407,8 +399,7 @@ export default function CarrinhoPage() {
                 produto.allow_backorder || produto.quantidade < produto.stock;
               const indisponivel = !produtoDisponivel(produto);
               const semPreco = produto.price === null;
-              const quantidadeAcimaStock =
-                !produto.allow_backorder && produto.quantidade > produto.stock;
+              const quantidadeAcimaStock = false;
 
               return (
                 <article
@@ -643,12 +634,12 @@ export default function CarrinhoPage() {
             </p>
 
             {podeFinalizar ? (
-              <Link
+              <a
                 href="/finalizar"
                 className="mt-6 flex w-full justify-center rounded-full bg-green-700 px-6 py-4 text-sm font-bold text-white transition hover:bg-green-800"
               >
                 Finalizar compra
-              </Link>
+              </a>
             ) : (
               <button
                 type="button"
@@ -659,12 +650,12 @@ export default function CarrinhoPage() {
               </button>
             )}
 
-            <Link
+            <a
               href="/produtos"
               className="mt-3 flex w-full justify-center rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-bold text-slate-700 transition hover:border-green-700 hover:text-green-700"
             >
               Continuar a comprar
-            </Link>
+            </a>
           </aside>
         </div>
       </section>

@@ -18,8 +18,6 @@ export default function EntrarPage() {
     const criarConta = parametros.get("criarConta");
 
     if (criarConta === "1") {
-      // só no primeiro carregamento, para mostrar "a redirecionar" em vez do formulário
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       setARedirecionar(true);
       router.replace("/criar-conta");
     }

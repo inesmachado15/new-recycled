@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabaseClient";
@@ -1362,12 +1361,12 @@ export default function AdminPage() {
           </p>
 
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link
+            <a
               href="/"
               className="rounded-full bg-green-700 px-6 py-3 text-sm font-bold text-white transition hover:bg-green-800"
             >
               Voltar ao site
-            </Link>
+            </a>
 
             <button
               onClick={terminarSessao}
@@ -1409,26 +1408,26 @@ export default function AdminPage() {
               {aAtualizar ? "A atualizar..." : "Atualizar"}
             </button>
 
-            <Link
+            <a
               href="/admin/produtos"
               className="rounded-full bg-green-700 px-6 py-3 text-sm font-bold text-white transition hover:bg-green-800"
             >
               Gerir produtos
-            </Link>
+            </a>
 
-            <Link
+            <a
               href="/admin/devolucoes"
               className="rounded-full bg-amber-700 px-6 py-3 text-sm font-bold text-white transition hover:bg-amber-800"
             >
               Gerir devoluções
-            </Link>
+            </a>
 
-            <Link
+            <a
               href="/admin/fornecedor"
               className="rounded-full bg-slate-800 px-6 py-3 text-sm font-bold text-white transition hover:bg-slate-900"
             >
               Agente do fornecedor
-            </Link>
+            </a>
 
             <button
               onClick={terminarSessao}
@@ -2037,12 +2036,12 @@ export default function AdminPage() {
                           </button>
 
                           {encomenda.return_requests.length > 0 && (
-                            <Link
+                            <a
                               href="/admin/devolucoes"
                               className="block rounded-full bg-amber-700 px-5 py-2.5 text-center text-sm font-bold text-white transition hover:bg-amber-800"
                             >
                               Gerir devolução
-                            </Link>
+                            </a>
                           )}
                         </div>
 
