@@ -541,91 +541,6 @@ export default function AdminPage() {
     return () => clearTimeout(temporizador);
   }, [filtroEstado, filtroPagamento, ordenacao, pesquisaEncomenda, autorizado]);
 
-  async function baixarStockDaEncomenda(encomenda: Encomenda) {
-    if (encomenda.stock_deducted) {
-      return {
-        sucesso: true,
-        mensagem: "O stock desta encomenda já tinha sido abatido.",
-      };
-    }
-
-    const idsProdutos = encomenda.order_items
-      .map((item) => item.product_id)
-      .filter(Boolean);
-
-    if (idsProdutos.length === 0) {
-      return {
-        sucesso: false,
-        mensagem:
-          "Esta encomenda não tem produtos associados para abater stock.",
-      };
-    }
-
-    const { data: produtos, error: erroProdutos } = await supabase
-      .from("products")
-      .select("id, name, stock, allow_backorder")
-      .in("id", idsProdutos);
-
-    if (erroProdutos) {
-      return {
-        sucesso: false,
-        mensagem: `Erro ao verificar stock: ${erroProdutos.message}`,
-      };
-    }
-
-    const produtosStock = (produtos || []) as ProdutoStock[];
-
-    for (const item of encomenda.order_items) {
-      const produto = produtosStock.find(
-        (produtoAtual) => produtoAtual.id === item.product_id
-      );
-
-      if (!produto) {
-        return {
-          sucesso: false,
-          mensagem: `Produto não encontrado na base de dados: ${item.product_name}.`,
-        };
-      }
-
-      if (!produto.allow_backorder && produto.stock < item.quantity) {
-        return {
-          sucesso: false,
-          mensagem: `Stock insuficiente para "${produto.name}". Stock atual: ${produto.stock}. Quantidade pedida: ${item.quantity}.`,
-        };
-      }
-    }
-
-    for (const item of encomenda.order_items) {
-      const produto = produtosStock.find(
-        (produtoAtual) => produtoAtual.id === item.product_id
-      );
-
-      if (!produto) continue;
-
-      const novoStock = Math.max(0, Number(produto.stock || 0) - item.quantity);
-
-      const { error: erroAtualizarStock } = await supabase
-        .from("products")
-        .update({
-          stock: novoStock,
-          updated_at: new Date().toISOString(),
-        })
-        .eq("id", produto.id);
-
-      if (erroAtualizarStock) {
-        return {
-          sucesso: false,
-          mensagem: `Erro ao atualizar stock de "${produto.name}": ${erroAtualizarStock.message}`,
-        };
-      }
-    }
-
-    return {
-      sucesso: true,
-      mensagem: "Stock abatido com sucesso.",
-    };
-  }
-
   async function emitirEEnviarFaturaAutomatica(orderId: string) {
     const respostaEmissao = await fetchAutenticado("/api/keyinvoice/emitir-fatura", {
       method: "POST",
@@ -1053,7 +968,7 @@ export default function AdminPage() {
 
     const pagamentoAnterior = encomenda.payment_status || "Pendente";
 
-    let stockDeductedAtualizado = encomenda.stock_deducted;
+    const stockDeductedAtualizado = encomenda.stock_deducted;
     const paymentStatusAtualizado =
       obterEstadoPagamentoPorEstadoEncomenda(novoEstado);
 
@@ -1094,23 +1009,6 @@ export default function AdminPage() {
       novoEstado === "Entregue" && !encomenda.delivered_at
         ? agora
         : encomenda.delivered_at;
-
-    if (
-      (novoEstado === "Pago" ||
-        novoEstado === "Em preparação" ||
-        novoEstado === "Enviado" ||
-        novoEstado === "Entregue") &&
-      !encomenda.stock_deducted
-    ) {
-      const resultadoStock = await baixarStockDaEncomenda(encomenda);
-
-      if (!resultadoStock.sucesso) {
-        setErro(resultadoStock.mensagem);
-        return;
-      }
-
-      stockDeductedAtualizado = true;
-    }
 
     const { error } = await supabase
       .from("orders")
