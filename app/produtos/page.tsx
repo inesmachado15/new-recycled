@@ -23,6 +23,7 @@ type Produto = {
   active: boolean;
   featured: boolean;
   allow_backorder: boolean;
+  min_order_qty?: number | null;
 };
 
 type CarrinhoItem = {
@@ -33,6 +34,7 @@ type CarrinhoItem = {
 const PRODUTOS_POR_PAGINA = 40;
 
 const camposProdutos = `
+  min_order_qty,
   id,
   slug,
   sku,
@@ -277,7 +279,10 @@ function ProdutosConteudo() {
           : item
       );
     } else {
-      novoCarrinho = [...carrinhoAtual, { id: produto.id, quantidade: 1 }];
+      novoCarrinho = [
+        ...carrinhoAtual,
+        { id: produto.id, quantidade: Math.max(1, produto.min_order_qty || 1) },
+      ];
     }
 
     localStorage.setItem("carrinho", JSON.stringify(novoCarrinho));

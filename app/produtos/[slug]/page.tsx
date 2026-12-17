@@ -25,6 +25,7 @@ type Produto = {
   active: boolean;
   featured: boolean;
   allow_backorder: boolean;
+  min_order_qty?: number | null;
 };
 
 export async function generateMetadata({
@@ -82,7 +83,7 @@ export default async function ProdutoDetalhePage({
   const { data, error } = await supabase
     .from("products")
     .select(
-      "id,slug,sku,name,category,brand,reference,description,compatibility,image_url,price,price_text,stock,min_stock,active,featured,allow_backorder"
+      "id,slug,sku,name,category,brand,reference,description,compatibility,image_url,price,price_text,stock,min_stock,min_order_qty,active,featured,allow_backorder"
     )
     .eq("slug", slug)
     .eq("active", true)
@@ -218,6 +219,7 @@ export default async function ProdutoDetalhePage({
               produtoNome={produto.name}
               disponivel={disponivel}
               semPreco={semPreco}
+              minimo={Math.max(1, produto.min_order_qty || 1)}
             />
 
             <Link

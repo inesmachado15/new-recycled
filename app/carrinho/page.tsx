@@ -26,7 +26,12 @@ type Produto = {
   active: boolean;
   featured: boolean;
   allow_backorder: boolean;
+  min_order_qty?: number | null;
 };
+
+function quantidadeMinima(produto: Produto) {
+  return Math.max(1, produto.min_order_qty || 1);
+}
 
 type ProdutoNoCarrinho = Produto & {
   quantidade: number;
@@ -170,6 +175,12 @@ export default function CarrinhoPage() {
       problemas.push(`"${produto.name}" não está disponível para encomenda.`);
     }
 
+    if (produto.quantidade < quantidadeMinima(produto)) {
+      problemas.push(
+        `"${produto.name}" tem quantidade mínima de ${quantidadeMinima(produto)} unidades.`
+      );
+    }
+
     return problemas;
   });
 
@@ -191,9 +202,22 @@ export default function CarrinhoPage() {
   function alterarQuantidade(produto: ProdutoNoCarrinho, novaQuantidade: number) {
     setMensagem("");
 
+    if (!Number.isFinite(novaQuantidade)) return;
+    novaQuantidade = Math.floor(novaQuantidade);
+
     if (novaQuantidade <= 0) {
       removerProduto(produto.id);
       return;
+    }
+
+    const minimo = quantidadeMinima(produto);
+    if (novaQuantidade < minimo) {
+      if (produto.quantidade <= minimo) {
+        removerProduto(produto.id);
+        return;
+      }
+      setMensagem(`A quantidade mínima de "${produto.name}" é ${minimo} unidades.`);
+      novaQuantidade = minimo;
     }
 
     if (!produto.allow_backorder && novaQuantidade > produto.stock) {
@@ -248,11 +272,10 @@ export default function CarrinhoPage() {
 
         if (!produto) return item;
 
-        if (item.quantidade > 99) {
-          return { ...item, quantidade: 99 };
-        }
+        let quantidade = Math.max(item.quantidade, quantidadeMinima(produto));
+        if (!produto.allow_backorder) quantidade = Math.min(quantidade, produto.stock);
 
-        return item;
+        return { ...item, quantidade };
       })
       .filter((item) => item.quantidade > 0);
 
@@ -372,7 +395,8 @@ export default function CarrinhoPage() {
           <section className="space-y-5">
             {produtosNoCarrinho.map((produto) => {
               const emStock = produto.stock > 0;
-              const podeAumentar = produto.quantidade < 99;
+              const podeAumentar =
+                produto.allow_backorder || produto.quantidade < produto.stock;
               const indisponivel = !produtoDisponivel(produto);
               const semPreco = produto.price === null;
               const quantidadeAcimaStock = false;
@@ -504,9 +528,25 @@ export default function CarrinhoPage() {
                             −
                           </button>
 
-                          <span className="min-w-10 text-center text-lg font-black">
-                            {produto.quantidade}
-                          </span>
+                          <input
+                            key={`${produto.id}-${produto.quantidade}`}
+                            type="number"
+                            inputMode="numeric"
+                            min={quantidadeMinima(produto)}
+                            step={1}
+                            defaultValue={produto.quantidade}
+                            aria-label={`Quantidade de ${produto.name}`}
+                            onBlur={(e) => {
+                              const valor = Number(e.currentTarget.value);
+                              if (valor !== produto.quantidade) {
+                                alterarQuantidade(produto, valor);
+                              }
+                            }}
+                            onKeyDown={(e) => {
+                              if (e.key === "Enter") e.currentTarget.blur();
+                            }}
+                            className="h-10 w-20 rounded-full border border-slate-300 text-center text-lg font-black"
+                          />
 
                           <button
                             type="button"

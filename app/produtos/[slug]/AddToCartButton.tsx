@@ -7,6 +7,7 @@ type Props = {
   produtoNome: string;
   disponivel: boolean;
   semPreco: boolean;
+  minimo?: number;
 };
 
 export default function AddToCartButton({
@@ -14,10 +15,12 @@ export default function AddToCartButton({
   produtoNome,
   disponivel,
   semPreco,
+  minimo = 1,
 }: Props) {
   const [mensagem, setMensagem] = useState("");
   const [erro, setErro] = useState("");
   const [adicionado, setAdicionado] = useState(false);
+  const [quantidadeTexto, setQuantidadeTexto] = useState(String(minimo));
 
   function adicionarAoCarrinho() {
     setMensagem("");
@@ -30,6 +33,13 @@ export default function AddToCartButton({
 
     if (semPreco) {
       setErro("Este produto ainda não tem preço definido.");
+      return;
+    }
+
+    const quantidade = Math.floor(Number(quantidadeTexto));
+    if (!Number.isFinite(quantidade) || quantidade < minimo) {
+      setErro(`A quantidade mínima deste produto é ${minimo} unidades.`);
+      setQuantidadeTexto(String(minimo));
       return;
     }
 
@@ -46,15 +56,15 @@ export default function AddToCartButton({
     const novoCarrinho = itemExistente
       ? carrinhoAtual.map((item) =>
           item.id === produtoId
-            ? { ...item, quantidade: item.quantidade + 1 }
+            ? { ...item, quantidade: item.quantidade + quantidade }
             : item
         )
-      : [...carrinhoAtual, { id: produtoId, quantidade: 1 }];
+      : [...carrinhoAtual, { id: produtoId, quantidade }];
 
     localStorage.setItem("carrinho", JSON.stringify(novoCarrinho));
     window.dispatchEvent(new Event("storage"));
 
-    setMensagem(`"${produtoNome}" foi adicionado ao carrinho.`);
+    setMensagem(`${quantidade}x "${produtoNome}" adicionado ao carrinho.`);
     setAdicionado(true);
     setTimeout(() => setAdicionado(false), 2000);
   }
@@ -71,11 +81,33 @@ export default function AddToCartButton({
           {erro}
         </p>
       )}
+      {disponivel && !semPreco && (
+        <div className="mt-6 flex items-center gap-3">
+          <label htmlFor="quantidade" className="text-sm font-bold text-slate-700">
+            Quantidade
+          </label>
+          <input
+            id="quantidade"
+            type="number"
+            inputMode="numeric"
+            min={minimo}
+            step={1}
+            value={quantidadeTexto}
+            onChange={(e) => setQuantidadeTexto(e.target.value)}
+            className="h-11 w-28 rounded-full border border-slate-300 px-4 text-center text-base font-black"
+          />
+          {minimo > 1 && (
+            <span className="text-sm text-slate-500">
+              Mínimo {minimo} unidades
+            </span>
+          )}
+        </div>
+      )}
       <button
         type="button"
         onClick={adicionarAoCarrinho}
         disabled={!disponivel || semPreco || adicionado}
-        className={`mt-6 w-full rounded-full px-6 py-4 text-sm font-bold text-white transition disabled:cursor-not-allowed ${
+        className={`mt-4 w-full rounded-full px-6 py-4 text-sm font-bold text-white transition disabled:cursor-not-allowed ${
           adicionado
             ? "bg-green-500"
             : "bg-green-700 hover:bg-green-800 disabled:bg-slate-300"
