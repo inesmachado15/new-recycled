@@ -419,7 +419,7 @@ function ProdutosConteudo() {
     }
 
     return (
-      <div className="mt-8 flex items-center justify-center gap-1.5">
+      <div className="mt-8 flex flex-wrap items-center justify-center gap-1.5">
         {pagina > 1 ? (
           <Link
             href={urlParaPagina(pagina - 1)}
