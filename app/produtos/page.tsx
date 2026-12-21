@@ -605,10 +605,16 @@ function ProdutosConteudo() {
               Limpar filtros
             </button>
             <span className="ml-auto text-sm text-slate-500">
-              {totalPaginas > 1 && (
-                <span className="mr-2">Página {pagina} de {totalPaginas} ·</span>
+              {aCarregar ? (
+                "A carregar…"
+              ) : (
+                <>
+                  {totalPaginas > 1 && (
+                    <span className="mr-2">Página {pagina} de {totalPaginas} ·</span>
+                  )}
+                  <span className="font-bold text-slate-900">{totalProdutos}</span> produto{totalProdutos === 1 ? "" : "s"}
+                </>
               )}
-              <span className="font-bold text-slate-900">{totalProdutos}</span> produto{totalProdutos === 1 ? "" : "s"}
             </span>
           </div>
         </section>
