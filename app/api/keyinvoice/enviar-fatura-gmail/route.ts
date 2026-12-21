@@ -94,7 +94,7 @@ export async function POST(request: Request) {
 
     const emailResult = await enviarEmail({
       to: String(email),
-      subject: "Fatura-Recibo — New & Recycled",
+      subject: "Fatura-Recibo | New & Recycled",
       html: `
         <div style="font-family: Arial, sans-serif; background: #f4f8f3; padding: 24px;">
           <div style="max-width: 680px; margin: 0 auto; background: #ffffff; border-radius: 20px; padding: 28px; border: 1px solid #e5e7eb;">

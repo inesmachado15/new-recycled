@@ -444,7 +444,7 @@ export async function POST(request: Request) {
 
     const clienteEmail = await enviarEmail({
       to: orderData.customer_email,
-      subject: "A sua encomenda foi enviada — New & Recycled",
+      subject: "A sua encomenda foi enviada | New & Recycled",
       html: emailClienteHtml(orderData),
       text: emailClienteTexto(orderData),
     });

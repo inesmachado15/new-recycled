@@ -36,7 +36,7 @@ export async function POST(request: Request) {
       DocSeries: docSeries ? String(docSeries) : undefined,
       DocNum: String(docNum),
       EmailDestinations: String(email),
-      EmailSubject: "Fatura-Recibo — New & Recycled",
+      EmailSubject: "Fatura-Recibo | New & Recycled",
       EmailBody: `Olá ${customerName},
 
 Segue em anexo a Fatura-Recibo da sua encomenda New & Recycled.
