@@ -344,7 +344,8 @@ export default function ContaPage() {
         error: erroUtilizador,
       } = await supabase.auth.getUser();
 
-      if (erroUtilizador) {
+      // sem sessão iniciada não é um erro: segue para /entrar logo abaixo
+      if (erroUtilizador && erroUtilizador.name !== "AuthSessionMissingError") {
         setErro(`Erro ao carregar sessão: ${erroUtilizador.message}`);
         setACarregar(false);
         return;
