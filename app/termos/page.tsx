@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Termos e Condições",
   description:
-    "Termos e condições de utilização do site e de compra na New & Recycled — identificação do titular, condições de encomenda, pagamento, entrega, devoluções e centro de arbitragem.",
+    "Termos e condições de utilização do site e de compra na New & Recycled: identificação do titular, condições de encomenda, pagamento, entrega, devoluções e centro de arbitragem.",
 };
 
 export default function TermosPage() {
@@ -176,7 +176,7 @@ export default function TermosPage() {
                 href="https://www.livroreclamacoes.pt"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-green-700 px-6 py-3 text-sm font-bold text-white transition hover:bg-green-800"
+                className="inline-flex items-center gap-2 rounded-lg bg-green-700 px-6 py-3 text-sm font-bold text-white transition hover:bg-green-800"
               >
                 Aceder ao Livro de Reclamações →
               </a>
@@ -194,7 +194,7 @@ export default function TermosPage() {
             </p>
             <ul className="mt-2 space-y-2 pl-4">
               <li>
-                <span className="font-semibold text-slate-800">CNIACC</span> —
+                <span className="font-semibold text-slate-800">CNIACC</span>:
                 Centro Nacional de Informação e Arbitragem de Conflitos de Consumo:{" "}
                 <a href="https://www.cniacc.pt" target="_blank" rel="noopener noreferrer"
                   className="font-bold text-green-700 hover:text-green-800">
@@ -202,7 +202,7 @@ export default function TermosPage() {
                 </a>
               </li>
               <li>
-                <span className="font-semibold text-slate-800">CACCL</span> —
+                <span className="font-semibold text-slate-800">CACCL</span>:
                 Centro de Arbitragem de Conflitos de Consumo de Lisboa:{" "}
                 <a href="https://www.centroarbitragemlisboa.pt" target="_blank" rel="noopener noreferrer"
                   className="font-bold text-green-700 hover:text-green-800">

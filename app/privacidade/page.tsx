@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Política de Privacidade",
   description:
-    "Política de privacidade e proteção de dados da New & Recycled — como os seus dados são recolhidos, tratados e protegidos ao abrigo do RGPD.",
+    "Política de privacidade e proteção de dados da New & Recycled: como os seus dados são recolhidos, tratados e protegidos ao abrigo do RGPD.",
 };
 
 export default function PrivacidadePage() {
@@ -28,7 +28,7 @@ export default function PrivacidadePage() {
             clientes. Esta política explica que dados podem ser recolhidos
             através do site, para que finalidades são utilizados e de que forma
             o titular dos dados pode exercer os seus direitos ao abrigo do
-            Regulamento Geral sobre a Protecção de Dados (RGPD —
+            Regulamento Geral sobre a Protecção de Dados (RGPD,
             Regulamento UE 2016/679).
           </p>
 
@@ -158,12 +158,12 @@ export default function PrivacidadePage() {
               tratamento:
             </p>
             <ul className="mt-2 space-y-1 pl-4 text-sm">
-              <li>• <strong className="text-slate-800">Acesso</strong> — saber que dados são tratados</li>
-              <li>• <strong className="text-slate-800">Retificação</strong> — corrigir dados inexatos</li>
-              <li>• <strong className="text-slate-800">Apagamento</strong> — solicitar a eliminação dos dados</li>
-              <li>• <strong className="text-slate-800">Limitação</strong> — limitar o tratamento em determinadas circunstâncias</li>
-              <li>• <strong className="text-slate-800">Portabilidade</strong> — receber os dados em formato estruturado</li>
-              <li>• <strong className="text-slate-800">Oposição</strong> — opor-se ao tratamento para fins específicos</li>
+              <li>• <strong className="text-slate-800">Acesso</strong>: saber que dados são tratados</li>
+              <li>• <strong className="text-slate-800">Retificação</strong>: corrigir dados inexatos</li>
+              <li>• <strong className="text-slate-800">Apagamento</strong>: solicitar a eliminação dos dados</li>
+              <li>• <strong className="text-slate-800">Limitação</strong>: limitar o tratamento em determinadas circunstâncias</li>
+              <li>• <strong className="text-slate-800">Portabilidade</strong>: receber os dados em formato estruturado</li>
+              <li>• <strong className="text-slate-800">Oposição</strong>: opor-se ao tratamento para fins específicos</li>
             </ul>
             <p className="mt-2">
               O exercício destes direitos pode estar limitado quando exista uma
@@ -182,7 +182,7 @@ export default function PrivacidadePage() {
             </p>
             <ul className="mt-2 pl-4">
               <li>
-                <span className="font-semibold text-slate-800">CNPD</span> —
+                <span className="font-semibold text-slate-800">CNPD</span>:
                 Comissão Nacional de Protecção de Dados:{" "}
                 <a
                   href="https://www.cnpd.pt"

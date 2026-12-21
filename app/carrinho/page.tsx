@@ -319,7 +319,7 @@ export default function CarrinhoPage() {
 
           <Link
             href="/produtos"
-            className="mt-6 inline-flex rounded-full bg-green-700 px-6 py-3 text-sm font-bold text-white transition hover:bg-green-800"
+            className="mt-6 inline-flex rounded-lg bg-green-700 px-6 py-3 text-sm font-bold text-white transition hover:bg-green-800"
           >
             Ver produtos
           </Link>
@@ -357,7 +357,7 @@ export default function CarrinhoPage() {
           <button
             type="button"
             onClick={limparCarrinho}
-            className="rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-bold text-slate-700 transition hover:border-red-500 hover:text-red-600"
+            className="rounded-lg border border-slate-300 bg-white px-6 py-3 text-sm font-bold text-slate-700 transition hover:border-red-500 hover:text-red-600"
           >
             Limpar carrinho
           </button>
@@ -392,7 +392,7 @@ export default function CarrinhoPage() {
             <button
               type="button"
               onClick={corrigirQuantidades}
-              className="mt-5 rounded-full bg-amber-700 px-6 py-3 text-sm font-bold text-white transition hover:bg-amber-800"
+              className="mt-5 rounded-lg bg-amber-700 px-6 py-3 text-sm font-bold text-white transition hover:bg-amber-800"
             >
               Corrigir carrinho automaticamente
             </button>
@@ -434,32 +434,32 @@ export default function CarrinhoPage() {
                       <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
                         <div>
                           <div className="flex flex-wrap gap-2">
-                            <span className="rounded-full bg-green-50 px-3 py-1 text-xs font-bold text-green-700">
+                            <span className="rounded-lg bg-green-50 px-3 py-1 text-xs font-bold text-green-700">
                               {produto.category}
                             </span>
 
                             {emStock ? (
-                              <span className="rounded-full bg-green-50 px-3 py-1 text-xs font-bold text-green-700">
+                              <span className="rounded-lg bg-green-50 px-3 py-1 text-xs font-bold text-green-700">
                                 Em stock
                               </span>
                             ) : produto.allow_backorder ? (
-                              <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700">
+                              <span className="rounded-lg bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700">
                                 Disponível por encomenda
                               </span>
                             ) : (
-                              <span className="rounded-full bg-red-50 px-3 py-1 text-xs font-bold text-red-700">
+                              <span className="rounded-lg bg-red-50 px-3 py-1 text-xs font-bold text-red-700">
                                 Indisponível
                               </span>
                             )}
 
                             {!produto.active && (
-                              <span className="rounded-full bg-red-50 px-3 py-1 text-xs font-bold text-red-700">
+                              <span className="rounded-lg bg-red-50 px-3 py-1 text-xs font-bold text-red-700">
                                 Produto inativo
                               </span>
                             )}
 
                             {semPreco && (
-                              <span className="rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-700">
+                              <span className="rounded-lg bg-amber-50 px-3 py-1 text-xs font-bold text-amber-700">
                                 Sem preço
                               </span>
                             )}
@@ -554,7 +554,7 @@ export default function CarrinhoPage() {
                             onKeyDown={(e) => {
                               if (e.key === "Enter") e.currentTarget.blur();
                             }}
-                            className="h-10 w-20 rounded-full border border-slate-300 text-center text-lg font-black"
+                            className="h-10 w-20 rounded-lg border border-slate-300 text-center text-lg font-black"
                           />
 
                           <button
@@ -571,7 +571,7 @@ export default function CarrinhoPage() {
                           <button
                             type="button"
                             onClick={() => removerProduto(produto.id)}
-                            className="ml-2 rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 transition hover:border-red-500 hover:text-red-600"
+                            className="ml-2 rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 transition hover:border-red-500 hover:text-red-600"
                           >
                             Remover
                           </button>
@@ -634,7 +634,7 @@ export default function CarrinhoPage() {
             )}
             {portes === 0 && subtotal > 0 && (
               <div className="mt-5 rounded-2xl bg-green-50 p-4 text-xs font-bold text-green-800">
-                ✓ Portes grátis aplicados nesta encomenda
+                <svg viewBox="0 0 20 20" className="mr-1 inline h-4 w-4 align-[-3px]" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" /></svg>Portes grátis aplicados nesta encomenda
               </div>
             )}
 
@@ -645,7 +645,7 @@ export default function CarrinhoPage() {
             {podeFinalizar ? (
               <Link
                 href="/finalizar"
-                className="mt-6 flex w-full justify-center rounded-full bg-green-700 px-6 py-4 text-sm font-bold text-white transition hover:bg-green-800"
+                className="mt-6 flex w-full justify-center rounded-lg bg-green-700 px-6 py-4 text-sm font-bold text-white transition hover:bg-green-800"
               >
                 Finalizar compra
               </Link>
@@ -653,7 +653,7 @@ export default function CarrinhoPage() {
               <button
                 type="button"
                 disabled
-                className="mt-6 w-full cursor-not-allowed rounded-full bg-slate-300 px-6 py-4 text-sm font-bold text-white"
+                className="mt-6 w-full cursor-not-allowed rounded-lg bg-slate-300 px-6 py-4 text-sm font-bold text-white"
               >
                 Corrija o carrinho para finalizar
               </button>
@@ -661,7 +661,7 @@ export default function CarrinhoPage() {
 
             <Link
               href="/produtos"
-              className="mt-3 flex w-full justify-center rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-bold text-slate-700 transition hover:border-green-700 hover:text-green-700"
+              className="mt-3 flex w-full justify-center rounded-lg border border-slate-300 bg-white px-6 py-3 text-sm font-bold text-slate-700 transition hover:border-green-700 hover:text-green-700"
             >
               Continuar a comprar
             </Link>

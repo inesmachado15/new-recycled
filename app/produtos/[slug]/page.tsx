@@ -49,7 +49,7 @@ export async function generateMetadata({
   const title = data.name;
   const description =
     data.description?.slice(0, 160) ||
-    `${data.brand ? data.brand + " — " : ""}${data.category} disponível na New & Recycled.`;
+    `${data.brand ? data.brand + ": " : ""}${data.category} disponível na New & Recycled.`;
 
   return {
     title,
@@ -149,26 +149,26 @@ export default async function ProdutoDetalhePage({
 
           <div className="flex flex-col">
             <div className="flex flex-wrap gap-2">
-              <span className="rounded-full bg-green-50 px-3 py-1 text-xs font-bold text-green-700">
+              <span className="rounded-lg bg-green-50 px-3 py-1 text-xs font-bold text-green-700">
                 {produto.category}
               </span>
 
               {produto.featured && (
-                <span className="rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-700">
+                <span className="rounded-lg bg-amber-50 px-3 py-1 text-xs font-bold text-amber-700">
                   Destaque
                 </span>
               )}
 
               {emStock ? (
-                <span className="rounded-full bg-green-50 px-3 py-1 text-xs font-bold text-green-700">
+                <span className="rounded-lg bg-green-50 px-3 py-1 text-xs font-bold text-green-700">
                   Em stock
                 </span>
               ) : produto.allow_backorder ? (
-                <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700">
+                <span className="rounded-lg bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700">
                   Disponível por encomenda
                 </span>
               ) : (
-                <span className="rounded-full bg-red-50 px-3 py-1 text-xs font-bold text-red-700">
+                <span className="rounded-lg bg-red-50 px-3 py-1 text-xs font-bold text-red-700">
                   Indisponível
                 </span>
               )}
@@ -224,7 +224,7 @@ export default async function ProdutoDetalhePage({
 
             <Link
               href="/contacto"
-              className="mt-3 block rounded-full border border-slate-300 bg-white px-6 py-4 text-center text-sm font-bold text-slate-700 transition hover:border-green-700 hover:text-green-700"
+              className="mt-3 block rounded-lg border border-slate-300 bg-white px-6 py-4 text-center text-sm font-bold text-slate-700 transition hover:border-green-700 hover:text-green-700"
             >
               Pedir informação
             </Link>

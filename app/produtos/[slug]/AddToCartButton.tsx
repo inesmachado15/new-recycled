@@ -94,7 +94,7 @@ export default function AddToCartButton({
             step={1}
             value={quantidadeTexto}
             onChange={(e) => setQuantidadeTexto(e.target.value)}
-            className="h-11 w-28 rounded-full border border-slate-300 px-4 text-center text-base font-black"
+            className="h-11 w-28 rounded-lg border border-slate-300 px-4 text-center text-base font-black"
           />
           {minimo > 1 && (
             <span className="text-sm text-slate-500">
@@ -107,14 +107,14 @@ export default function AddToCartButton({
         type="button"
         onClick={adicionarAoCarrinho}
         disabled={!disponivel || semPreco || adicionado}
-        className={`mt-4 w-full rounded-full px-6 py-4 text-sm font-bold text-white transition disabled:cursor-not-allowed ${
+        className={`mt-4 w-full rounded-lg px-6 py-4 text-sm font-bold text-white transition disabled:cursor-not-allowed ${
           adicionado
             ? "bg-green-500"
             : "bg-green-700 hover:bg-green-800 disabled:bg-slate-300"
         }`}
       >
         {adicionado
-          ? "✓ Adicionado ao carrinho"
+          ? "Adicionado ao carrinho"
           : semPreco
           ? "Sob consulta"
           : disponivel

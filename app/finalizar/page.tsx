@@ -559,21 +559,21 @@ export default function FinalizarPage() {
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
                 href="/entrar"
-                className="rounded-full bg-green-700 px-6 py-3 text-sm font-bold text-white transition hover:bg-green-800"
+                className="rounded-lg bg-green-700 px-6 py-3 text-sm font-bold text-white transition hover:bg-green-800"
               >
                 Iniciar sessão
               </Link>
 
               <Link
                 href="/entrar?criarConta=1"
-                className="rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-bold text-slate-700 transition hover:border-green-700 hover:text-green-700"
+                className="rounded-lg border border-slate-300 bg-white px-6 py-3 text-sm font-bold text-slate-700 transition hover:border-green-700 hover:text-green-700"
               >
                 Criar conta
               </Link>
 
               <Link
                 href="/produtos"
-                className="rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-bold text-slate-700 transition hover:border-green-700 hover:text-green-700"
+                className="rounded-lg border border-slate-300 bg-white px-6 py-3 text-sm font-bold text-slate-700 transition hover:border-green-700 hover:text-green-700"
               >
                 Continuar a comprar
               </Link>
@@ -600,7 +600,7 @@ export default function FinalizarPage() {
 
           <Link
             href="/produtos"
-            className="mt-6 inline-flex rounded-full bg-green-700 px-6 py-3 text-sm font-bold text-white transition hover:bg-green-800"
+            className="mt-6 inline-flex rounded-lg bg-green-700 px-6 py-3 text-sm font-bold text-white transition hover:bg-green-800"
           >
             Ver produtos
           </Link>
@@ -619,7 +619,7 @@ export default function FinalizarPage() {
           ← Voltar ao carrinho
         </Link>
 
-        <div className="mt-8 rounded-[2rem] border border-slate-200 bg-gradient-to-br from-white via-slate-50 to-green-50 p-8 shadow-sm">
+        <div className="mt-8 rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm">
           <p className="text-sm font-bold uppercase tracking-[0.3em] text-green-700">
             Checkout
           </p>
@@ -647,7 +647,7 @@ export default function FinalizarPage() {
                 2. Pagamento imediato
               </p>
               <p className="mt-1 text-sm leading-6 text-slate-600">
-                Multibanco ou MB WAY — sem esperas.
+                Multibanco ou MB WAY, sem esperas.
               </p>
             </div>
 
@@ -690,7 +690,7 @@ export default function FinalizarPage() {
 
             <Link
               href="/carrinho"
-              className="mt-5 inline-flex rounded-full bg-amber-700 px-6 py-3 text-sm font-bold text-white transition hover:bg-amber-800"
+              className="mt-5 inline-flex rounded-lg bg-amber-700 px-6 py-3 text-sm font-bold text-white transition hover:bg-amber-800"
             >
               Corrigir no carrinho
             </Link>
@@ -1034,7 +1034,7 @@ export default function FinalizarPage() {
             <button
               type="submit"
               disabled={!podeSubmeter || aSubmeter}
-              className="mt-6 w-full rounded-full bg-green-700 px-6 py-4 text-sm font-bold text-white transition hover:bg-green-800 disabled:cursor-not-allowed disabled:bg-slate-300"
+              className="mt-6 w-full rounded-lg bg-green-700 px-6 py-4 text-sm font-bold text-white transition hover:bg-green-800 disabled:cursor-not-allowed disabled:bg-slate-300"
             >
               {aSubmeter ? "A processar..." : "Avançar para pagamento"}
             </button>

@@ -7,7 +7,7 @@ export default function WhatsAppButton() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Falar connosco no WhatsApp"
-      className="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 rounded-full bg-[#25D366] px-5 py-3.5 text-sm font-bold text-white shadow-lg transition hover:bg-[#1ebe5b] hover:shadow-xl"
+      className="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 rounded-lg bg-[#25D366] px-5 py-3.5 text-sm font-bold text-white shadow-lg transition hover:bg-[#1ebe5b] hover:shadow-xl"
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"

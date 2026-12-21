@@ -33,7 +33,7 @@ export default function DevolucoesPage() {
 
           <section>
             <h2 className="text-xl font-bold text-slate-900">
-              1. Direito de livre resolução — 14 dias
+              1. Direito de livre resolução: 14 dias
             </h2>
             <p className="mt-2">
               Nos termos do Decreto-Lei n.º 24/2014, de 14 de Fevereiro, o
@@ -160,7 +160,7 @@ export default function DevolucoesPage() {
             </p>
             <ul className="mt-2 space-y-2 pl-4">
               <li>
-                <span className="font-semibold text-slate-800">CNIACC</span> —
+                <span className="font-semibold text-slate-800">CNIACC</span>:
                 Centro Nacional de Informação e Arbitragem de Conflitos de
                 Consumo:{" "}
                 <a

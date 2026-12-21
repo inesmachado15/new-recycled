@@ -199,7 +199,7 @@ function obterMensagemEstado(encomenda: Encomenda) {
 
   if (status === "A aguardar aprovação") {
     return {
-      titulo: "Encomenda recebida — a aguardar aprovação.",
+      titulo: "Encomenda recebida, a aguardar aprovação.",
       texto:
         "A New & Recycled está a analisar o seu pedido. Após aprovação, receberá os dados de pagamento por email.",
       classe: "border-amber-200 bg-amber-50 text-amber-900",
@@ -208,7 +208,7 @@ function obterMensagemEstado(encomenda: Encomenda) {
 
   if (status === "A aguardar pagamento") {
     return {
-      titulo: "Encomenda aprovada — aguarda pagamento.",
+      titulo: "Encomenda aprovada, aguarda pagamento.",
       texto:
         "Receberá os dados de pagamento (Multibanco ou MB WAY) por email. Após confirmação do pagamento, a encomenda avança automaticamente.",
       classe: "border-blue-200 bg-blue-50 text-blue-900",
@@ -853,7 +853,7 @@ export default function ContaPage() {
 
           <button
             onClick={() => window.location.reload()}
-            className="mt-5 rounded-full bg-green-700 px-6 py-3 text-sm font-bold text-white transition hover:bg-green-800"
+            className="mt-5 rounded-lg bg-green-700 px-6 py-3 text-sm font-bold text-white transition hover:bg-green-800"
           >
             Tentar novamente
           </button>
@@ -895,7 +895,7 @@ export default function ContaPage() {
 
           <button
             onClick={terminarSessao}
-            className="rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-700 transition hover:border-red-500 hover:text-red-600"
+            className="rounded-lg border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-700 transition hover:border-red-500 hover:text-red-600"
           >
             Terminar sessão
           </button>
@@ -1052,7 +1052,7 @@ export default function ContaPage() {
             <button
               type="submit"
               disabled={aGuardar}
-              className="mt-6 w-full rounded-full bg-green-700 px-6 py-4 text-sm font-bold text-white transition hover:bg-green-800 disabled:cursor-not-allowed disabled:bg-slate-400"
+              className="mt-6 w-full rounded-lg bg-green-700 px-6 py-4 text-sm font-bold text-white transition hover:bg-green-800 disabled:cursor-not-allowed disabled:bg-slate-400"
             >
               {aGuardar ? "A guardar..." : "Guardar dados"}
             </button>
@@ -1096,7 +1096,7 @@ export default function ContaPage() {
 
             <Link
               href="/produtos"
-              className="rounded-full bg-green-700 px-6 py-3 text-sm font-bold text-white transition hover:bg-green-800"
+              className="rounded-lg bg-green-700 px-6 py-3 text-sm font-bold text-white transition hover:bg-green-800"
             >
               Fazer nova encomenda
             </Link>
@@ -1145,7 +1145,7 @@ export default function ContaPage() {
                           </p>
 
                           <span
-                            className={`rounded-full px-3 py-1 text-xs font-bold ${corEstadoPagamento(
+                            className={`rounded-lg px-3 py-1 text-xs font-bold ${corEstadoPagamento(
                               encomenda.payment_status
                             )}`}
                           >
@@ -1154,45 +1154,45 @@ export default function ContaPage() {
                           </span>
 
                           {statusNormalizado === "A aguardar aprovação" && (
-                            <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-800">
+                            <span className="rounded-lg bg-amber-100 px-3 py-1 text-xs font-bold text-amber-800">
                               Aguarda validação
                             </span>
                           )}
 
                           {statusNormalizado ===
                             "Aprovada - aguarda pagamento" && (
-                            <span className="rounded-full bg-green-50 px-3 py-1 text-xs font-bold text-green-700">
+                            <span className="rounded-lg bg-green-50 px-3 py-1 text-xs font-bold text-green-700">
                               Pode pagar
                             </span>
                           )}
 
                           {statusNormalizado === "Em preparação" && (
-                            <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700">
+                            <span className="rounded-lg bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700">
                               Preparação em curso
                             </span>
                           )}
 
                           {portesSobConsulta && (
-                            <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-800">
+                            <span className="rounded-lg bg-amber-100 px-3 py-1 text-xs font-bold text-amber-800">
                               Portes sob consulta
                             </span>
                           )}
 
                           {encomenda.shipped_at && (
-                            <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700">
+                            <span className="rounded-lg bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700">
                               Enviada
                             </span>
                           )}
 
                           {encomenda.delivered_at && (
-                            <span className="rounded-full bg-green-50 px-3 py-1 text-xs font-bold text-green-700">
+                            <span className="rounded-lg bg-green-50 px-3 py-1 text-xs font-bold text-green-700">
                               Entregue
                             </span>
                           )}
 
                           {pedidoDevolucao && (
                             <span
-                              className={`rounded-full px-3 py-1 text-xs font-bold ${corEstadoDevolucao(
+                              className={`rounded-lg px-3 py-1 text-xs font-bold ${corEstadoDevolucao(
                                 pedidoDevolucao.status
                               )}`}
                             >
@@ -1281,7 +1281,7 @@ export default function ContaPage() {
                       <div className="flex flex-wrap gap-3 lg:justify-end">
                         <a
                           href={obterLinkPrincipal(encomenda)}
-                          className={`rounded-full px-5 py-2.5 text-sm font-bold transition ${obterClasseBotaoPrincipal(
+                          className={`rounded-lg px-5 py-2.5 text-sm font-bold transition ${obterClasseBotaoPrincipal(
                             encomenda
                           )}`}
                         >
@@ -1293,7 +1293,7 @@ export default function ContaPage() {
                             href={encomenda.tracking_url}
                             target="_blank"
                             rel="noreferrer"
-                            className="rounded-full bg-blue-700 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-blue-800"
+                            className="rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-blue-800"
                           >
                             Acompanhar envio
                           </a>
@@ -1309,7 +1309,7 @@ export default function ContaPage() {
                               setMotivoDevolucao("Produto errado");
                               setDetalhesDevolucao("");
                             }}
-                            className="rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 transition hover:border-amber-600 hover:text-amber-700"
+                            className="rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 transition hover:border-amber-600 hover:text-amber-700"
                           >
                             {formularioAberto
                               ? "Fechar devolução"
@@ -1320,7 +1320,7 @@ export default function ContaPage() {
                         <button
                           type="button"
                           onClick={() => repetirEncomenda(encomenda)}
-                          className="rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 transition hover:border-green-700 hover:text-green-700"
+                          className="rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 transition hover:border-green-700 hover:text-green-700"
                         >
                           Repetir encomenda
                         </button>
@@ -1420,7 +1420,7 @@ export default function ContaPage() {
                         <button
                           type="submit"
                           disabled={aEnviarDevolucao}
-                          className="mt-5 rounded-full bg-amber-700 px-6 py-3 text-sm font-bold text-white transition hover:bg-amber-800 disabled:cursor-not-allowed disabled:bg-slate-400"
+                          className="mt-5 rounded-lg bg-amber-700 px-6 py-3 text-sm font-bold text-white transition hover:bg-amber-800 disabled:cursor-not-allowed disabled:bg-slate-400"
                         >
                           {aEnviarDevolucao
                             ? "A enviar pedido..."
@@ -1462,7 +1462,7 @@ export default function ContaPage() {
                             href={encomenda.tracking_url}
                             target="_blank"
                             rel="noreferrer"
-                            className="mt-4 inline-flex rounded-full bg-blue-700 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-blue-800"
+                            className="mt-4 inline-flex rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-blue-800"
                           >
                             Abrir acompanhamento
                           </a>

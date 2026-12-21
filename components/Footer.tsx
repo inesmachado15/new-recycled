@@ -105,11 +105,11 @@ export default function Footer() {
               </div>
               <div className="flex flex-col gap-2 pt-1">
                 <a href="https://wa.me/351968120503" target="_blank" rel="noreferrer"
-                  className="rounded-full bg-green-700 px-5 py-2.5 text-center text-sm font-bold text-white transition hover:bg-green-800">
+                  className="rounded-lg bg-green-700 px-5 py-2.5 text-center text-sm font-bold text-white transition hover:bg-green-800">
                   Abrir WhatsApp
                 </a>
                 <a href="mailto:machado.newrecycle@gmail.com"
-                  className="rounded-full border border-slate-700 px-5 py-2.5 text-center text-sm font-bold text-white transition hover:border-green-400 hover:text-green-400">
+                  className="rounded-lg border border-slate-700 px-5 py-2.5 text-center text-sm font-bold text-white transition hover:border-green-400 hover:text-green-400">
                   Enviar email
                 </a>
               </div>

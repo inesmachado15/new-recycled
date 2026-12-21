@@ -289,7 +289,7 @@ export default function PagamentoEncomendaPage() {
 
           <button
             onClick={() => router.push("/conta")}
-            className="mt-5 rounded-full bg-green-700 px-6 py-3 text-sm font-bold text-white transition hover:bg-green-800"
+            className="mt-5 rounded-lg bg-green-700 px-6 py-3 text-sm font-bold text-white transition hover:bg-green-800"
           >
             Voltar à conta
           </button>
@@ -308,7 +308,7 @@ export default function PagamentoEncomendaPage() {
         <button
           type="button"
           onClick={() => router.push("/conta")}
-          className="mb-6 rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 transition hover:border-green-700 hover:text-green-700"
+          className="mb-6 rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 transition hover:border-green-700 hover:text-green-700"
         >
           Voltar à conta
         </button>
@@ -328,12 +328,12 @@ export default function PagamentoEncomendaPage() {
             </p>
 
             <div className="mt-5 flex flex-wrap gap-3">
-              <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-700">
+              <span className="rounded-lg bg-slate-100 px-3 py-1 text-xs font-bold text-slate-700">
                 Estado: {statusNormalizado}
               </span>
 
               <span
-                className={`rounded-full px-3 py-1 text-xs font-bold ${
+                className={`rounded-lg px-3 py-1 text-xs font-bold ${
                   pagamentoPago
                     ? "bg-green-50 text-green-700"
                     : "bg-amber-50 text-amber-700"
@@ -343,7 +343,7 @@ export default function PagamentoEncomendaPage() {
               </span>
 
               {portesSobConsulta && (
-                <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-800">
+                <span className="rounded-lg bg-amber-100 px-3 py-1 text-xs font-bold text-amber-800">
                   Portes sob consulta
                 </span>
               )}
@@ -489,11 +489,11 @@ export default function PagamentoEncomendaPage() {
                       )}
                       <div className="mt-3 flex flex-wrap gap-2">
                         <button type="button" onClick={() => copiar(encomenda.payment_entity!, "entidade")}
-                          className="rounded-full bg-white px-3 py-1.5 text-xs font-bold text-slate-700 shadow-sm hover:bg-slate-50">
+                          className="rounded-lg bg-white px-3 py-1.5 text-xs font-bold text-slate-700 shadow-sm hover:bg-slate-50">
                           Copiar entidade
                         </button>
                         <button type="button" onClick={() => copiar(encomenda.payment_reference!, "referencia")}
-                          className="rounded-full bg-white px-3 py-1.5 text-xs font-bold text-slate-700 shadow-sm hover:bg-slate-50">
+                          className="rounded-lg bg-white px-3 py-1.5 text-xs font-bold text-slate-700 shadow-sm hover:bg-slate-50">
                           Copiar referência
                         </button>
                       </div>
@@ -515,7 +515,7 @@ export default function PagamentoEncomendaPage() {
                       type="button"
                       disabled={aGerarPagamento}
                       onClick={() => gerarPagamento("mbway")}
-                      className="mt-4 rounded-full border border-blue-300 bg-white px-4 py-2 text-xs font-bold text-blue-800 hover:bg-blue-50 disabled:opacity-50"
+                      className="mt-4 rounded-lg border border-blue-300 bg-white px-4 py-2 text-xs font-bold text-blue-800 hover:bg-blue-50 disabled:opacity-50"
                     >
                       {aGerarPagamento ? "A reenviar..." : "Reenviar pedido MB WAY"}
                     </button>
@@ -530,7 +530,7 @@ export default function PagamentoEncomendaPage() {
                       type="button"
                       disabled={aGerarPagamento}
                       onClick={() => gerarPagamento("multibanco")}
-                      className="w-full rounded-full bg-green-700 px-5 py-3 text-sm font-bold text-white hover:bg-green-800 disabled:opacity-50"
+                      className="w-full rounded-lg bg-green-700 px-5 py-3 text-sm font-bold text-white hover:bg-green-800 disabled:opacity-50"
                     >
                       {aGerarPagamento ? "A gerar..." : "Gerar referência Multibanco"}
                     </button>
@@ -538,7 +538,7 @@ export default function PagamentoEncomendaPage() {
                       type="button"
                       disabled={aGerarPagamento}
                       onClick={() => gerarPagamento("mbway")}
-                      className="w-full rounded-full border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-slate-700 hover:border-green-700 hover:text-green-700 disabled:opacity-50"
+                      className="w-full rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-slate-700 hover:border-green-700 hover:text-green-700 disabled:opacity-50"
                     >
                       {aGerarPagamento ? "A enviar..." : "Pagar por MB WAY"}
                     </button>
