@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Política de Privacidade",
   description:
-    "Política de privacidade e protecção de dados da New & Recycled — como os seus dados são recolhidos, tratados e protegidos ao abrigo do RGPD.",
+    "Política de privacidade e proteção de dados da New & Recycled — como os seus dados são recolhidos, tratados e protegidos ao abrigo do RGPD.",
 };
 
 export default function PrivacidadePage() {
@@ -19,7 +19,7 @@ export default function PrivacidadePage() {
         </h1>
 
         <p className="mt-2 text-sm text-slate-500">
-          Última actualização: Junho de 2026
+          Última atualização: Junho de 2026
         </p>
 
         <div className="mt-8 space-y-6 leading-7 text-slate-600">
@@ -159,7 +159,7 @@ export default function PrivacidadePage() {
             </p>
             <ul className="mt-2 space-y-1 pl-4 text-sm">
               <li>• <strong className="text-slate-800">Acesso</strong> — saber que dados são tratados</li>
-              <li>• <strong className="text-slate-800">Rectificação</strong> — corrigir dados inexactos</li>
+              <li>• <strong className="text-slate-800">Retificação</strong> — corrigir dados inexatos</li>
               <li>• <strong className="text-slate-800">Apagamento</strong> — solicitar a eliminação dos dados</li>
               <li>• <strong className="text-slate-800">Limitação</strong> — limitar o tratamento em determinadas circunstâncias</li>
               <li>• <strong className="text-slate-800">Portabilidade</strong> — receber os dados em formato estruturado</li>

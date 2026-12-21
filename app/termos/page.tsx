@@ -19,7 +19,7 @@ export default function TermosPage() {
         </h1>
 
         <p className="mt-2 text-sm text-slate-500">
-          Última actualização: Junho de 2026
+          Última atualização: Junho de 2026
         </p>
 
         <div className="mt-8 space-y-6 leading-7 text-slate-600">
@@ -85,7 +85,7 @@ export default function TermosPage() {
               Os preços podem estar sujeitos a confirmação, especialmente em
               produtos com preço sob consulta ou dependentes de disponibilidade
               de fornecedor. A indicação de stock no site é meramente informativa
-              e pode ser actualizada durante a validação da encomenda.
+              e pode ser atualizada durante a validação da encomenda.
             </p>
           </section>
 
@@ -106,7 +106,7 @@ export default function TermosPage() {
               6. Pagamento
             </h2>
             <p className="mt-2">
-              O pagamento é efectuado no momento da encomenda, de forma segura, através dos métodos disponibilizados no site (Referência Multibanco ou MB WAY). O site não recolhe nem armazena dados de cartão de crédito.
+              O pagamento é efetuado no momento da encomenda, de forma segura, através dos métodos disponibilizados no site (Referência Multibanco ou MB WAY). O site não recolhe nem armazena dados de cartão de crédito.
             </p>
           </section>
 
@@ -143,13 +143,13 @@ export default function TermosPage() {
               consumidor tem o direito de resolver o contrato celebrado à
               distância sem necessidade de indicar o motivo, no prazo de{" "}
               <strong className="text-slate-800">14 dias</strong> a contar da
-              data de recepção do bem. Para exercer este direito, o cliente deve
+              data de receção do bem. Para exercer este direito, o cliente deve
               contactar a New & Recycled por escrito dentro do prazo indicado.
             </p>
             <p className="mt-2">
               Exceptuam-se deste direito os bens susceptíveis de se deteriorarem
               ou ficarem fora de prazo, bens selados que não possam ser devolvidos
-              por razões de protecção da saúde ou de higiene, e bens que após a
+              por razões de proteção da saúde ou de higiene, e bens que após a
               entrega e pela sua natureza estejam inseparáveis de outros bens.
             </p>
           </section>

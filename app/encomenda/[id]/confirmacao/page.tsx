@@ -191,7 +191,7 @@ export default function ConfirmacaoEncomendaPage() {
           </h1>
 
           <p className="mt-5 max-w-3xl text-base leading-7 text-slate-600">
-            Recebemos o seu pedido. Assim que o pagamento for confirmado, a encomenda é processada automaticamente e receberá actualizações por email.
+            Recebemos o seu pedido. Assim que o pagamento for confirmado, a encomenda é processada automaticamente e receberá atualizações por email.
           </p>
 
           <div className="mt-6 grid gap-4 rounded-3xl bg-green-50 p-5 sm:grid-cols-3">

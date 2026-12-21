@@ -19,7 +19,7 @@ export default function DevolucoesPage() {
         </h1>
 
         <p className="mt-2 text-sm text-slate-500">
-          Última actualização: Junho de 2026
+          Última atualização: Junho de 2026
         </p>
 
         <div className="mt-8 space-y-6 leading-7 text-slate-600">
@@ -39,7 +39,7 @@ export default function DevolucoesPage() {
               Nos termos do Decreto-Lei n.º 24/2014, de 14 de Fevereiro, o
               consumidor tem o direito de resolver o contrato, sem necessidade de
               indicar o motivo, no prazo de{" "}
-              <strong className="text-slate-800">14 dias a contar da data de recepção do bem</strong>.
+              <strong className="text-slate-800">14 dias a contar da data de receção do bem</strong>.
             </p>
             <p className="mt-2">
               Para exercer este direito, o cliente deve contactar a New & Recycled

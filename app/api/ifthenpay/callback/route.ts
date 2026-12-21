@@ -77,8 +77,8 @@ export async function GET(req: NextRequest) {
       .eq("id", orderId);
 
     if (error) {
-      console.error("Callback Ifthenpay: erro ao actualizar encomenda", error);
-      return new NextResponse("Erro ao actualizar", { status: 500 });
+      console.error("Callback Ifthenpay: erro ao atualizar encomenda", error);
+      return new NextResponse("Erro ao atualizar", { status: 500 });
     }
 
     console.log(`Pagamento confirmado: encomenda ${orderId} | valor ${amount}`);
