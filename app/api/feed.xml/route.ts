@@ -1,5 +1,9 @@
 import { createClient } from "@supabase/supabase-js";
 import { BASE_URL, marcaDoFabricante } from "@/lib/dadosGoogle";
+// produtos cuja imagem é estreita ou pequena: o Google recebe a versão com fundo branco
+import imagensComFundo from "@/lib/imagensGoogle.json";
+
+const COM_FUNDO = new Set<string>(imagensComFundo as string[]);
 
 // Gerado no máximo uma vez por hora (antes era gerado a cada pedido e demorava ~9 s)
 export const revalidate = 3600;
@@ -78,7 +82,7 @@ export async function GET() {
     <g:title>${escapeXml(p.name)}</g:title>
     <g:description>${escapeXml((p.description?.trim() || p.name).slice(0, 5000))}</g:description>
     <g:link>${url}</g:link>
-    <g:image_link>${escapeXml(p.image_url)}</g:image_link>
+    <g:image_link>${escapeXml(COM_FUNDO.has(p.slug) ? `${BASE_URL}/api/imagem-google/${encodeURIComponent(p.slug)}` : p.image_url)}</g:image_link>
     <g:availability>in_stock</g:availability>
     <g:price>${price} EUR</g:price>
     ${identificacao}
