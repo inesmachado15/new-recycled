@@ -1,5 +1,12 @@
 import { MetadataRoute } from "next";
 import { createClient } from "@supabase/supabase-js";
+import { categorias, construirUrl, filtrosPorOmissao, marcas } from "@/lib/catalogo";
+
+// Refeito de hora a hora; sem isto só mudava quando se publicava o site
+export const revalidate = 3600;
+
+// listas com menos produtos do que isto não valem uma entrada própria no Google
+const MINIMO_POR_LISTA = 5;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://www.new-recycled.pt";
@@ -21,13 +28,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     );
 
     // Buscar todos os produtos em páginas de 1000
-    let todos: { slug: string; updated_at: string }[] = [];
+    let todos: { slug: string; updated_at: string; category: string; brand: string | null }[] = [];
     let from = 0;
     while (true) {
       const { data: lote } = await supabase
         .from("products")
-        .select("slug, updated_at")
+        .select("slug, updated_at, category, brand")
         .eq("active", true)
+        .order("slug")
         .range(from, from + 999);
       if (!lote || lote.length === 0) break;
       todos = todos.concat(lote);
@@ -43,7 +51,29 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.6,
     }));
 
-    return [...staticRoutes, ...productRoutes];
+    // páginas de categoria, de marca e de categoria + marca (ex.: Toners HP)
+    const contagem = new Map<string, number>();
+    const contar = (categoria: string, marca: string) => {
+      // o & tem de ir escapado: o Next escreve o endereço tal e qual no XML
+      const caminho = construirUrl({ ...filtrosPorOmissao, categoria, marca }, 1).replace(/&/g, "&amp;");
+      contagem.set(caminho, (contagem.get(caminho) || 0) + 1);
+    };
+    for (const p of data) {
+      const categoria = categorias.includes(p.category) ? p.category : null;
+      const marca = marcas.find((m) => m.toLowerCase() === p.brand?.toLowerCase());
+      if (categoria) contar(categoria, "Todas");
+      if (marca) contar("Todas", marca);
+      if (categoria && marca) contar(categoria, marca);
+    }
+    const listRoutes: MetadataRoute.Sitemap = [...contagem]
+      .filter(([, n]) => n >= MINIMO_POR_LISTA)
+      .map(([caminho]) => ({
+        url: `${baseUrl}${caminho}`,
+        changeFrequency: "weekly" as const,
+        priority: 0.8,
+      }));
+
+    return [...staticRoutes, ...listRoutes, ...productRoutes];
   } catch {
     return staticRoutes;
   }

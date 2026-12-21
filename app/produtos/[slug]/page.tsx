@@ -4,6 +4,7 @@ import Link from "next/link";
 import { createClient } from "@supabase/supabase-js";
 import type { Metadata } from "next";
 import AddToCartButton from "./AddToCartButton";
+import { BASE_URL, jsonLd, marcaDoFabricante, temFotografia } from "@/lib/dadosGoogle";
 
 export const revalidate = 3600; // revalida a cada hora
 
@@ -54,6 +55,7 @@ export async function generateMetadata({
   return {
     title,
     description,
+    alternates: { canonical: `/produtos/${slug}` },
     openGraph: {
       title,
       description,
@@ -98,8 +100,55 @@ export default async function ProdutoDetalhePage({
   const emStock = produto.stock > 0;
   const semPreco = produto.price === null;
 
+  const url = `${BASE_URL}/produtos/${produto.slug}`;
+  const urlCategoria = `${BASE_URL}/produtos?${new URLSearchParams({ categoria: produto.category })}`;
+  const fabricante = marcaDoFabricante(produto);
+  const dadosProduto = {
+    "@context": "https://schema.org",
+    "@graph": [
+      ...(semPreco
+        ? []
+        : [
+            {
+              "@type": "Product",
+              name: produto.name,
+              description: produto.description || produto.name,
+              sku: produto.sku || produto.reference || produto.slug,
+              category: produto.category,
+              ...(temFotografia(produto.image_url) ? { image: [produto.image_url] } : {}),
+              ...(fabricante ? { brand: { "@type": "Brand", name: fabricante } } : {}),
+              ...(fabricante && produto.reference ? { mpn: produto.reference } : {}),
+              offers: {
+                "@type": "Offer",
+                url,
+                price: Number(produto.price).toFixed(2),
+                priceCurrency: "EUR",
+                itemCondition: "https://schema.org/NewCondition",
+                availability: emStock
+                  ? "https://schema.org/InStock"
+                  : produto.allow_backorder
+                    ? "https://schema.org/BackOrder"
+                    : "https://schema.org/OutOfStock",
+              },
+            },
+          ]),
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Catálogo", item: `${BASE_URL}/produtos` },
+          { "@type": "ListItem", position: 2, name: produto.category, item: urlCategoria },
+          { "@type": "ListItem", position: 3, name: produto.name, item: url },
+        ],
+      },
+    ],
+  };
+
   return (
     <main className="min-h-screen px-6 py-12 text-slate-900">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLd(dadosProduto) }}
+      />
       <section className="mx-auto max-w-6xl">
         <nav className="flex items-center gap-2 text-sm text-slate-500">
           <Link href="/produtos" className="font-bold text-green-700 hover:text-green-800">

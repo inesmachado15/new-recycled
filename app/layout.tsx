@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     title: "New & Recycled | Toners, tinteiros e material de escritório",
     description:
       "Toners, tinteiros, consumíveis e papelaria para empresas e particulares. Pagamento seguro por Multibanco e MB WAY.",
-    url: "https://new-recycled.vercel.app",
+    url: "https://www.new-recycled.pt",
     images: [
       {
         url: "/logotipo.png",
@@ -70,7 +70,7 @@ const localBusinessSchema = {
   name: "New & Recycled",
   description: "Loja online de toners, tinteiros e material de escritório. Mais de 9.000 produtos para impressoras, escritórios e escolas.",
   url: "https://www.new-recycled.pt",
-  telephone: "+351924862210",
+  telephone: "+351968120503",
   address: {
     "@type": "PostalAddress",
     streetAddress: "São Domingos de Rana",
