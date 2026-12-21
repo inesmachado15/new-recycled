@@ -19,7 +19,7 @@ export default function TermosPage() {
         </h1>
 
         <p className="mt-2 text-sm text-slate-500">
-          Última atualização: Junho de 2026
+          Última atualização: Dezembro de 2026
         </p>
 
         <div className="mt-8 space-y-6 leading-7 text-slate-600">
@@ -115,10 +115,10 @@ export default function TermosPage() {
               7. Entregas e portes
             </h2>
             <p className="mt-2">
-              Os portes de envio são fixos em 3,75€ para todo o Portugal continental. Compras iguais ou superiores a 60€ beneficiam de portes gratuitos. O prazo de entrega habitual é de 2 a 5 dias úteis após confirmação do pagamento, podendo variar conforme a disponibilidade do produto.
+              Os portes de envio são fixos em 3,75€ para Portugal e Espanha. Compras iguais ou superiores a 60€ beneficiam de portes gratuitos. O prazo de entrega habitual é de 2 a 5 dias úteis em Portugal e de 3 a 7 dias úteis em Espanha, após confirmação do pagamento, podendo variar conforme a disponibilidade do produto.
             </p>
             <p className="mt-2">
-              Envios para as Regiões Autónomas dos Açores e da Madeira, bem como para outros destinos fora de Portugal continental, estão sujeitos a confirmação de disponibilidade e custos de envio específicos. Contacte-nos antes de encomendar para destinos fora do continente.
+              Envios para outros países estão sujeitos a confirmação de disponibilidade e custos de envio específicos. Contacte-nos antes de encomendar.
             </p>
           </section>
 

@@ -34,7 +34,7 @@ export default function Footer() {
 
             <p className="mt-3 max-w-md text-sm leading-6 text-slate-300">
               Toners, tinteiros, consumíveis e papelaria para empresas e particulares.
-              Envio para todo o Portugal continental.
+              Envio para Portugal e Espanha.
             </p>
 
             <div className="mt-3 rounded-xl border border-slate-800 bg-slate-900/70 p-3">

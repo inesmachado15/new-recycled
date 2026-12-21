@@ -659,7 +659,7 @@ export default function CarrinhoPage() {
             )}
 
             <p className="mt-3 rounded-2xl bg-slate-50 p-4 text-xs leading-5 text-slate-500">
-              Portes fixos 3,75€ para todo o Portugal continental. Portes grátis em compras iguais ou superiores a 60€.
+              Portes fixos 3,75€ para Portugal e Espanha. Portes grátis em compras iguais ou superiores a 60€.
             </p>
 
             {podeFinalizar ? (
