@@ -308,17 +308,22 @@ function ProdutosConteudo() {
     return construirUrl(filtros, novaPagina);
   }
 
-  // mudar um filtro volta sempre à página 1
-  function mudarFiltros(alteracoes: Partial<Filtros>) {
+  // mudar um filtro volta sempre à página 1 e cria uma entrada no histórico
+  // (pushState nativo, sem router), para o "Voltar" regressar à lista anterior;
+  // a pesquisa escrita usa replaceState para não encher o histórico a cada tecla
+  function mudarFiltros(alteracoes: Partial<Filtros>, substituir = false) {
     const novosFiltros = { ...filtros, ...alteracoes };
     setEstado({ pagina: 1, filtros: novosFiltros });
-    window.history.replaceState(null, "", construirUrl(novosFiltros, 1));
+    const url = construirUrl(novosFiltros, 1);
+    const urlAtual = window.location.pathname + window.location.search;
+    if (substituir || url === urlAtual) window.history.replaceState(null, "", url);
+    else window.history.pushState(null, "", url);
   }
 
   useEffect(() => {
     if (pesquisaInput.trim() === pesquisa) return;
     const temporizador = setTimeout(() => {
-      mudarFiltros({ q: pesquisaInput.trim() });
+      mudarFiltros({ q: pesquisaInput.trim() }, true);
     }, 500);
     return () => clearTimeout(temporizador);
     // eslint-disable-next-line react-hooks/exhaustive-deps
