@@ -318,6 +318,8 @@ function ProdutosConteudo() {
     const urlAtual = window.location.pathname + window.location.search;
     if (substituir || url === urlAtual) window.history.replaceState(null, "", url);
     else window.history.pushState(null, "", url);
+    // escolher um filtro sobe ao topo da lista (a pesquisa escrita não salta)
+    if (!substituir) window.scrollTo({ top: 0, behavior: "instant" });
   }
 
   useEffect(() => {
@@ -423,6 +425,7 @@ function ProdutosConteudo() {
         {pagina > 1 ? (
           <Link
             href={urlParaPagina(pagina - 1)}
+            onClick={() => window.scrollTo({ top: 0, behavior: "instant" })}
             className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-bold text-slate-600 transition hover:border-green-700 hover:text-green-700"
           >
             ← Anterior
@@ -440,6 +443,7 @@ function ProdutosConteudo() {
             <Link
               key={p}
               href={urlParaPagina(p)}
+              onClick={() => window.scrollTo({ top: 0, behavior: "instant" })}
               className={`min-w-[2.5rem] rounded-lg border px-3 py-2 text-center text-sm font-bold transition ${
                 p === pagina
                   ? "border-green-700 bg-green-700 text-white"
@@ -454,6 +458,7 @@ function ProdutosConteudo() {
         {pagina < totalPaginas ? (
           <Link
             href={urlParaPagina(pagina + 1)}
+            onClick={() => window.scrollTo({ top: 0, behavior: "instant" })}
             className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-bold text-slate-600 transition hover:border-green-700 hover:text-green-700"
           >
             Próxima →
