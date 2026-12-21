@@ -1,9 +1,9 @@
 import { createClient } from "@supabase/supabase-js";
+import { BASE_URL, marcaDoFabricante } from "@/lib/dadosGoogle";
 
 // Gerado no máximo uma vez por hora (antes era gerado a cada pedido e demorava ~9 s)
 export const revalidate = 3600;
 
-const BASE_URL = "https://www.new-recycled.pt";
 const SHOP_NAME = "New &amp; Recycled";
 
 function escapeXml(str: string | null | undefined): string {
@@ -26,6 +26,7 @@ export async function GET() {
   type ProdutoFeed = {
     slug: string;
     name: string;
+    description: string | null;
     brand: string | null;
     category: string | null;
     reference: string | null;
@@ -38,10 +39,11 @@ export async function GET() {
   while (true) {
     const { data } = await supabase
       .from("products")
-      .select("slug, name, brand, category, reference, price, image_url, mucho_url")
+      .select("slug, name, description, brand, category, reference, price, image_url, mucho_url")
       .eq("active", true)
       .not("price", "is", null)
       .not("image_url", "is", null)
+      .order("slug") // sem ordem fixa, as páginas podem repetir ou saltar produtos
       .range(from, from + 999);
     if (!data || data.length === 0) break;
     todos = todos.concat(data);
@@ -65,17 +67,23 @@ export async function GET() {
       };
       const googleCategory = categoryMap[p.category ?? ""] || "Office Supplies";
 
+      // sem marca do fabricante (compatíveis) não há marca nem referência a declarar
+      const fabricante = marcaDoFabricante(p);
+      const identificacao = fabricante
+        ? `<g:brand>${escapeXml(fabricante)}</g:brand>${p.reference ? `\n    <g:mpn>${escapeXml(p.reference)}</g:mpn>` : ""}`
+        : "<g:identifier_exists>no</g:identifier_exists>";
+
       return `  <item>
     <g:id>${escapeXml(p.slug)}</g:id>
     <g:title>${escapeXml(p.name)}</g:title>
-    <g:description>${escapeXml(p.name)}</g:description>
+    <g:description>${escapeXml((p.description?.trim() || p.name).slice(0, 5000))}</g:description>
     <g:link>${url}</g:link>
     <g:image_link>${escapeXml(p.image_url)}</g:image_link>
     <g:availability>in_stock</g:availability>
     <g:price>${price} EUR</g:price>
-    <g:brand>${escapeXml(p.brand || SHOP_NAME)}</g:brand>
+    ${identificacao}
     <g:condition>new</g:condition>
-    <g:google_product_category>${googleCategory}</g:google_product_category>${p.reference ? `\n    <g:mpn>${escapeXml(p.reference)}</g:mpn>` : ""}
+    <g:google_product_category>${googleCategory}</g:google_product_category>
   </item>`;
     })
     .join("\n");
