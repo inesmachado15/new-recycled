@@ -34,6 +34,11 @@ function quantidadeMinima(produto: Produto) {
   return Math.max(1, produto.min_order_qty || 1);
 }
 
+// o fornecedor só vende em múltiplos do mínimo: arredonda para cima
+function arredondarAoMultiplo(quantidade: number, minimo: number) {
+  return Math.ceil(quantidade / minimo) * minimo;
+}
+
 type ProdutoNoCarrinho = Produto & {
   quantidade: number;
 };
@@ -180,6 +185,10 @@ export default function CarrinhoPage() {
       problemas.push(
         `"${produto.name}" tem quantidade mínima de ${quantidadeMinima(produto)} unidades.`
       );
+    } else if (produto.quantidade % quantidadeMinima(produto) !== 0) {
+      problemas.push(
+        `"${produto.name}" vende-se em conjuntos de ${quantidadeMinima(produto)} unidades.`
+      );
     }
 
     return problemas;
@@ -219,6 +228,13 @@ export default function CarrinhoPage() {
       }
       setMensagem(`A quantidade mínima de "${produto.name}" é ${minimo} unidades.`);
       novaQuantidade = minimo;
+    }
+
+    if (novaQuantidade % minimo !== 0) {
+      novaQuantidade = arredondarAoMultiplo(novaQuantidade, minimo);
+      setMensagem(
+        `"${produto.name}" vende-se em conjuntos de ${minimo}. Quantidade ajustada para ${novaQuantidade}.`
+      );
     }
 
     if (!produto.allow_backorder && novaQuantidade > produto.stock) {
@@ -280,8 +296,11 @@ export default function CarrinhoPage() {
 
         if (!produto) return item;
 
-        let quantidade = Math.max(item.quantidade, quantidadeMinima(produto));
-        if (!produto.allow_backorder) quantidade = Math.min(quantidade, produto.stock);
+        const minimo = quantidadeMinima(produto);
+        let quantidade = arredondarAoMultiplo(Math.max(item.quantidade, minimo), minimo);
+        if (!produto.allow_backorder && quantidade > produto.stock) {
+          quantidade = Math.floor(produto.stock / minimo) * minimo;
+        }
 
         return { ...item, quantidade };
       })
@@ -404,7 +423,8 @@ export default function CarrinhoPage() {
             {produtosNoCarrinho.map((produto) => {
               const emStock = produto.stock > 0;
               const podeAumentar =
-                produto.allow_backorder || produto.quantidade < produto.stock;
+                produto.allow_backorder ||
+                produto.quantidade + quantidadeMinima(produto) <= produto.stock;
               const indisponivel = !produtoDisponivel(produto);
               const semPreco = produto.price === null;
               const quantidadeAcimaStock =
@@ -530,7 +550,7 @@ export default function CarrinhoPage() {
                           <button
                             type="button"
                             onClick={() =>
-                              alterarQuantidade(produto, produto.quantidade - 1)
+                              alterarQuantidade(produto, produto.quantidade - quantidadeMinima(produto))
                             }
                             className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-300 bg-white text-lg font-black text-slate-700 transition hover:border-green-700 hover:text-green-700"
                           >
@@ -542,7 +562,7 @@ export default function CarrinhoPage() {
                             type="number"
                             inputMode="numeric"
                             min={quantidadeMinima(produto)}
-                            step={1}
+                            step={quantidadeMinima(produto)}
                             defaultValue={produto.quantidade}
                             aria-label={`Quantidade de ${produto.name}`}
                             onBlur={(e) => {
@@ -560,7 +580,7 @@ export default function CarrinhoPage() {
                           <button
                             type="button"
                             onClick={() =>
-                              alterarQuantidade(produto, produto.quantidade + 1)
+                              alterarQuantidade(produto, produto.quantidade + quantidadeMinima(produto))
                             }
                             disabled={!podeAumentar || indisponivel || semPreco}
                             className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-300 bg-white text-lg font-black text-slate-700 transition hover:border-green-700 hover:text-green-700 disabled:cursor-not-allowed disabled:border-slate-200 disabled:text-slate-300"
