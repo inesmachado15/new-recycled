@@ -1,5 +1,12 @@
 @import "tailwindcss";
 
+/* Figtree fica pesada nos pesos 800/900: os títulos usam no máximo 700 */
+@theme {
+  --font-weight-black: 700;
+  --font-weight-extrabold: 700;
+  --font-weight-bold: 600;
+}
+
 :root {
   --background: #e8ead8;
   --foreground: #0f172a;
