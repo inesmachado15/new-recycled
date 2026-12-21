@@ -26,21 +26,21 @@ export default function NotFound() {
       <div className="mt-8 flex flex-col gap-3 sm:flex-row">
         <Link
           href="/produtos"
-          className="rounded-full bg-green-700 px-8 py-3.5 text-sm font-bold text-white transition hover:bg-green-800"
+          className="rounded-lg bg-green-700 px-8 py-3.5 text-sm font-bold text-white transition hover:bg-green-800"
         >
           Ver catálogo
         </Link>
 
         <Link
           href="/"
-          className="rounded-full border border-slate-300 bg-white px-8 py-3.5 text-sm font-bold text-slate-700 transition hover:border-green-700 hover:text-green-700"
+          className="rounded-lg border border-slate-300 bg-white px-8 py-3.5 text-sm font-bold text-slate-700 transition hover:border-green-700 hover:text-green-700"
         >
           Voltar ao início
         </Link>
 
         <Link
           href="/contacto"
-          className="rounded-full border border-slate-300 bg-white px-8 py-3.5 text-sm font-bold text-slate-700 transition hover:border-green-700 hover:text-green-700"
+          className="rounded-lg border border-slate-300 bg-white px-8 py-3.5 text-sm font-bold text-slate-700 transition hover:border-green-700 hover:text-green-700"
         >
           Contacto
         </Link>

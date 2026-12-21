@@ -423,12 +423,12 @@ function ProdutosConteudo() {
         {pagina > 1 ? (
           <Link
             href={urlParaPagina(pagina - 1)}
-            className="rounded-full border border-slate-300 px-4 py-2 text-sm font-bold text-slate-600 transition hover:border-green-700 hover:text-green-700"
+            className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-bold text-slate-600 transition hover:border-green-700 hover:text-green-700"
           >
             ← Anterior
           </Link>
         ) : (
-          <span className="rounded-full border border-slate-200 px-4 py-2 text-sm font-bold text-slate-300 cursor-not-allowed">
+          <span className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-bold text-slate-300 cursor-not-allowed">
             ← Anterior
           </span>
         )}
@@ -440,7 +440,7 @@ function ProdutosConteudo() {
             <Link
               key={p}
               href={urlParaPagina(p)}
-              className={`min-w-[2.5rem] rounded-full border px-3 py-2 text-center text-sm font-bold transition ${
+              className={`min-w-[2.5rem] rounded-lg border px-3 py-2 text-center text-sm font-bold transition ${
                 p === pagina
                   ? "border-green-700 bg-green-700 text-white"
                   : "border-slate-300 text-slate-600 hover:border-green-700 hover:text-green-700"
@@ -454,12 +454,12 @@ function ProdutosConteudo() {
         {pagina < totalPaginas ? (
           <Link
             href={urlParaPagina(pagina + 1)}
-            className="rounded-full border border-slate-300 px-4 py-2 text-sm font-bold text-slate-600 transition hover:border-green-700 hover:text-green-700"
+            className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-bold text-slate-600 transition hover:border-green-700 hover:text-green-700"
           >
             Próxima →
           </Link>
         ) : (
-          <span className="rounded-full border border-slate-200 px-4 py-2 text-sm font-bold text-slate-300 cursor-not-allowed">
+          <span className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-bold text-slate-300 cursor-not-allowed">
             Próxima →
           </span>
         )}
@@ -488,7 +488,7 @@ function ProdutosConteudo() {
 
           <Link
             href="/carrinho"
-            className="rounded-full bg-green-700 px-6 py-2.5 text-sm font-bold text-white transition hover:bg-green-800"
+            className="rounded-lg bg-green-700 px-6 py-2.5 text-sm font-bold text-white transition hover:bg-green-800"
           >
             Ver carrinho
           </Link>
@@ -585,7 +585,7 @@ function ProdutosConteudo() {
                     key={tipo}
                     type="button"
                     onClick={() => mudarFiltros({ tipo })}
-                    className={`rounded-full border px-4 py-1.5 text-xs font-bold transition ${
+                    className={`rounded-lg border px-4 py-1.5 text-xs font-bold transition ${
                       tipoCartuchoToner === tipo
                         ? "border-green-700 bg-green-700 text-white"
                         : "border-slate-300 bg-white text-slate-600 hover:border-green-700 hover:text-green-700"
@@ -600,7 +600,7 @@ function ProdutosConteudo() {
             <button
               type="button"
               onClick={limparFiltros}
-              className="rounded-full border border-slate-300 px-4 py-1.5 text-xs font-bold text-slate-600 transition hover:border-green-700 hover:text-green-700"
+              className="rounded-lg border border-slate-300 px-4 py-1.5 text-xs font-bold text-slate-600 transition hover:border-green-700 hover:text-green-700"
             >
               Limpar filtros
             </button>
@@ -647,7 +647,7 @@ function ProdutosConteudo() {
             <button
               type="button"
               onClick={limparFiltros}
-              className="mt-5 rounded-full bg-green-700 px-6 py-2.5 text-sm font-bold text-white transition hover:bg-green-800"
+              className="mt-5 rounded-lg bg-green-700 px-6 py-2.5 text-sm font-bold text-white transition hover:bg-green-800"
             >
               Limpar filtros
             </button>
@@ -687,16 +687,16 @@ function ProdutosConteudo() {
 
                     <div className="flex flex-1 flex-col p-3 sm:p-4">
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="rounded-full bg-green-50 px-2.5 py-1 text-xs font-bold text-green-700">
+                        <span className="rounded-lg bg-green-50 px-2.5 py-1 text-xs font-bold text-green-700">
                           {produto.category}
                         </span>
                         {produto.brand && (
-                          <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-600">
+                          <span className="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-600">
                             {produto.brand}
                           </span>
                         )}
                         {produto.featured && (
-                          <span className="rounded-full bg-amber-50 px-2.5 py-1 text-xs font-bold text-amber-700">
+                          <span className="rounded-lg bg-amber-50 px-2.5 py-1 text-xs font-bold text-amber-700">
                             Destaque
                           </span>
                         )}
@@ -716,15 +716,15 @@ function ProdutosConteudo() {
 
                       <div className="mt-2 flex flex-wrap gap-1.5">
                         {emStock ? (
-                          <span className="rounded-full bg-green-50 px-2.5 py-1 text-xs font-bold text-green-700">
+                          <span className="rounded-lg bg-green-50 px-2.5 py-1 text-xs font-bold text-green-700">
                             Em stock
                           </span>
                         ) : produto.allow_backorder ? (
-                          <span className="rounded-full bg-blue-50 px-2.5 py-1 text-xs font-bold text-blue-700">
+                          <span className="rounded-lg bg-blue-50 px-2.5 py-1 text-xs font-bold text-blue-700">
                             Por encomenda
                           </span>
                         ) : (
-                          <span className="rounded-full bg-red-50 px-2.5 py-1 text-xs font-bold text-red-700">
+                          <span className="rounded-lg bg-red-50 px-2.5 py-1 text-xs font-bold text-red-700">
                             Indisponível
                           </span>
                         )}
@@ -738,7 +738,7 @@ function ProdutosConteudo() {
                         {semPreco ? (
                           <Link
                             href={`/contacto?produto=${encodeURIComponent(produto.name)}`}
-                            className="mt-2.5 block w-full rounded-full border border-green-700 px-4 py-2 text-center text-sm font-bold text-green-700 transition hover:bg-green-700 hover:text-white"
+                            className="mt-2.5 block w-full rounded-lg border border-green-700 px-4 py-2 text-center text-sm font-bold text-green-700 transition hover:bg-green-700 hover:text-white"
                           >
                             Pedir orçamento
                           </Link>
@@ -747,7 +747,7 @@ function ProdutosConteudo() {
                             type="button"
                             onClick={() => adicionarAoCarrinho(produto)}
                             disabled={!disponivel}
-                            className="mt-2.5 w-full rounded-full bg-green-700 px-3 py-2 text-sm font-bold text-white transition hover:bg-green-800 disabled:cursor-not-allowed disabled:bg-slate-300"
+                            className="mt-2.5 w-full rounded-lg bg-green-700 px-3 py-2 text-sm font-bold text-white transition hover:bg-green-800 disabled:cursor-not-allowed disabled:bg-slate-300"
                           >
                             {disponivel ? "Adicionar" : "Indisponível"}
                           </button>

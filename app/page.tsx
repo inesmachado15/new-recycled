@@ -67,21 +67,36 @@ const corMarca = (i: number) =>
 
 const vantagens = [
   {
-    icone: "🔍",
+    icone: "lupa",
     titulo: "Compatibilidade garantida",
     texto: "Ajudamos a confirmar a referência certa para a tua impressora.",
   },
   {
-    icone: "💳",
+    icone: "cartao",
     titulo: "Pagamento fácil",
     texto: "MB WAY e Multibanco. Portes 3,75€ ou grátis em compras iguais ou superiores a 60€.",
   },
   {
-    icone: "📦",
+    icone: "caixa",
     titulo: "Para empresas e particulares",
     texto: "Escritórios, escolas, negócios e uso doméstico.",
   },
 ];
+
+function IconeVantagem({ nome }: { nome: string }) {
+  const caminhos: Record<string, React.ReactNode> = {
+    lupa: (<><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></>),
+    cartao: (<><rect x="3" y="5.5" width="18" height="13" rx="2" /><path d="M3 10h18M7 15h4" /></>),
+    caixa: (<><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z" /><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9" /></>),
+  };
+  return (
+    <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-green-100 text-green-800">
+      <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        {caminhos[nome]}
+      </svg>
+    </span>
+  );
+}
 
 async function getProdutosDestaque() {
   const supabase = createClient(
@@ -137,10 +152,10 @@ export default async function HomePage() {
               </p>
               <SearchBar />
               <div className="mt-3 flex flex-wrap justify-center gap-2 lg:justify-start">
-                <Link href="/sobre" className="rounded-full border border-slate-300 bg-white px-5 py-2 text-sm font-bold text-slate-700 transition hover:border-green-700 hover:text-green-700">
+                <Link href="/sobre" className="rounded-lg border border-slate-300 bg-white px-5 py-2 text-sm font-bold text-slate-700 transition hover:border-green-700 hover:text-green-700">
                   Como encomendar
                 </Link>
-                <a href="https://wa.me/351968120503" target="_blank" rel="noreferrer" className="rounded-full border border-slate-300 bg-white px-5 py-2 text-sm font-bold text-slate-700 transition hover:border-green-700 hover:text-green-700">
+                <a href="https://wa.me/351968120503" target="_blank" rel="noreferrer" className="rounded-lg border border-slate-300 bg-white px-5 py-2 text-sm font-bold text-slate-700 transition hover:border-green-700 hover:text-green-700">
                   Pedir ajuda
                 </a>
               </div>
@@ -199,7 +214,7 @@ export default async function HomePage() {
           <section className="mt-8">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.25em] text-green-700">Mais vendidos</p>
+                <p className="text-xs font-bold uppercase tracking-[0.25em] text-green-700">Toners e tinteiros</p>
                 <h2 className="mt-1 text-xl font-black text-slate-950">Produtos em destaque</h2>
               </div>
               <Link href="/produtos" className="text-xs font-bold text-green-700 transition hover:text-green-800">
@@ -224,7 +239,7 @@ export default async function HomePage() {
                     />
                   </div>
                   <div className="flex flex-1 flex-col p-3">
-                    <span className="inline-block w-fit rounded-full bg-green-100 px-2 py-0.5 text-[10px] font-bold uppercase text-green-700">{p.category}</span>
+                    <span className="inline-block w-fit rounded-lg bg-green-100 px-2 py-0.5 text-[10px] font-bold uppercase text-green-700">{p.category}</span>
                     <p className="mt-1.5 text-sm font-black leading-snug text-slate-950 group-hover:text-green-700">{p.name}</p>
                     <p className="mt-auto pt-2 text-base font-black text-green-700">
                       {p.price_text
@@ -240,7 +255,7 @@ export default async function HomePage() {
             <div className="mt-6 text-center">
               <Link
                 href="/produtos"
-                className="inline-flex items-center gap-2 rounded-full bg-green-700 px-8 py-3 text-sm font-bold text-white transition hover:bg-green-800"
+                className="inline-flex items-center gap-2 rounded-lg bg-green-700 px-8 py-3 text-sm font-bold text-white transition hover:bg-green-800"
               >
                 Ver todos os produtos →
               </Link>
@@ -252,7 +267,7 @@ export default async function HomePage() {
         <div className="mt-6 grid gap-3 sm:grid-cols-3">
           {vantagens.map((v) => (
             <article key={v.titulo} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-              <p className="text-2xl">{v.icone}</p>
+              <IconeVantagem nome={v.icone} />
               <p className="mt-2 font-black text-slate-950">{v.titulo}</p>
               <p className="mt-1 text-sm leading-6 text-slate-600">{v.texto}</p>
             </article>
@@ -268,11 +283,11 @@ export default async function HomePage() {
               Adicione produtos ao carrinho, crie conta e finalize a encomenda.
               O pagamento é feito no checkout por Multibanco ou MB WAY.
               Após confirmação, a encomenda é processada automaticamente.
-              Portes fixos de 3,75€ — grátis em compras iguais ou superiores a 60€.
+              Portes fixos de 3,75€, grátis em compras iguais ou superiores a 60€.
             </p>
             <Link
               href="/como-encomendar"
-              className="mt-6 inline-flex rounded-full bg-green-700 px-6 py-3 text-sm font-bold text-white transition hover:bg-green-800"
+              className="mt-6 inline-flex rounded-lg bg-green-700 px-6 py-3 text-sm font-bold text-white transition hover:bg-green-800"
             >
               Ver como encomendar
             </Link>
@@ -288,7 +303,7 @@ export default async function HomePage() {
             </p>
             <Link
               href="/contacto"
-              className="mt-6 inline-flex rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-bold text-slate-700 transition hover:border-green-700 hover:text-green-700"
+              className="mt-6 inline-flex rounded-lg border border-slate-300 bg-white px-6 py-3 text-sm font-bold text-slate-700 transition hover:border-green-700 hover:text-green-700"
             >
               Contactar
             </Link>

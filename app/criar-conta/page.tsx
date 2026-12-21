@@ -112,7 +112,7 @@ export default function CriarContaPage() {
           <button
             type="submit"
             disabled={aCarregar}
-            className="w-full rounded-full bg-green-700 px-6 py-3 text-sm font-bold text-white transition hover:bg-green-800 disabled:cursor-not-allowed disabled:bg-slate-400"
+            className="w-full rounded-lg bg-green-700 px-6 py-3 text-sm font-bold text-white transition hover:bg-green-800 disabled:cursor-not-allowed disabled:bg-slate-400"
           >
             {aCarregar ? "A criar conta..." : "Criar conta"}
           </button>

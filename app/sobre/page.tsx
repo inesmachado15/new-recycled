@@ -5,7 +5,7 @@ import Image from "next/image";
 export const metadata: Metadata = {
   title: "Sobre nós",
   description:
-    "Conheça a New & Recycled — empresa portuguesa especializada em toners, tinteiros, consumíveis e material de escritório. Saiba como encomendar, os nossos contactos e o que nos distingue.",
+    "Conheça a New & Recycled, empresa portuguesa especializada em toners, tinteiros, consumíveis e material de escritório. Saiba como encomendar, os nossos contactos e o que nos distingue.",
 };
 
 const valores = [
@@ -27,7 +27,7 @@ const valores = [
   {
     titulo: "Catálogo alargado",
     texto:
-      "Toners, tinteiros, papel, rolos térmicos, material escolar, material de escritório e artigos de limpeza — tudo num só lugar.",
+      "Toners, tinteiros, papel, rolos térmicos, material escolar, material de escritório e artigos de limpeza. Tudo num só lugar.",
   },
 ];
 
@@ -60,7 +60,7 @@ const passos = [
 
 const estados = [
   "Aguarda pagamento",
-  "Pago — em preparação",
+  "Pago, em preparação",
   "Enviado",
 ];
 
@@ -112,15 +112,15 @@ export default function SobrePage() {
               </p>
 
               <p className="mt-3 text-sm leading-6 text-slate-600">
-                Trabalhamos com toners e tinteiros das principais marcas —
+                Trabalhamos com toners e tinteiros das principais marcas:
                 HP, Canon, Epson, Samsung, Xerox, Lexmark, Konica Minolta e
-                Kyocera — tanto originais como compatíveis.
+                Kyocera, tanto originais como compatíveis.
               </p>
 
               <div className="mt-5 flex flex-wrap gap-2">
                 <Link
                   href="/produtos"
-                  className="rounded-full bg-green-700 px-6 py-2.5 text-sm font-bold text-white transition hover:bg-green-800"
+                  className="rounded-lg bg-green-700 px-6 py-2.5 text-sm font-bold text-white transition hover:bg-green-800"
                 >
                   Ver catálogo
                 </Link>
@@ -128,7 +128,7 @@ export default function SobrePage() {
                   href="https://wa.me/351968120503"
                   target="_blank"
                   rel="noreferrer"
-                  className="rounded-full border border-slate-300 bg-white px-6 py-2.5 text-sm font-bold text-slate-700 transition hover:border-green-700 hover:text-green-700"
+                  className="rounded-lg border border-slate-300 bg-white px-6 py-2.5 text-sm font-bold text-slate-700 transition hover:border-green-700 hover:text-green-700"
                 >
                   Falar connosco
                 </a>
@@ -265,13 +265,13 @@ export default function SobrePage() {
               href="https://wa.me/351968120503"
               target="_blank"
               rel="noreferrer"
-              className="rounded-full bg-green-700 px-7 py-3 text-center text-sm font-bold text-white transition hover:bg-green-800"
+              className="rounded-lg bg-green-700 px-7 py-3 text-center text-sm font-bold text-white transition hover:bg-green-800"
             >
               Abrir WhatsApp
             </a>
             <a
               href="mailto:machado.newrecycle@gmail.com"
-              className="rounded-full border border-slate-300 bg-white px-7 py-3 text-center text-sm font-bold text-slate-900 transition hover:border-green-700 hover:text-green-700"
+              className="rounded-lg border border-slate-300 bg-white px-7 py-3 text-center text-sm font-bold text-slate-900 transition hover:border-green-700 hover:text-green-700"
             >
               Enviar email
             </a>
@@ -332,13 +332,13 @@ export default function SobrePage() {
             <div className="flex flex-col gap-3 sm:flex-row">
               <Link
                 href="/produtos"
-                className="rounded-full bg-green-700 px-8 py-4 text-center text-base font-bold text-white transition hover:bg-green-800"
+                className="rounded-lg bg-green-700 px-8 py-4 text-center text-base font-bold text-white transition hover:bg-green-800"
               >
                 Ver produtos
               </Link>
               <Link
                 href="/entrar?criarConta=1"
-                className="rounded-full border border-slate-600 px-8 py-4 text-center text-base font-bold text-white transition hover:border-green-400 hover:text-green-400"
+                className="rounded-lg border border-slate-600 px-8 py-4 text-center text-base font-bold text-white transition hover:border-green-400 hover:text-green-400"
               >
                 Criar conta
               </Link>

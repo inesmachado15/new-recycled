@@ -142,7 +142,7 @@ export default function Header() {
             <Link
               href="/admin"
               onClick={fecharMenu}
-              className="rounded-full bg-slate-900 px-4 py-2 text-white transition hover:bg-green-700"
+              className="rounded-lg bg-slate-900 px-4 py-2 text-white transition hover:bg-green-700"
             >
               Admin
             </Link>
@@ -153,7 +153,7 @@ export default function Header() {
           <Link
             href="/carrinho"
             onClick={fecharMenu}
-            className="relative rounded-full bg-green-700 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-green-800"
+            className="relative rounded-lg bg-green-700 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-green-800"
           >
             Carrinho
             {quantidadeCarrinho > 0 && (
@@ -166,7 +166,7 @@ export default function Header() {
           <button
             type="button"
             onClick={() => setMenuAberto(!menuAberto)}
-            className="rounded-full border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-green-700 hover:text-green-700 md:hidden"
+            className="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-green-700 hover:text-green-700 md:hidden"
           >
             {menuAberto ? "Fechar" : "Menu"}
           </button>

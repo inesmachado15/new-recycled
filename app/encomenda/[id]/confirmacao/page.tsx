@@ -166,7 +166,7 @@ export default function ConfirmacaoEncomendaPage() {
 
           <Link
             href="/produtos"
-            className="mt-6 inline-flex rounded-full bg-green-700 px-6 py-3 text-sm font-bold text-white transition hover:bg-green-800"
+            className="mt-6 inline-flex rounded-lg bg-green-700 px-6 py-3 text-sm font-bold text-white transition hover:bg-green-800"
           >
             Voltar aos produtos
           </Link>
@@ -322,14 +322,14 @@ export default function ConfirmacaoEncomendaPage() {
 
             <Link
               href="/conta"
-              className="mt-6 flex w-full justify-center rounded-full bg-green-700 px-6 py-4 text-sm font-bold text-white transition hover:bg-green-800"
+              className="mt-6 flex w-full justify-center rounded-lg bg-green-700 px-6 py-4 text-sm font-bold text-white transition hover:bg-green-800"
             >
               Ir para a minha conta
             </Link>
 
             <Link
               href="/produtos"
-              className="mt-3 flex w-full justify-center rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-bold text-slate-700 transition hover:border-green-700 hover:text-green-700"
+              className="mt-3 flex w-full justify-center rounded-lg border border-slate-300 bg-white px-6 py-3 text-sm font-bold text-slate-700 transition hover:border-green-700 hover:text-green-700"
             >
               Continuar a ver produtos
             </Link>
