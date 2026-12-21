@@ -196,7 +196,7 @@ export async function POST(request: Request) {
 
     const emailResult = await enviarEmail({
       to: getAdminOrderEmail(),
-      subject: `Novo pedido de devolução — ${devolucaoData.reason}`,
+      subject: `Novo pedido de devolução: ${devolucaoData.reason}`,
       html: emailAdminHtml(devolucaoData),
     });
 

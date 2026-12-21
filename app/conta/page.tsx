@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import ApagarConta from "@/components/ApagarConta";
 import { supabase } from "@/lib/supabaseClient";
 import { fetchAutenticado } from "@/lib/fetchAutenticado";
 
@@ -1497,6 +1498,8 @@ export default function ContaPage() {
             </div>
           )}
         </section>
+
+        <ApagarConta />
       </section>
     </main>
   );

@@ -245,7 +245,7 @@ export async function POST(request: Request) {
 
     const adminEmailResult = await enviarEmail({
       to: adminEmail,
-      subject: `Nova encomenda — ${orderData.customer_name}`,
+      subject: `Nova encomenda: ${orderData.customer_name}`,
       html: emailAdminHtml(orderData),
     });
 

@@ -222,7 +222,7 @@ export async function POST(request: Request) {
 
     const emailResult = await enviarEmail({
       to: orderData.customer_email,
-      subject: "Pagamento confirmado — New & Recycled",
+      subject: "Pagamento confirmado | New & Recycled",
       html: emailPagamentoConfirmadoHtml(orderData),
     });
 

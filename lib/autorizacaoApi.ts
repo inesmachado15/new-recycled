@@ -35,6 +35,11 @@ async function identificar(request: Request): Promise<Sucesso | Falha> {
   return { ok: true, userId: data.user.id, admin: admin === true };
 }
 
+/** Qualquer pessoa com sessão iniciada. */
+export async function exigirSessao(request: Request): Promise<Sucesso | Falha> {
+  return identificar(request);
+}
+
 /** Só administradores (tabela admin_users). */
 export async function exigirAdmin(request: Request): Promise<Sucesso | Falha> {
   const quem = await identificar(request);

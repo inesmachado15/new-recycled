@@ -462,14 +462,14 @@ export async function POST(request: Request) {
 
     const clienteEmail = await enviarEmail({
       to: orderData.customer_email,
-      subject: "A sua encomenda foi aprovada — New & Recycled",
+      subject: "A sua encomenda foi aprovada | New & Recycled",
       html: emailClienteHtml(orderData),
       text: emailClienteTexto(orderData),
     });
 
     const adminEmail = await enviarEmail({
       to: getAdminOrderEmail(),
-      subject: `Encomenda aprovada — ${orderData.customer_name}`,
+      subject: `Encomenda aprovada: ${orderData.customer_name}`,
       html: emailAdminHtml(orderData),
       text: `A encomenda ${orderData.id} foi aprovada e o cliente foi notificado para avançar com o pagamento.`,
     });
