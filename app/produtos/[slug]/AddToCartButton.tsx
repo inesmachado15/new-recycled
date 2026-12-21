@@ -36,10 +36,20 @@ export default function AddToCartButton({
       return;
     }
 
-    const quantidade = Math.floor(Number(quantidadeTexto));
-    if (!Number.isFinite(quantidade) || quantidade < minimo) {
+    const pedida = Math.floor(Number(quantidadeTexto));
+    if (!Number.isFinite(pedida) || pedida < minimo) {
       setErro(`A quantidade mínima deste produto é ${minimo} unidades.`);
       setQuantidadeTexto(String(minimo));
+      return;
+    }
+
+    // o fornecedor só vende em múltiplos do mínimo (ex.: 12, 24, 36…)
+    const quantidade = Math.ceil(pedida / minimo) * minimo;
+    if (quantidade !== pedida) {
+      setErro(
+        `Este produto vende-se em conjuntos de ${minimo}. Ajustámos para ${quantidade} unidades — confirme e carregue de novo em "Adicionar".`
+      );
+      setQuantidadeTexto(String(quantidade));
       return;
     }
 
@@ -91,14 +101,14 @@ export default function AddToCartButton({
             type="number"
             inputMode="numeric"
             min={minimo}
-            step={1}
+            step={minimo}
             value={quantidadeTexto}
             onChange={(e) => setQuantidadeTexto(e.target.value)}
             className="h-11 w-28 rounded-lg border border-slate-300 px-4 text-center text-base font-black"
           />
           {minimo > 1 && (
             <span className="text-sm text-slate-500">
-              Mínimo {minimo} unidades
+              Vende-se em conjuntos de {minimo} ({minimo}, {minimo * 2}, {minimo * 3}…)
             </span>
           )}
         </div>
