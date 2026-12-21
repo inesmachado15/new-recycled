@@ -84,7 +84,10 @@ const localBusinessSchema = {
     latitude: 38.7,
     longitude: -9.33,
   },
-  areaServed: { "@type": "Country", name: "Portugal" },
+  areaServed: [
+    { "@type": "Country", name: "Portugal" },
+    { "@type": "Country", name: "Espanha" },
+  ],
   priceRange: "€€",
   currenciesAccepted: "EUR",
   paymentAccepted: "Multibanco, MB WAY",

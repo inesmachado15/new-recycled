@@ -206,7 +206,7 @@ export default function SobrePage() {
               <div className="mt-4 rounded-2xl bg-green-50 p-4">
                 <p className="text-sm font-bold text-green-900">Portes de envio</p>
                 <p className="mt-1 text-sm leading-6 text-green-800">
-                  3,75€ fixos para Portugal continental. Grátis em compras iguais ou superiores a 60€. Prazo habitual: 2 a 5 dias úteis.
+                  3,75€ fixos para Portugal e Espanha. Grátis em compras iguais ou superiores a 60€. Prazo habitual: 2 a 5 dias úteis em Portugal e 3 a 7 dias úteis em Espanha.
                 </p>
               </div>
             </article>

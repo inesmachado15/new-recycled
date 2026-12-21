@@ -1022,7 +1022,7 @@ export default function FinalizarPage() {
               </p>
 
               <p className="rounded-2xl bg-slate-50 p-4 text-xs leading-5 text-slate-500">
-                Portes fixos de 3,75€ para todo o Portugal continental. Portes gratuitos em compras iguais ou superiores a 60€.
+                Portes fixos de 3,75€ para Portugal e Espanha. Portes gratuitos em compras iguais ou superiores a 60€.
               </p>
 
               <p className="rounded-2xl bg-amber-50 p-4 text-xs leading-5 text-amber-800">
