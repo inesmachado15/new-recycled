@@ -67,36 +67,18 @@ const corMarca = (i: number) =>
 
 const vantagens = [
   {
-    icone: "lupa",
     titulo: "Compatibilidade garantida",
-    texto: "Ajudamos a confirmar a referência certa para a tua impressora.",
+    texto: "Ajudamos a confirmar a referência certa para a sua impressora.",
   },
   {
-    icone: "cartao",
     titulo: "Pagamento fácil",
     texto: "MB WAY e Multibanco. Portes 3,75€ ou grátis em compras iguais ou superiores a 60€.",
   },
   {
-    icone: "caixa",
     titulo: "Para empresas e particulares",
     texto: "Escritórios, escolas, negócios e uso doméstico.",
   },
 ];
-
-function IconeVantagem({ nome }: { nome: string }) {
-  const caminhos: Record<string, React.ReactNode> = {
-    lupa: (<><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></>),
-    cartao: (<><rect x="3" y="5.5" width="18" height="13" rx="2" /><path d="M3 10h18M7 15h4" /></>),
-    caixa: (<><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z" /><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9" /></>),
-  };
-  return (
-    <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-green-100 text-green-800">
-      <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        {caminhos[nome]}
-      </svg>
-    </span>
-  );
-}
 
 async function getProdutosDestaque() {
   const supabase = createClient(
@@ -140,10 +122,7 @@ export default async function HomePage() {
 
             {/* Texto + pesquisa — desktop: coluna esquerda */}
             <div className="flex flex-col lg:order-1">
-              <p className="text-center text-xs font-bold uppercase tracking-[0.3em] text-green-300 lg:text-left">
-                New & Recycled
-              </p>
-              <h1 className="mt-2 text-center text-2xl font-black leading-tight tracking-tight text-white sm:text-3xl lg:text-left">
+              <h1 className="text-center text-2xl font-black leading-tight tracking-tight text-white sm:text-3xl lg:text-left">
                 O toner certo. Ao melhor preço.
               </h1>
               <p className="mt-2 text-center text-sm leading-6 text-green-100 lg:text-left">
@@ -165,7 +144,7 @@ export default async function HomePage() {
 
         {/* Marcas — logo após o hero */}
         <section className="mt-4">
-          <p className="mb-3 text-xs font-bold uppercase tracking-[0.25em] text-slate-500">Marcas</p>
+          <h2 className="mb-3 text-xl font-black text-slate-950">Marcas</h2>
           <div className="flex gap-2 overflow-x-auto pb-1 sm:grid sm:grid-cols-8">
             {marcas.map((m) => (
               <Link
@@ -182,9 +161,9 @@ export default async function HomePage() {
         {/* Categorias — logo após marcas */}
         <section className="mt-6">
           <div className="flex items-center justify-between">
-            <p className="text-xs font-bold uppercase tracking-[0.25em] text-green-700">Categorias</p>
+            <h2 className="text-xl font-black text-slate-950">Categorias</h2>
             <Link href="/produtos" className="text-xs font-bold text-green-700 transition hover:text-green-800">
-              Ver tudo →
+              Ver tudo
             </Link>
           </div>
           <div className="mt-3 grid gap-2 sm:grid-cols-3 lg:grid-cols-6">
@@ -214,11 +193,10 @@ export default async function HomePage() {
           <section className="mt-8">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.25em] text-green-700">Toners e tinteiros</p>
-                <h2 className="mt-1 text-xl font-black text-slate-950">Produtos em destaque</h2>
+                <h2 className="text-xl font-black text-slate-950">Produtos em destaque</h2>
               </div>
               <Link href="/produtos" className="text-xs font-bold text-green-700 transition hover:text-green-800">
-                Ver catálogo →
+                Ver catálogo
               </Link>
             </div>
             <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -239,7 +217,7 @@ export default async function HomePage() {
                     />
                   </div>
                   <div className="flex flex-1 flex-col p-3">
-                    <span className="inline-block w-fit rounded-lg bg-green-100 px-2 py-0.5 text-[10px] font-bold uppercase text-green-700">{p.category}</span>
+                    <span className="inline-block w-fit rounded-lg bg-green-100 px-2 py-0.5 text-xs font-bold text-green-700">{p.category}</span>
                     <p className="mt-1.5 text-sm font-black leading-snug text-slate-950 group-hover:text-green-700">{p.name}</p>
                     <p className="mt-auto pt-2 text-base font-black text-green-700">
                       {p.price_text
@@ -257,28 +235,26 @@ export default async function HomePage() {
                 href="/produtos"
                 className="inline-flex items-center gap-2 rounded-lg bg-green-700 px-8 py-3 text-sm font-bold text-white transition hover:bg-green-800"
               >
-                Ver todos os produtos →
+                Ver todos os produtos
               </Link>
             </div>
           </section>
         )}
 
         {/* Vantagens */}
-        <div className="mt-6 grid gap-3 sm:grid-cols-3">
+        <ul className="mt-10 grid gap-x-10 gap-y-5 border-y border-slate-300 py-6 sm:grid-cols-3">
           {vantagens.map((v) => (
-            <article key={v.titulo} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-              <IconeVantagem nome={v.icone} />
-              <p className="mt-2 font-black text-slate-950">{v.titulo}</p>
+            <li key={v.titulo}>
+              <p className="font-black text-slate-950">{v.titulo}</p>
               <p className="mt-1 text-sm leading-6 text-slate-600">{v.texto}</p>
-            </article>
+            </li>
           ))}
-        </div>
+        </ul>
 
         {/* Como funciona + Ajuda */}
         <section className="mt-12 grid gap-6 lg:grid-cols-2">
           <article className="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm">
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-green-700">Como funciona</p>
-            <h2 className="mt-4 text-2xl font-black">Encomenda online, pagamento simples</h2>
+            <h2 className="text-2xl font-black">Encomenda online, pagamento simples</h2>
             <p className="mt-4 leading-7 text-slate-600">
               Adicione produtos ao carrinho, crie conta e finalize a encomenda.
               O pagamento é feito no checkout por Multibanco ou MB WAY.
@@ -294,8 +270,7 @@ export default async function HomePage() {
           </article>
 
           <article className="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm">
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-green-700">Precisa de ajuda?</p>
-            <h2 className="mt-4 text-2xl font-black">Confirme referências antes de comprar</h2>
+            <h2 className="text-2xl font-black">Confirme referências antes de comprar</h2>
             <p className="mt-4 leading-7 text-slate-600">
               Se tiver dúvidas sobre tinteiros, toners ou compatibilidade com a impressora,
               envie-nos a referência do consumível ou o modelo do equipamento antes de encomendar.

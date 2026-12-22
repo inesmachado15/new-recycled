@@ -528,15 +528,11 @@ export default function FinalizarPage() {
             href="/carrinho"
             className="text-sm font-bold text-green-700 hover:text-green-800"
           >
-            ← Voltar ao carrinho
+            Voltar ao carrinho
           </Link>
 
           <div className="mt-8 rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
-            <p className="text-sm font-bold uppercase tracking-[0.25em] text-green-700">
-              Finalizar encomenda
-            </p>
-
-            <h1 className="mt-4 text-4xl font-black">
+            <h1 className="text-4xl font-black">
               Inicie sessão para finalizar a encomenda.
             </h1>
 
@@ -588,11 +584,7 @@ export default function FinalizarPage() {
     return (
       <main className="min-h-screen px-6 py-12 text-slate-900">
         <section className="mx-auto max-w-5xl rounded-3xl border border-dashed border-slate-300 bg-white p-10 text-center shadow-sm">
-          <p className="text-sm font-bold uppercase tracking-[0.25em] text-green-700">
-            Finalizar encomenda
-          </p>
-
-          <h1 className="mt-4 text-4xl font-black">O carrinho está vazio.</h1>
+          <h1 className="text-4xl font-black">O carrinho está vazio.</h1>
 
           <p className="mt-3 text-slate-600">
             Adicione produtos ao carrinho antes de avançar para checkout.
@@ -616,15 +608,11 @@ export default function FinalizarPage() {
           href="/carrinho"
           className="text-sm font-bold text-green-700 hover:text-green-800"
         >
-          ← Voltar ao carrinho
+          Voltar ao carrinho
         </Link>
 
         <div className="mt-8 rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm">
-          <p className="text-sm font-bold uppercase tracking-[0.3em] text-green-700">
-            Checkout
-          </p>
-
-          <h1 className="mt-3 text-4xl font-black tracking-tight sm:text-5xl">
+          <h1 className="text-4xl font-black tracking-tight sm:text-5xl">
             Finalizar encomenda
           </h1>
 
@@ -703,11 +691,7 @@ export default function FinalizarPage() {
         >
           <section className="space-y-6">
             <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-              <p className="text-sm font-bold uppercase tracking-[0.2em] text-green-700">
-                Dados de faturação
-              </p>
-
-              <h2 className="mt-4 text-2xl font-black">
+              <h2 className="text-2xl font-black">
                 Informação do cliente
               </h2>
 
@@ -867,11 +851,7 @@ export default function FinalizarPage() {
             </div>
 
             <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-              <p className="text-sm font-bold uppercase tracking-[0.2em] text-green-700">
-                Entrega e pagamento
-              </p>
-
-              <h2 className="mt-4 text-2xl font-black">
+              <h2 className="text-2xl font-black">
                 Preferências da encomenda
               </h2>
 

@@ -154,11 +154,7 @@ export default function ConfirmacaoEncomendaPage() {
     return (
       <main className="min-h-screen px-6 py-12 text-slate-900">
         <section className="mx-auto max-w-4xl rounded-3xl border border-red-100 bg-white p-8 shadow-sm">
-          <p className="text-sm font-bold uppercase tracking-[0.2em] text-red-600">
-            Encomenda
-          </p>
-
-          <h1 className="mt-4 text-3xl font-black">
+          <h1 className="text-3xl font-black">
             Não foi possível carregar a encomenda.
           </h1>
 
@@ -182,11 +178,7 @@ export default function ConfirmacaoEncomendaPage() {
     <main className="min-h-screen px-6 py-12 text-slate-900">
       <section className="mx-auto max-w-5xl">
         <div className="rounded-[2rem] border border-green-100 bg-white p-8 shadow-sm">
-          <p className="text-sm font-bold uppercase tracking-[0.25em] text-green-700">
-            Encomenda submetida
-          </p>
-
-          <h1 className="mt-4 text-4xl font-black tracking-tight text-slate-950 sm:text-5xl">
+          <h1 className="text-4xl font-black tracking-tight text-slate-950 sm:text-5xl">
             Encomenda recebida com sucesso.
           </h1>
 
@@ -196,15 +188,15 @@ export default function ConfirmacaoEncomendaPage() {
 
           <div className="mt-6 grid gap-4 rounded-3xl bg-green-50 p-5 sm:grid-cols-3">
             <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-green-700">Nº de encomenda</p>
+              <p className="text-xs font-bold text-green-700">Nº de encomenda</p>
               <p className="mt-1 font-black text-green-900">{encomenda.id.slice(0, 8).toUpperCase()}</p>
             </div>
             <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-green-700">Data</p>
+              <p className="text-xs font-bold text-green-700">Data</p>
               <p className="mt-1 font-black text-green-900">{formatarData(encomenda.created_at)}</p>
             </div>
             <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-green-700">Estado</p>
+              <p className="text-xs font-bold text-green-700">Estado</p>
               <p className="mt-1 font-black text-green-900">{encomenda.status}</p>
             </div>
           </div>
@@ -225,15 +217,15 @@ export default function ConfirmacaoEncomendaPage() {
               <p className="mt-1 text-sm text-green-800">Efectue o pagamento em qualquer ATM ou homebanking.</p>
               <div className="mt-4 grid gap-3 sm:grid-cols-3">
                 <div className="rounded-2xl bg-white p-3 text-center shadow-sm">
-                  <p className="text-xs font-bold uppercase tracking-wider text-slate-500">Entidade</p>
+                  <p className="text-xs font-bold text-slate-500">Entidade</p>
                   <p className="mt-1 text-xl font-black text-slate-900">{encomenda.payment_entity}</p>
                 </div>
                 <div className="rounded-2xl bg-white p-3 text-center shadow-sm">
-                  <p className="text-xs font-bold uppercase tracking-wider text-slate-500">Referência</p>
+                  <p className="text-xs font-bold text-slate-500">Referência</p>
                   <p className="mt-1 text-xl font-black text-slate-900">{encomenda.payment_reference}</p>
                 </div>
                 <div className="rounded-2xl bg-white p-3 text-center shadow-sm">
-                  <p className="text-xs font-bold uppercase tracking-wider text-slate-500">Valor</p>
+                  <p className="text-xs font-bold text-slate-500">Valor</p>
                   <p className="mt-1 text-xl font-black text-green-700">{formatarPreco(encomenda.total_amount || encomenda.total_estimated)}</p>
                 </div>
               </div>

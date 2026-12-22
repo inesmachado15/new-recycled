@@ -46,7 +46,7 @@ export default function Footer() {
           </section>
 
           <section>
-            <h3 className="text-sm font-bold uppercase tracking-[0.2em] text-green-400">
+            <h3 className="text-sm font-bold text-green-400">
               Loja
             </h3>
 
@@ -60,7 +60,7 @@ export default function Footer() {
           </section>
 
           <section>
-            <h3 className="text-sm font-bold uppercase tracking-[0.2em] text-green-400">Apoio</h3>
+            <h3 className="text-sm font-bold text-green-400">Apoio</h3>
             <nav className="mt-3 space-y-2 text-sm text-slate-300">
               {linksApoio.map((link) => (
                 <Link
@@ -83,7 +83,7 @@ export default function Footer() {
           </section>
 
           <section>
-            <h3 className="text-sm font-bold uppercase tracking-[0.2em] text-green-400">Contactos</h3>
+            <h3 className="text-sm font-bold text-green-400">Contactos</h3>
             <div className="mt-3 space-y-3 text-sm text-slate-300">
               <div>
                 <p className="font-bold text-white">Telefone / WhatsApp</p>

@@ -269,11 +269,7 @@ function ProdutosConteudo({ inicial }: { inicial: ResultadoProdutos }) {
       <section className="mx-auto max-w-7xl">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-sm font-bold uppercase tracking-[0.3em] text-green-700">
-              Produtos
-            </p>
-
-            <h1 className="mt-2 text-4xl font-black tracking-tight">
+            <h1 className="text-4xl font-black tracking-tight">
               {tituloDaLista(filtros)}
             </h1>
 
@@ -307,7 +303,7 @@ function ProdutosConteudo({ inicial }: { inicial: ResultadoProdutos }) {
           {/* Linha 1: filtros */}
           <div className="flex flex-wrap gap-3">
             <div className="flex min-w-[200px] flex-1 flex-col gap-1">
-              <span className="px-1 text-[11px] font-bold uppercase tracking-wide text-slate-400">Pesquisa</span>
+              <span className="px-1 text-[11px] font-bold text-slate-400">Pesquisa</span>
               <input
                 value={pesquisaInput}
                 onChange={(event) => setPesquisaInput(event.target.value)}
@@ -316,7 +312,7 @@ function ProdutosConteudo({ inicial }: { inicial: ResultadoProdutos }) {
               />
             </div>
             <div className="flex flex-col gap-1">
-              <span className="px-1 text-[11px] font-bold uppercase tracking-wide text-slate-400">Categoria</span>
+              <span className="px-1 text-[11px] font-bold text-slate-400">Categoria</span>
               <select
                 value={categoria}
                 onChange={(event) => {
@@ -335,7 +331,7 @@ function ProdutosConteudo({ inicial }: { inicial: ResultadoProdutos }) {
               </select>
             </div>
             <div className="flex flex-col gap-1">
-              <span className="px-1 text-[11px] font-bold uppercase tracking-wide text-slate-400">Marca</span>
+              <span className="px-1 text-[11px] font-bold text-slate-400">Marca</span>
               <select
                 value={marca}
                 onChange={(event) => mudarFiltros({ marca: event.target.value })}
@@ -347,7 +343,7 @@ function ProdutosConteudo({ inicial }: { inicial: ResultadoProdutos }) {
               </select>
             </div>
             <div className="flex flex-col gap-1">
-              <span className="px-1 text-[11px] font-bold uppercase tracking-wide text-slate-400">Disponibilidade</span>
+              <span className="px-1 text-[11px] font-bold text-slate-400">Disponibilidade</span>
               <select
                 value={disponibilidade}
                 onChange={(event) => mudarFiltros({ disponibilidade: event.target.value })}
@@ -359,7 +355,7 @@ function ProdutosConteudo({ inicial }: { inicial: ResultadoProdutos }) {
               </select>
             </div>
             <div className="flex flex-col gap-1">
-              <span className="px-1 text-[11px] font-bold uppercase tracking-wide text-slate-400">Ordenar</span>
+              <span className="px-1 text-[11px] font-bold text-slate-400">Ordenar</span>
               <select
                 value={ordenacao}
                 onChange={(event) => mudarFiltros({ ordenacao: event.target.value })}

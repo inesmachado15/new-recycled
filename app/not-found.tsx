@@ -10,11 +10,7 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-slate-50 px-6 py-20 text-center text-slate-900">
-      <p className="text-sm font-bold uppercase tracking-[0.3em] text-green-700">
-        Erro 404
-      </p>
-
-      <h1 className="mt-4 text-6xl font-black tracking-tight text-slate-950">
+      <h1 className="text-6xl font-black tracking-tight text-slate-950">
         Página não encontrada
       </h1>
 

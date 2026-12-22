@@ -315,12 +315,8 @@ export default function PagamentoEncomendaPage() {
 
         <div className="grid gap-8 lg:grid-cols-[1fr_420px]">
           <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-green-700">
-              Pagamento
-            </p>
-
-            <h1 className="mt-4 text-3xl font-black tracking-tight">
-              Encomenda de {formatarData(encomenda.created_at)}
+            <h1 className="text-3xl font-black tracking-tight">
+              Pagamento da encomenda de {formatarData(encomenda.created_at)}
             </h1>
 
             <p className="mt-2 break-all text-xs text-slate-500">
@@ -420,11 +416,7 @@ export default function PagamentoEncomendaPage() {
           </section>
 
           <aside className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-green-700">
-              Dados de pagamento
-            </p>
-
-            <h2 className="mt-4 text-2xl font-black">
+            <h2 className="text-2xl font-black">
               {obterTituloMetodoPagamento(encomenda.payment_method)}
             </h2>
 
@@ -467,20 +459,20 @@ export default function PagamentoEncomendaPage() {
                 {encomenda.payment_provider === "multibanco" && encomenda.payment_entity && encomenda.payment_reference ? (
                   <>
                     <div className="rounded-2xl border border-green-200 bg-green-50 p-5">
-                      <p className="text-xs font-bold uppercase tracking-[0.15em] text-green-700 mb-4">
+                      <p className="text-xs font-bold text-green-700 mb-4">
                         Referência Multibanco
                       </p>
                       <div className="grid grid-cols-3 gap-3 text-center">
                         <div className="rounded-xl bg-white p-3 shadow-sm">
-                          <p className="text-xs text-slate-500 uppercase tracking-wider">Entidade</p>
+                          <p className="text-xs text-slate-500">Entidade</p>
                           <p className="mt-1 text-xl font-black text-slate-900 break-all">{encomenda.payment_entity}</p>
                         </div>
                         <div className="rounded-xl bg-white p-3 shadow-sm">
-                          <p className="text-xs text-slate-500 uppercase tracking-wider">Referência</p>
+                          <p className="text-xs text-slate-500">Referência</p>
                           <p className="mt-1 text-xl font-black text-slate-900 break-all">{encomenda.payment_reference}</p>
                         </div>
                         <div className="rounded-xl bg-white p-3 shadow-sm">
-                          <p className="text-xs text-slate-500 uppercase tracking-wider">Valor</p>
+                          <p className="text-xs text-slate-500">Valor</p>
                           <p className="mt-1 text-xl font-black text-green-700 break-all">{formatarPreco(totalFinal)}</p>
                         </div>
                       </div>
