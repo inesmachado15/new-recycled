@@ -23,6 +23,12 @@ export function temFotografia(imagem: string | null) {
   return Boolean(imagem) && !imagem!.includes("nofoto");
 }
 
+/** Imagem a mostrar no site: troca a imagem genérica do fornecedor pelo logótipo da loja. */
+export function imagemDoProduto(imagem: string | null) {
+  if (!imagem) return null;
+  return temFotografia(imagem) ? imagem : "/logotipo.png";
+}
+
 /** JSON para pôr dentro de <script type="application/ld+json">. */
 export function jsonLd(dados: unknown) {
   return JSON.stringify(dados).replace(/</g, "\\u003c");

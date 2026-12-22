@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/lib/supabaseClient";
+import { imagemDoProduto } from "@/lib/dadosGoogle";
 
 type CarrinhoItem = {
   id: string;
@@ -431,7 +432,7 @@ export default function CarrinhoPage() {
                     <div className="flex h-28 w-28 items-center justify-center overflow-hidden rounded-2xl bg-slate-100">
                       {produto.image_url ? (
                         <img
-                          src={produto.image_url}
+                          src={imagemDoProduto(produto.image_url)!}
                           alt={produto.name}
                           className="h-full w-full object-contain p-3"
                         />
