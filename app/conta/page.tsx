@@ -880,11 +880,7 @@ export default function ContaPage() {
       <section className="mx-auto max-w-6xl">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.3em] text-green-700">
-              Área de cliente
-            </p>
-
-            <h1 className="mt-3 text-4xl font-black tracking-tight sm:text-5xl">
+            <h1 className="text-4xl font-black tracking-tight sm:text-5xl">
               A minha conta
             </h1>
 
@@ -913,11 +909,7 @@ export default function ContaPage() {
             onSubmit={guardarPerfil}
             className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm"
           >
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-green-700">
-              Dados pessoais
-            </p>
-
-            <h2 className="mt-4 text-2xl font-black">Informação da conta</h2>
+            <h2 className="text-2xl font-black">Informação da conta</h2>
 
             <div className="mt-6 grid gap-5 sm:grid-cols-2">
               <label className="text-sm font-semibold">
@@ -1061,11 +1053,7 @@ export default function ContaPage() {
 
           <aside className="space-y-6">
             <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-              <p className="text-sm font-bold uppercase tracking-[0.2em] text-green-700">
-                Segurança
-              </p>
-
-              <h2 className="mt-4 text-2xl font-black">Sessão ativa</h2>
+              <h2 className="text-2xl font-black">Sessão ativa</h2>
 
               <p className="mt-4 text-sm leading-6 text-slate-600">
                 Está autenticado com o email:
@@ -1081,11 +1069,7 @@ export default function ContaPage() {
         <section className="mt-10 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-sm font-bold uppercase tracking-[0.2em] text-green-700">
-                Encomendas
-              </p>
-
-              <h2 className="mt-4 text-2xl font-black">
+              <h2 className="text-2xl font-black">
                 Histórico de encomendas
               </h2>
 
@@ -1141,7 +1125,7 @@ export default function ContaPage() {
                     <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
                       <div>
                         <div className="flex flex-wrap items-center gap-3">
-                          <p className="text-xs font-bold uppercase tracking-[0.2em] text-green-700">
+                          <p className="text-xs font-bold text-green-700">
                             {statusNormalizado}
                           </p>
 

@@ -47,11 +47,7 @@ export default function CriarContaPage() {
   return (
     <main className="min-h-screen px-6 py-12 text-slate-900">
       <section className="mx-auto max-w-md rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
-        <p className="text-sm font-semibold uppercase tracking-[0.3em] text-green-700">
-          Cliente
-        </p>
-
-        <h1 className="mt-3 text-3xl font-black tracking-tight">
+        <h1 className="text-3xl font-black tracking-tight">
           Criar conta
         </h1>
 

@@ -96,12 +96,8 @@ export default function SobrePage() {
         <div className="overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-sm">
           <div className="grid gap-6 p-6 lg:grid-cols-[1fr_220px] lg:gap-8 lg:p-8">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.3em] text-green-700">
-                Sobre nós
-              </p>
-
-              <h1 className="mt-2 text-3xl font-black leading-tight tracking-tight text-slate-950">
-                New & Recycled
+              <h1 className="text-3xl font-black leading-tight tracking-tight text-slate-950">
+                Sobre a New & Recycled
               </h1>
 
               <p className="mt-3 leading-7 text-slate-600">
@@ -169,10 +165,7 @@ export default function SobrePage() {
         <section className="mt-8">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-sm font-bold uppercase tracking-[0.25em] text-green-700">
-                Encomendas online
-              </p>
-              <h2 className="mt-2 text-2xl font-black">Como encomendar</h2>
+              <h2 className="text-2xl font-black">Como encomendar</h2>
             </div>
             <p className="max-w-xl text-sm leading-6 text-slate-500">
               Processo simples e rápido. Paga no checkout e acompanha a encomenda na área de cliente.
@@ -196,53 +189,38 @@ export default function SobrePage() {
 
           <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_1fr]">
             <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-              <p className="text-sm font-bold uppercase tracking-[0.2em] text-green-700">
-                Pagamento e envio
-              </p>
-              <h3 className="mt-4 text-xl font-black">Simples e seguro</h3>
+              <h3 className="text-xl font-black">Pagamento e envio</h3>
               <p className="mt-4 text-sm leading-7 text-slate-600">
                 Pague no checkout por Referência Multibanco ou MB WAY. O pagamento é confirmado automaticamente e a encomenda avança de imediato para preparação.
               </p>
-              <div className="mt-4 rounded-2xl bg-green-50 p-4">
-                <p className="text-sm font-bold text-green-900">Portes de envio</p>
-                <p className="mt-1 text-sm leading-6 text-green-800">
+              <div className="mt-4 border-t border-slate-200 pt-4">
+                <p className="text-sm font-bold text-slate-900">Portes de envio</p>
+                <p className="mt-1 text-sm leading-7 text-slate-600">
                   3,75€ fixos para Portugal e Espanha. Grátis em compras iguais ou superiores a 60€. Prazo habitual: 2 a 5 dias úteis em Portugal e 3 a 7 dias úteis em Espanha.
                 </p>
               </div>
             </article>
 
             <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-              <p className="text-sm font-bold uppercase tracking-[0.2em] text-green-700">
-                Estados da encomenda
-              </p>
-              <h3 className="mt-4 text-xl font-black">Acompanhe tudo na sua conta</h3>
+              <h3 className="text-xl font-black">Estados da encomenda</h3>
               <p className="mt-4 text-sm leading-7 text-slate-600">
                 Depois de submeter o pedido, pode consultar a encomenda na área de cliente e acompanhar a evolução do estado.
               </p>
-              <div className="mt-4 grid gap-2">
+              <ol className="mt-4 list-decimal space-y-2 border-t border-slate-200 pl-5 pt-4 text-sm font-bold text-slate-800">
                 {estados.map((estado) => (
-                  <div
-                    key={estado}
-                    className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3"
-                  >
-                    <span className="h-2.5 w-2.5 rounded-full bg-green-700" />
-                    <span className="text-sm font-bold text-slate-800">{estado}</span>
-                  </div>
+                  <li key={estado}>{estado}</li>
                 ))}
-              </div>
+              </ol>
             </article>
           </div>
         </section>
 
         {/* FAQ */}
         <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-          <p className="text-sm font-bold uppercase tracking-[0.2em] text-green-700">
-            Perguntas frequentes
-          </p>
-          <h2 className="mt-3 text-2xl font-black">Antes de finalizar a encomenda</h2>
-          <div className="mt-6 grid gap-4 md:grid-cols-2">
+          <h2 className="text-2xl font-black">Perguntas frequentes</h2>
+          <div className="mt-5 grid gap-x-10 gap-y-6 md:grid-cols-2">
             {perguntas.map((pergunta) => (
-              <article key={pergunta.titulo} className="rounded-2xl bg-slate-50 p-5">
+              <article key={pergunta.titulo}>
                 <h3 className="text-base font-black text-slate-950">{pergunta.titulo}</h3>
                 <p className="mt-2 text-sm leading-6 text-slate-600">{pergunta.texto}</p>
               </article>
@@ -252,10 +230,7 @@ export default function SobrePage() {
 
         {/* Contacto */}
         <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-green-700">
-            Contacto
-          </p>
-          <h2 className="mt-2 text-xl font-black">Fale connosco</h2>
+          <h2 className="text-xl font-black">Fale connosco</h2>
           <p className="mt-2 text-sm leading-6 text-slate-600">
             Para questões sobre encomendas, compatibilidade de produtos, pedidos de orçamento ou condições especiais para empresas, contacte-nos directamente.
           </p>
@@ -277,9 +252,9 @@ export default function SobrePage() {
             </a>
           </div>
 
-          <div className="mt-4 grid gap-3 sm:grid-cols-3">
-            <div className="rounded-2xl bg-slate-50 p-5">
-              <p className="text-xs font-bold uppercase tracking-widest text-slate-500">
+          <div className="mt-6 grid gap-6 border-t border-slate-200 pt-5 sm:grid-cols-3">
+            <div>
+              <p className="text-xs font-bold text-slate-500">
                 Responsável
               </p>
               <p className="mt-2 font-black text-slate-950">José Carlos Machado</p>
@@ -288,8 +263,8 @@ export default function SobrePage() {
               </p>
             </div>
 
-            <div className="rounded-2xl bg-slate-50 p-5">
-              <p className="text-xs font-bold uppercase tracking-widest text-slate-500">
+            <div>
+              <p className="text-xs font-bold text-slate-500">
                 Telefone / WhatsApp
               </p>
               <a
@@ -303,8 +278,8 @@ export default function SobrePage() {
               </p>
             </div>
 
-            <div className="rounded-2xl bg-slate-50 p-5">
-              <p className="text-xs font-bold uppercase tracking-widest text-slate-500">
+            <div>
+              <p className="text-xs font-bold text-slate-500">
                 Email
               </p>
               <a

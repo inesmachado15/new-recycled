@@ -326,11 +326,7 @@ export default function CarrinhoPage() {
     return (
       <main className="min-h-screen px-6 py-12 text-slate-900">
         <section className="mx-auto max-w-5xl rounded-3xl border border-dashed border-slate-300 bg-white p-10 text-center shadow-sm">
-          <p className="text-sm font-bold uppercase tracking-[0.25em] text-green-700">
-            Carrinho
-          </p>
-
-          <h1 className="mt-4 text-4xl font-black">O carrinho está vazio.</h1>
+          <h1 className="text-4xl font-black">O carrinho está vazio.</h1>
 
           <p className="mt-3 text-slate-600">
             Adicione produtos ao carrinho antes de avançar para checkout.
@@ -354,16 +350,12 @@ export default function CarrinhoPage() {
           href="/produtos"
           className="text-sm font-bold text-green-700 hover:text-green-800"
         >
-          ← Continuar a comprar
+          Continuar a comprar
         </Link>
 
         <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-sm font-bold uppercase tracking-[0.3em] text-green-700">
-              Carrinho
-            </p>
-
-            <h1 className="mt-3 text-4xl font-black tracking-tight sm:text-5xl">
+            <h1 className="text-4xl font-black tracking-tight sm:text-5xl">
               A sua encomenda
             </h1>
 
