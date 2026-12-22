@@ -94,11 +94,7 @@ function emailClienteHtml(order: OrderData) {
   return `
     <div style="font-family: Arial, sans-serif; background: #f4f8f3; padding: 24px;">
       <div style="max-width: 680px; margin: 0 auto; background: #ffffff; border-radius: 20px; padding: 28px; border: 1px solid #e5e7eb;">
-        <p style="font-size: 12px; font-weight: 700; letter-spacing: 0.18em; color: #15803d; text-transform: uppercase;">
-          New & Recycled
-        </p>
-
-        <h1 style="margin: 12px 0 0; font-size: 28px; color: #0f172a;">
+        <h1 style="margin: 0; font-size: 28px; color: #0f172a;">
           Encomenda aprovada
         </h1>
 
@@ -118,17 +114,17 @@ function emailClienteHtml(order: OrderData) {
           <table style="width: 100%; border-collapse: collapse;">
             <tr>
               <td style="padding: 8px 12px; background: #fff; border-radius: 10px; text-align: center; width: 33%;">
-                <div style="font-size: 11px; color: #64748b; text-transform: uppercase; letter-spacing: 0.1em;">Entidade</div>
+                <div style="font-size: 11px; color: #64748b;">Entidade</div>
                 <div style="font-size: 22px; font-weight: 900; color: #0f172a; margin-top: 4px;">${order.payment_entity}</div>
               </td>
               <td style="width: 4%;"></td>
               <td style="padding: 8px 12px; background: #fff; border-radius: 10px; text-align: center; width: 40%;">
-                <div style="font-size: 11px; color: #64748b; text-transform: uppercase; letter-spacing: 0.1em;">Referência</div>
+                <div style="font-size: 11px; color: #64748b;">Referência</div>
                 <div style="font-size: 22px; font-weight: 900; color: #0f172a; margin-top: 4px;">${order.payment_reference}</div>
               </td>
               <td style="width: 4%;"></td>
               <td style="padding: 8px 12px; background: #fff; border-radius: 10px; text-align: center; width: 23%;">
-                <div style="font-size: 11px; color: #64748b; text-transform: uppercase; letter-spacing: 0.1em;">Valor</div>
+                <div style="font-size: 11px; color: #64748b;">Valor</div>
                 <div style="font-size: 22px; font-weight: 900; color: #15803d; margin-top: 4px;">${formatarPrecoEmail(order.total_amount || order.total_estimated)}</div>
               </td>
             </tr>
@@ -221,12 +217,8 @@ function emailAdminHtml(order: OrderData) {
   return `
     <div style="font-family: Arial, sans-serif; background: #f8fafc; padding: 24px;">
       <div style="max-width: 760px; margin: 0 auto; background: #ffffff; border-radius: 20px; padding: 28px; border: 1px solid #e5e7eb;">
-        <p style="font-size: 12px; font-weight: 700; letter-spacing: 0.18em; color: #15803d; text-transform: uppercase;">
-          Encomenda aprovada
-        </p>
-
-        <h1 style="margin: 12px 0 0; font-size: 28px; color: #0f172a;">
-          ${order.customer_name}
+        <h1 style="margin: 0; font-size: 28px; color: #0f172a;">
+          Encomenda aprovada: ${order.customer_name}
         </h1>
 
         <div style="background: #f4fbf4; border-radius: 16px; padding: 16px; margin-top: 20px;">
