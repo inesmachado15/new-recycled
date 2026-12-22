@@ -98,11 +98,7 @@ export async function POST(request: Request) {
       html: `
         <div style="font-family: Arial, sans-serif; background: #f4f8f3; padding: 24px;">
           <div style="max-width: 680px; margin: 0 auto; background: #ffffff; border-radius: 20px; padding: 28px; border: 1px solid #e5e7eb;">
-            <p style="font-size: 12px; font-weight: 700; letter-spacing: 0.18em; color: #15803d; text-transform: uppercase;">
-              New & Recycled
-            </p>
-
-            <h1 style="margin: 12px 0 0; font-size: 26px; color: #0f172a;">
+            <h1 style="margin: 0; font-size: 26px; color: #0f172a;">
               Fatura-Recibo
             </h1>
 
