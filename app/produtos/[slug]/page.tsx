@@ -4,7 +4,7 @@ import Link from "next/link";
 import { createClient } from "@supabase/supabase-js";
 import type { Metadata } from "next";
 import AddToCartButton from "./AddToCartButton";
-import { BASE_URL, jsonLd, marcaDoFabricante, temFotografia } from "@/lib/dadosGoogle";
+import { BASE_URL, imagemDoProduto, jsonLd, marcaDoFabricante, temFotografia } from "@/lib/dadosGoogle";
 
 export const revalidate = 3600; // revalida a cada hora
 
@@ -59,7 +59,7 @@ export async function generateMetadata({
     openGraph: {
       title,
       description,
-      images: data.image_url ? [{ url: data.image_url }] : [],
+      images: temFotografia(data.image_url) ? [{ url: data.image_url }] : [],
     },
   };
 }
@@ -181,7 +181,7 @@ export default async function ProdutoDetalhePage({
             <div className="flex min-h-[360px] items-center justify-center rounded-3xl border border-slate-100 bg-white p-6">
               {produto.image_url ? (
                 <Image
-                  src={produto.image_url}
+                  src={imagemDoProduto(produto.image_url)!}
                   alt={produto.name}
                   width={340}
                   height={340}

@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { createClient } from "@supabase/supabase-js";
 import SearchBar from "@/components/SearchBar";
+import { imagemDoProduto } from "@/lib/dadosGoogle";
 
 export const metadata: Metadata = {
   title: "New & Recycled | Toners, tinteiros e material de escritório",
@@ -208,7 +209,7 @@ export default async function HomePage() {
                 >
                   <div className="flex h-44 items-center justify-center overflow-hidden rounded-t-xl bg-slate-50 p-2">
                     <Image
-                      src={p.image_url!}
+                      src={imagemDoProduto(p.image_url)!}
                       alt={p.name}
                       width={160}
                       height={120}

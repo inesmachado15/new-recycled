@@ -20,6 +20,7 @@ import {
   type Produto,
   type ResultadoProdutos,
 } from "@/lib/catalogo";
+import { imagemDoProduto } from "@/lib/dadosGoogle";
 
 type CarrinhoItem = {
   id: string;
@@ -465,7 +466,7 @@ function ProdutosConteudo({ inicial }: { inicial: ResultadoProdutos }) {
                     >
                       {produto.image_url ? (
                         <img
-                          src={produto.image_url}
+                          src={imagemDoProduto(produto.image_url)!}
                           alt={produto.name}
                           loading="lazy"
                           decoding="async"
