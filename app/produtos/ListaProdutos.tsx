@@ -170,19 +170,21 @@ function ProdutosConteudo({ inicial }: { inicial: ResultadoProdutos }) {
     );
 
     const itemExistente = carrinhoAtual.find((item) => item.id === produto.id);
+    // o fornecedor só vende em múltiplos do mínimo (ex.: 12, 24, 36…)
+    const minimo = Math.max(1, produto.min_order_qty || 1);
 
     let novoCarrinho: CarrinhoItem[];
 
     if (itemExistente) {
       novoCarrinho = carrinhoAtual.map((item) =>
         item.id === produto.id
-          ? { ...item, quantidade: item.quantidade + 1 }
+          ? { ...item, quantidade: (Math.floor(item.quantidade / minimo) + 1) * minimo }
           : item
       );
     } else {
       novoCarrinho = [
         ...carrinhoAtual,
-        { id: produto.id, quantidade: Math.max(1, produto.min_order_qty || 1) },
+        { id: produto.id, quantidade: minimo },
       ];
     }
 
