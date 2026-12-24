@@ -284,7 +284,7 @@ function ProdutosConteudo({ inicial }: { inicial: ResultadoProdutos }) {
 
           <Link
             href="/carrinho"
-            className="rounded-lg bg-green-700 px-6 py-2.5 text-sm font-bold text-white transition hover:bg-green-800"
+            className="rounded-lg bg-green-700 px-6 py-2.5 text-center text-sm font-bold text-white transition hover:bg-green-800"
           >
             Ver carrinho
           </Link>
