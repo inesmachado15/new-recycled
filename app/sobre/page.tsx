@@ -22,7 +22,7 @@ const valores = [
   {
     titulo: "Para empresas e particulares",
     texto:
-      "Trabalhamos com escritórios, escolas, comércio local e clientes particulares. Sem mínimo de encomenda.",
+      "Trabalhamos com escritórios, escolas, comércio local e clientes particulares. Sem valor mínimo de encomenda; alguns artigos de papelaria vendem-se em conjuntos.",
   },
   {
     titulo: "Catálogo alargado",
