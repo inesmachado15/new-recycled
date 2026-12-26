@@ -623,7 +623,7 @@ export default function FinalizarPage() {
           <div className="mt-6 grid gap-4 md:grid-cols-3">
             <div className="rounded-2xl bg-white p-4 shadow-sm">
               <p className="text-sm font-black text-slate-950">
-                1. Preenche os dados
+                1. Preencha os dados
               </p>
               <p className="mt-1 text-sm leading-6 text-slate-600">
                 Dados de faturação e entrega.
@@ -856,7 +856,7 @@ export default function FinalizarPage() {
               </h2>
 
               <p className="mt-2 text-sm leading-6 text-slate-500">
-                Escolhe o método de pagamento. Após submeter serás redirecionado para efetuar o pagamento.
+                Escolha o método de pagamento. Após submeter será redirecionado para efetuar o pagamento.
               </p>
 
               <div className="mt-6 grid gap-5 sm:grid-cols-2">
@@ -998,7 +998,7 @@ export default function FinalizarPage() {
             <div className="mt-5 space-y-3">
               <p className="rounded-2xl bg-green-50 p-4 text-xs leading-5 text-green-800">
                 <span className="font-black">Pagamento seguro.</span>{" "}
-                Aceitamos Multibanco e MB WAY. Após submeter, és redirecionado diretamente para o pagamento.
+                Aceitamos Multibanco e MB WAY. Após submeter, é redirecionado diretamente para o pagamento.
               </p>
 
               <p className="rounded-2xl bg-slate-50 p-4 text-xs leading-5 text-slate-500">

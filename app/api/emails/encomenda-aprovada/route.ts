@@ -130,7 +130,7 @@ function emailClienteHtml(order: OrderData) {
             </tr>
           </table>
           ${order.payment_expiry ? `<p style="margin: 12px 0 0; color: #166534; font-size: 13px;">Válido até: ${order.payment_expiry}</p>` : ""}
-          <p style="margin: 12px 0 0; color: #166534; font-size: 13px;">Efectue o pagamento em qualquer ATM ou homebanking com estes dados.</p>
+          <p style="margin: 12px 0 0; color: #166534; font-size: 13px;">Efetue o pagamento em qualquer ATM ou homebanking com estes dados.</p>
         </div>
         ` : order.payment_provider === "mbway" ? `
         <div style="background: #eff6ff; border-radius: 16px; padding: 20px; margin-top: 20px; border: 1px solid #bfdbfe;">
@@ -275,7 +275,7 @@ Portes: ${portes}
 Total final: ${formatarPrecoEmail(total)}
 
 ${order.payment_provider === "multibanco" && order.payment_entity && order.payment_reference
-    ? `REFERÊNCIA MULTIBANCO\nEntidade: ${order.payment_entity}\nReferência: ${order.payment_reference}\nValor: ${formatarPrecoEmail(order.total_amount || order.total_estimated)}${order.payment_expiry ? `\nVálido até: ${order.payment_expiry}` : ""}\n\nEffectue o pagamento em qualquer ATM ou homebanking.`
+    ? `REFERÊNCIA MULTIBANCO\nEntidade: ${order.payment_entity}\nReferência: ${order.payment_reference}\nValor: ${formatarPrecoEmail(order.total_amount || order.total_estimated)}${order.payment_expiry ? `\nVálido até: ${order.payment_expiry}` : ""}\n\nEfetue o pagamento em qualquer ATM ou homebanking.`
     : order.payment_provider === "mbway"
     ? `Foi enviado um pedido de pagamento MB WAY para o seu telemóvel. Aceite o pagamento de ${formatarPrecoEmail(order.total_amount || order.total_estimated)} para confirmar a encomenda.`
     : "Pode agora proceder ao pagamento. Após confirmação, receberá a confirmação e a respetiva Fatura-Recibo."

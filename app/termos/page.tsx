@@ -92,7 +92,7 @@ export default function TermosPage() {
             <p className="mt-2">
               Produtos assinalados como “sob consulta” não podem ser pagos
               automaticamente através do site. O preço, disponibilidade e
-              condições de fornecimento serão confirmados directamente com o
+              condições de fornecimento serão confirmados diretamente com o
               cliente antes da encomenda avançar.
             </p>
           </section>
@@ -126,7 +126,7 @@ export default function TermosPage() {
               Quando aplicável, será emitido documento comercial ou fiscal com
               base nos dados fornecidos pelo cliente. O cliente é responsável por
               garantir que os dados de faturação, incluindo nome, morada e NIF,
-              estão correctos antes de finalizar a encomenda.
+              estão corretos antes de finalizar a encomenda.
             </p>
           </section>
 
@@ -135,7 +135,7 @@ export default function TermosPage() {
               9. Direito de livre resolução
             </h2>
             <p className="mt-2">
-              Nos termos do Decreto-Lei n.º 24/2014, de 14 de Fevereiro, o
+              Nos termos do Decreto-Lei n.º 24/2014, de 14 de fevereiro, o
               consumidor tem o direito de resolver o contrato celebrado à
               distância sem necessidade de indicar o motivo, no prazo de{" "}
               <strong className="text-slate-800">14 dias</strong> a contar da
@@ -143,7 +143,7 @@ export default function TermosPage() {
               contactar a New & Recycled por escrito dentro do prazo indicado.
             </p>
             <p className="mt-2">
-              Exceptuam-se deste direito os bens susceptíveis de se deteriorarem
+              Excetuam-se deste direito os bens suscetíveis de se deteriorarem
               ou ficarem fora de prazo, bens selados que não possam ser devolvidos
               por razões de proteção da saúde ou de higiene, e bens que após a
               entrega e pela sua natureza estejam inseparáveis de outros bens.
@@ -165,7 +165,7 @@ export default function TermosPage() {
             </h2>
             <p className="mt-2">
               Nos termos da legislação em vigor, o consumidor tem o direito de
-              apresentar reclamação através do Livro de Reclamações Electrónico:
+              apresentar reclamação através do Livro de Reclamações Eletrónico:
             </p>
             <p className="mt-3">
               <a
@@ -184,7 +184,7 @@ export default function TermosPage() {
               12. Resolução alternativa de litígios (RAL)
             </h2>
             <p className="mt-2">
-              Nos termos da Lei n.º 144/2015, de 8 de Setembro, em caso de litígio
+              Nos termos da Lei n.º 144/2015, de 8 de setembro, em caso de litígio
               de consumo, o consumidor pode recorrer a uma entidade de Resolução
               Alternativa de Litígios (RAL):
             </p>

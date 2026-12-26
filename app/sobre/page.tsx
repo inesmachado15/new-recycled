@@ -232,7 +232,7 @@ export default function SobrePage() {
         <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
           <h2 className="text-xl font-black">Fale connosco</h2>
           <p className="mt-2 text-sm leading-6 text-slate-600">
-            Para questões sobre encomendas, compatibilidade de produtos, pedidos de orçamento ou condições especiais para empresas, contacte-nos directamente.
+            Para questões sobre encomendas, compatibilidade de produtos, pedidos de orçamento ou condições especiais para empresas, contacte-nos diretamente.
           </p>
 
           <div className="mt-4 flex flex-wrap gap-2">
