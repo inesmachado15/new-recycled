@@ -32,7 +32,7 @@ export default function DevolucoesPage() {
               1. Direito de livre resolução: 14 dias
             </h2>
             <p className="mt-2">
-              Nos termos do Decreto-Lei n.º 24/2014, de 14 de Fevereiro, o
+              Nos termos do Decreto-Lei n.º 24/2014, de 14 de fevereiro, o
               consumidor tem o direito de resolver o contrato, sem necessidade de
               indicar o motivo, no prazo de{" "}
               <strong className="text-slate-800">14 dias a contar da data de receção do bem</strong>.
@@ -50,8 +50,8 @@ export default function DevolucoesPage() {
               consumidor, salvo acordo em contrário.
             </p>
             <p className="mt-2 rounded-2xl bg-amber-50 p-4 text-sm text-amber-800">
-              <strong>Excepções ao direito de livre resolução:</strong> bens
-              susceptíveis de se deteriorarem rapidamente; bens selados que não
+              <strong>Exceções ao direito de livre resolução:</strong> bens
+              suscetíveis de se deteriorarem rapidamente; bens selados que não
               possam ser devolvidos por razões de higiene, após terem sido abertos;
               bens que, após a entrega, se tornaram inseparáveis de outros bens
               pela sua natureza.
@@ -115,7 +115,7 @@ export default function DevolucoesPage() {
               Sempre que aplicável, os produtos devem ser devolvidos completos,
               sem sinais de utilização indevida e com a embalagem original. Em
               consumíveis, como toners e tinteiros, a embalagem aberta ou o
-              produto utilizado pode impedir a troca ou devolução, excepto quando
+              produto utilizado pode impedir a troca ou devolução, exceto quando
               exista defeito confirmado ou erro imputável à New & Recycled.
             </p>
           </section>
@@ -151,7 +151,7 @@ export default function DevolucoesPage() {
               9. Resolução alternativa de litígios
             </h2>
             <p className="mt-2">
-              Em caso de litígio não resolvido directamente com a New & Recycled,
+              Em caso de litígio não resolvido diretamente com a New & Recycled,
               o consumidor pode recorrer a:
             </p>
             <ul className="mt-2 space-y-2 pl-4">

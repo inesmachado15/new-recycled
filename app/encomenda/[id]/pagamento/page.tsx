@@ -365,7 +365,7 @@ export default function PagamentoEncomendaPage() {
                 </p>
 
                 <p className="mt-2 text-sm leading-6">
-                  Escolhe o método de pagamento e segue as instruções. Após confirmação, a encomenda avança automaticamente para preparação.
+                  Escolha o método de pagamento e siga as instruções. Após confirmação, a encomenda avança automaticamente para preparação.
                 </p>
               </div>
             )}
@@ -516,7 +516,7 @@ export default function PagamentoEncomendaPage() {
                   /* Sem referência gerada ainda — oferecer geração manual */
                   <div className="space-y-3">
                     <p className="rounded-2xl bg-amber-50 p-4 text-sm text-amber-800">
-                      A referência de pagamento ainda está a ser gerada. Clica num dos botões abaixo para a obter.
+                      A referência de pagamento ainda está a ser gerada. Clique num dos botões abaixo para a obter.
                     </p>
                     <button
                       type="button"

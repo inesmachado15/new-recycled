@@ -214,7 +214,7 @@ export default function ConfirmacaoEncomendaPage() {
           {encomenda.payment_provider === "multibanco" && encomenda.payment_entity && encomenda.payment_reference ? (
             <div className="mt-5 rounded-3xl border border-green-200 bg-green-50 p-5">
               <p className="text-sm font-bold text-green-900">Referência Multibanco gerada</p>
-              <p className="mt-1 text-sm text-green-800">Efectue o pagamento em qualquer ATM ou homebanking.</p>
+              <p className="mt-1 text-sm text-green-800">Efetue o pagamento em qualquer ATM ou homebanking.</p>
               <div className="mt-4 grid gap-3 sm:grid-cols-3">
                 <div className="rounded-2xl bg-white p-3 text-center shadow-sm">
                   <p className="text-xs font-bold text-slate-500">Entidade</p>

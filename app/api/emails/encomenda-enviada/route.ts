@@ -136,7 +136,7 @@ function emailClienteHtml(order: OrderData) {
           </p>
 
           <p style="margin: 8px 0 0; color: #1e40af;">
-            <strong>Código de tracking:</strong> ${
+            <strong>Código de seguimento:</strong> ${
               order.tracking_code || "Não indicado"
             }
           </p>
@@ -231,7 +231,7 @@ Estado: ${order.status}
 Pagamento: ${order.payment_status || "Pendente"}
 
 Transportadora: ${order.shipping_carrier || "Não indicada"}
-Código de tracking: ${order.tracking_code || "Não indicado"}
+Código de seguimento: ${order.tracking_code || "Não indicado"}
 Data de envio: ${formatarDataEmail(order.shipped_at)}
 
 ${

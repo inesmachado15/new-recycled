@@ -1426,7 +1426,7 @@ export default function ContaPage() {
 
                           <p>
                             <span className="font-bold">
-                              Código de tracking:
+                              Código de seguimento:
                             </span>{" "}
                             {encomenda.tracking_code || "Não indicado"}
                           </p>
