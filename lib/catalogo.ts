@@ -134,6 +134,40 @@ export type ResultadoProdutos = {
   erro: string;
 };
 
+const camposPesquisa = ["name", "category", "brand", "reference", "sku", "slug"];
+const palavrasIgnoradas = ["a", "o", "e", "de", "da", "do", "das", "dos", "para", "com"];
+const variantesComAcento: Record<string, string> = {
+  a: "[aáàâãä]",
+  e: "[eéèêë]",
+  i: "[iíìîï]",
+  o: "[oóòôõö]",
+  u: "[uúùûü]",
+  c: "[cç]",
+  n: "[nñ]",
+  "-": "[- ]?", // "TN-2420" encontra "TN2420"
+};
+
+/**
+ * Transforma "toner lapis" numa expressão por palavra, que ignora acentos
+ * ("lapis" encontra "Lápis"). Usada com imatch, que já ignora maiúsculas.
+ */
+export function padroesDaPesquisa(texto: string) {
+  const palavras = texto
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/["\\^[\],]/g, " ")
+    .split(/\s+/)
+    .filter(Boolean);
+  const importantes = palavras.filter((p) => !palavrasIgnoradas.includes(p));
+
+  return (importantes.length > 0 ? importantes : palavras).slice(0, 10).map((palavra) =>
+    [...palavra]
+      .map((letra) => variantesComAcento[letra] || (/[.*+?(){}|$]/.test(letra) ? `[${letra}]` : letra))
+      .join("")
+  );
+}
+
 export async function buscarProdutos(filtros: Filtros, pagina: number) {
   const inicio = (pagina - 1) * PRODUTOS_POR_PAGINA;
   const fim = inicio + PRODUTOS_POR_PAGINA - 1;
@@ -143,12 +177,9 @@ export async function buscarProdutos(filtros: Filtros, pagina: number) {
     .select(camposProdutos, { count: "exact" })
     .eq("active", true);
 
-  const termo = filtros.q.trim().replace(/,/g, " ");
-
-  if (termo) {
-    query = query.or(
-      `name.ilike.%${termo}%,category.ilike.%${termo}%,brand.ilike.%${termo}%,reference.ilike.%${termo}%,sku.ilike.%${termo}%,slug.ilike.%${termo}%`
-    );
+  // cada palavra tem de aparecer em algum dos campos (vários .or() juntam-se com "e")
+  for (const padrao of padroesDaPesquisa(filtros.q)) {
+    query = query.or(camposPesquisa.map((campo) => `${campo}.imatch."${padrao}"`).join(","));
   }
 
   if (filtros.categoria !== "Todas") {
@@ -200,6 +231,11 @@ export async function buscarProdutos(filtros: Filtros, pagina: number) {
 
   const { data, error, count } = await query.range(inicio, fim);
 
+  // página para lá do fim da lista (link antigo ou escrito à mão): lista vazia, não é um erro
+  if (error?.code === "PGRST103") {
+    return { produtos: [] as Produto[], total: 0, erro: "" };
+  }
+
   if (error) {
     return { produtos: [] as Produto[], total: 0, erro: `Erro ao carregar produtos: ${error.message}` };
   }
@@ -229,4 +265,11 @@ export function tituloDaLista(filtros: Filtros) {
     return temMarca ? `${filtros.categoria} ${filtros.marca}` : filtros.categoria;
   }
   return temMarca ? `Produtos ${filtros.marca}` : "Catálogo";
+}
+
+/** Título do separador do browser: "Toners HP, página 2". */
+export function tituloDoSeparador(filtros: Filtros, pagina: number) {
+  const nome = tituloDaLista(filtros);
+  const base = nome === "Catálogo" ? "Catálogo de toners, tinteiros e papelaria" : nome;
+  return pagina > 1 ? `${base}, página ${pagina}` : base;
 }

@@ -16,6 +16,7 @@ import {
   PRODUTOS_POR_PAGINA,
   tiposCartuchoToner,
   tituloDaLista,
+  tituloDoSeparador,
   type Filtros,
   type Produto,
   type ResultadoProdutos,
@@ -151,6 +152,12 @@ function ProdutosConteudo({ inicial }: { inicial: ResultadoProdutos }) {
       ativo = false;
     };
   }, [chave, pagina, pesquisa, categoria, marca, disponibilidade, ordenacao, tipoCartuchoToner]);
+
+  // os filtros mudam o endereço sem passar pelo Next, por isso o título muda aqui
+  const tituloSeparador = `${tituloDoSeparador(filtros, pagina)} | New & Recycled`;
+  useEffect(() => {
+    document.title = tituloSeparador;
+  }, [tituloSeparador]);
 
   function adicionarAoCarrinho(produto: Produto) {
     setMensagem("");
@@ -434,18 +441,22 @@ function ProdutosConteudo({ inicial }: { inicial: ResultadoProdutos }) {
           </section>
         ) : produtos.length === 0 ? (
           <section className="mt-6 rounded-3xl border border-dashed border-slate-300 bg-white p-8 text-center shadow-sm">
-            <h2 className="text-2xl font-black">Nenhum produto encontrado.</h2>
+            <h2 className="text-2xl font-black">
+              {pagina > 1 ? "Esta página não existe." : "Nenhum produto encontrado."}
+            </h2>
 
             <p className="mt-3 text-sm text-slate-500">
-              Tente limpar os filtros ou pesquisar por outro termo.
+              {pagina > 1
+                ? "A lista tem menos páginas. Volte à primeira página para ver os produtos."
+                : "Tente limpar os filtros ou pesquisar por outro termo."}
             </p>
 
             <button
               type="button"
-              onClick={limparFiltros}
+              onClick={pagina > 1 ? () => mudarFiltros({}) : limparFiltros}
               className="mt-5 rounded-lg bg-green-700 px-6 py-2.5 text-sm font-bold text-white transition hover:bg-green-800"
             >
-              Limpar filtros
+              {pagina > 1 ? "Ver a primeira página" : "Limpar filtros"}
             </button>
           </section>
         ) : (

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import ListaProdutos from "./ListaProdutos";
-import { buscarProdutos, construirUrl, filtrosPorOmissao, lerEstadoDoUrl, tituloDaLista } from "@/lib/catalogo";
+import { buscarProdutos, construirUrl, filtrosPorOmissao, lerEstadoDoUrl, tituloDoSeparador } from "@/lib/catalogo";
 import { cache } from "react";
 
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
@@ -34,9 +34,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   const { filtros, pagina } = await lerEstado(searchParams);
   const lista = await lerLista(construirUrl(filtros, pagina));
 
-  const nome = tituloDaLista(filtros);
-  const base = nome === "Catálogo" ? "Catálogo de toners, tinteiros e papelaria" : nome;
-  const title = pagina > 1 ? `${base}, página ${pagina}` : base;
+  const title = tituloDoSeparador(filtros, pagina);
 
   const marca = filtros.marca !== "Todas" && filtros.marca !== "Outras" ? ` ${filtros.marca}` : "";
   const oque = descricoes[filtros.categoria] || (marca ? "produtos" : "toners, tinteiros, consumíveis e papelaria");
