@@ -289,9 +289,9 @@ function validarEncomendaParaFatura(order: OrderData) {
     );
   }
 
-  if (order.status !== "Pago" && order.status !== "Em preparação") {
+  if (!["Pago", "Em preparação", "Enviado", "Entregue"].includes(order.status)) {
     throw new Error(
-      `A encomenda deve estar em estado Pago ou Em preparação antes de emitir fatura. Estado atual: ${order.status}.`
+      `A encomenda deve estar paga (Pago, Em preparação, Enviado ou Entregue) antes de emitir fatura. Estado atual: ${order.status}.`
     );
   }
 

@@ -56,6 +56,7 @@ type Encomenda = {
   total_estimated: number;
   status: string;
   stock_deducted: boolean;
+  ifthenpay_amount: number | null;
   shipping_carrier: string | null;
   tracking_code: string | null;
   tracking_url: string | null;
@@ -359,6 +360,7 @@ export default function AdminPage() {
         total_estimated,
         status,
         stock_deducted,
+        ifthenpay_amount,
         shipping_carrier,
         tracking_code,
         tracking_url,
@@ -952,6 +954,18 @@ export default function AdminPage() {
     };
   }
 
+  async function emitirFaturaManual(id: string) {
+    setMensagem("");
+    setErro("");
+    if (!window.confirm("Emitir a Fatura-Recibo desta encomenda e enviá-la ao cliente por email?")) return;
+    try {
+      const numeroFatura = await emitirEEnviarFaturaAutomatica(id);
+      setMensagem(`Fatura-Recibo ${numeroFatura} emitida e enviada ao cliente.`);
+    } catch (error) {
+      setErro(error instanceof Error ? error.message : "Erro desconhecido ao emitir/enviar fatura.");
+    }
+  }
+
   async function alterarEstado(id: string, novoEstado: string) {
     setMensagem("");
     setErro("");
@@ -1106,19 +1120,16 @@ export default function AdminPage() {
       !passouParaPago &&
       pagamentoAnterior === "Pago" &&
       !encomenda.keyinvoice_doc_num &&
-      (novoEstado === "Em preparação" || novoEstado === "Enviado")
+      (novoEstado === "Pago" || novoEstado === "Em preparação" || novoEstado === "Enviado")
     ) {
       try {
         const numeroFatura = await emitirEEnviarFaturaAutomatica(id);
         mensagens.push(`Fatura-Recibo ${numeroFatura} emitida e enviada ao cliente.`);
       } catch (error) {
-        setMensagem(
-          "Estado da encomenda atualizado, mas houve erro na emissão/envio da Fatura-Recibo."
-        );
         setErro(
           error instanceof Error ? error.message : "Erro desconhecido ao emitir/enviar fatura."
         );
-        return;
+        mensagens.push("Houve erro na emissão/envio da Fatura-Recibo.");
       }
     }
 
@@ -1670,6 +1681,13 @@ export default function AdminPage() {
                           </span>
                         )}
 
+                        {encomenda.ifthenpay_amount !== null &&
+                          encomenda.payment_status !== "Pago" && (
+                            <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-800">
+                              Dinheiro recebido na Ifthenpay ({formatarPreco(encomenda.ifthenpay_amount)}) — marcar como Pago
+                            </span>
+                          )}
+
                         {encomenda.approval_email_sent_at && (
                           <span className="rounded-full bg-green-100 px-3 py-1 text-xs font-bold text-green-800">
                             Email aprovação enviado
@@ -2170,10 +2188,20 @@ export default function AdminPage() {
                         </div>
 
                         {!encomenda.keyinvoice_doc_num ? (
-                          <p className="mt-4 rounded-2xl bg-amber-50 p-3 text-xs leading-5 text-amber-700">
-                            A Fatura-Recibo será emitida automaticamente apenas
-                            quando a encomenda aprovada passar para paga.
-                          </p>
+                          encomenda.payment_status === "Pago" ? (
+                            <button
+                              type="button"
+                              onClick={() => emitirFaturaManual(encomenda.id)}
+                              className="mt-4 w-full rounded-2xl bg-purple-700 px-4 py-3 text-sm font-bold text-white transition hover:bg-purple-800"
+                            >
+                              Emitir e enviar Fatura-Recibo
+                            </button>
+                          ) : (
+                            <p className="mt-4 rounded-2xl bg-amber-50 p-3 text-xs leading-5 text-amber-700">
+                              A Fatura-Recibo será emitida automaticamente apenas
+                              quando a encomenda aprovada passar para paga.
+                            </p>
+                          )
                         ) : (
                           <p className="mt-4 rounded-2xl bg-purple-50 p-3 text-xs leading-5 text-purple-700">
                             Esta encomenda já tem Fatura-Recibo associada, por

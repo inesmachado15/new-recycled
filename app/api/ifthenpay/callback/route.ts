@@ -31,6 +31,7 @@ export async function GET(req: NextRequest) {
         .from("orders")
         .select("id")
         .neq("payment_status", "Pago")
+        .is("ifthenpay_amount", null)
         .order("created_at", { ascending: false })
         .limit(500);
       const encontrada = (pendentes || []).find((o) =>
@@ -42,7 +43,7 @@ export async function GET(req: NextRequest) {
     // Verificar se a encomenda existe e se o valor bate certo
     const { data: encomenda, error: erroLeitura } = await supabaseAdmin
       .from("orders")
-      .select("id, total_amount, status, payment_status")
+      .select("id, total_amount, status, payment_status, ifthenpay_amount")
       .eq("id", orderId)
       .single();
 
@@ -51,7 +52,7 @@ export async function GET(req: NextRequest) {
       return new NextResponse("Encomenda não encontrada", { status: 404 });
     }
 
-    if (encomenda.payment_status === "Pago") {
+    if (encomenda.payment_status === "Pago" || encomenda.ifthenpay_amount !== null) {
       // Pagamento já foi processado anteriormente — responder OK sem duplicar
       return new NextResponse("OK", { status: 200 });
     }
@@ -67,12 +68,12 @@ export async function GET(req: NextRequest) {
       }
     }
 
-    // Confirmar pagamento na encomenda
+    // Só regista que a Ifthenpay recebeu o dinheiro. O estado "Pago", o email e a fatura
+    // ficam para quando o admin marcar a encomenda como paga.
     const { error } = await supabaseAdmin
       .from("orders")
       .update({
-        payment_status: "Pago",
-        status: "Pago",
+        ifthenpay_amount: amount ? parseFloat(amount) : Number(encomenda.total_amount),
       })
       .eq("id", orderId);
 
@@ -81,20 +82,7 @@ export async function GET(req: NextRequest) {
       return new NextResponse("Erro ao atualizar", { status: 500 });
     }
 
-    console.log(`Pagamento confirmado: encomenda ${orderId} | valor ${amount}`);
-
-    // Enviar email de pagamento confirmado ao cliente
-    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
-    if (siteUrl) {
-      await fetch(`${siteUrl}/api/emails/pagamento-confirmado`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-callback-key": process.env.IFTHENPAY_ANTI_PHISHING_KEY || "",
-        },
-        body: JSON.stringify({ orderId }),
-      }).catch((err) => console.error("Erro ao enviar email pagamento confirmado:", err));
-    }
+    console.log(`Pagamento recebido na Ifthenpay: encomenda ${orderId} | valor ${amount}`);
 
     // Ifthenpay espera "OK" em texto plano como resposta de sucesso
     return new NextResponse("OK", { status: 200 });
